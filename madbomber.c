@@ -813,7 +813,6 @@ int sign_highscore(int player);
 void seticon(void);
 void my_blit(SDL_Surface * src_img, SDL_Rect * src_rect,
 	     SDL_Surface * dest_img, SDL_Rect * dest_rect);
-void my_updaterect(SDL_Surface * surf, int x, int y, int w, int h);
 void my_fillrect(SDL_Surface * surf, SDL_Rect * dest, Uint32 color);
 #ifndef NOSOUND
 void my_Mix_SetPanning(int t, int l, int r);
@@ -1254,7 +1253,6 @@ int game(int mode)
 
 
   drawscore(score[player], player);
-  my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
 
 
   /* Main game loop! */
@@ -1948,7 +1946,7 @@ int game(int mode)
       if (explode_the_bombs == 1)
 	{
 	  /* Update the screen: */
-	
+
       SDL_RenderPresent(renderer); /* FIXME -bjk 2026.12.27 */
 //	  SDL_UpdateRects(screen, num_rects, rects);
 	  num_rects = 0;
@@ -1967,7 +1965,6 @@ int game(int mode)
 	    my_blit(images[IMG_BOMBER_HAPPY], NULL, screen, &dest);
 	  else
 	    my_blit(images[IMG_BOMBER_AMAZED], NULL, screen, &dest);
-	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 	
 	
 	  /* Explode the bombs! */
@@ -2035,9 +2032,10 @@ int game(int mode)
 
       /* Update the screen: */
 
-      /* FIXME: Drop internal rects, just flipping the whole screen now -bjk 2026.12.27 */
-//      SDL_UpdateRects(screen, num_rects, rects);
-      SDL_RenderPresent(renderer);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
 
 #ifndef NOSOUND
@@ -2164,7 +2162,6 @@ int title(void)
     }
 
 
-  my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
 
 
   /* Title screen loop: */
@@ -2249,11 +2246,6 @@ int title(void)
 	  my_blit(images[title_option_images[option]],
 			  NULL, screen, &dest);
 	
-	
-	  /* Update the screen: */
-	
-	  my_updaterect(screen, option_box.x, option_box.y,
-			 option_box.w, option_box.h);
 
 	
 	  if (old_option != -1)
@@ -2283,6 +2275,10 @@ int title(void)
 	}
 #endif
 
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
       /* Pause: */
 
@@ -2356,12 +2352,6 @@ void setup(void)
 
 
   /* Open display: */
-  SDL_SetWindowMinimumSize(window, WIDTH, HEIGHT);
-
-  renderer = SDL_CreateRenderer(window, NULL);
-  SDL_SetRenderLogicalPresentation(renderer, WIDTH, HEIGHT,
-                                   SDL_LOGICAL_PRESENTATION_LETTERBOX);
-
   snprintf(caption, sizeof(caption), "Mad Bomber %s", VERSION);
 
   if (use_fullscreen == 1)
@@ -2380,7 +2370,7 @@ void setup(void)
 
   if (use_fullscreen == 0)
     {
-      window = SDL_CreateWindow(caption, WIDTH, HEIGHT, 0);
+      window = SDL_CreateWindow(caption, WIDTH, HEIGHT, SDL_WINDOW_RESIZABLE);
 
       if (window == NULL)
 	{
@@ -2392,14 +2382,16 @@ void setup(void)
 	}
     }
 
-  SDL_SetWindowMinimumSize(window, WIDTH, HEIGHT);
-
   renderer = SDL_CreateRenderer(window, NULL);
+
   SDL_SetRenderLogicalPresentation(renderer, WIDTH, HEIGHT,
                                    SDL_LOGICAL_PRESENTATION_LETTERBOX);
   screen = SDL_CreateSurface(WIDTH, HEIGHT, SDL_PIXELFORMAT_ARGB8888);
+
+
   screenTexture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
                       SDL_TEXTUREACCESS_STREAMING, WIDTH, HEIGHT);
+
   SDL_SetTextureScaleMode(screenTexture, SDL_SCALEMODE_NEAREST);
 
   seticon();
@@ -2463,7 +2455,6 @@ void setup(void)
 	  dest.h = images[IMG_LOADING] -> h;
 	
 	  my_blit(images[IMG_LOADING], NULL, screen, &dest);
-	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 	}
       else if (i >= IMG_BAR)
 	{
@@ -2475,8 +2466,11 @@ void setup(void)
 	  dest.h = images[IMG_BAR] -> h;
 	
 	  my_blit(images[IMG_BAR], NULL, screen, &dest);
-	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 	}
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
     }
 
 
@@ -2507,8 +2501,6 @@ void setup(void)
 
   my_fillrect(image, &dest,
 	       SDL_MapSurfaceRGB(image, 74, 115, 24));
-
-  my_updaterect(image, 0, 0, WIDTH, HEIGHT);
 
   zen_background = SDL_ConvertSurface(image, SDL_GetWindowPixelFormat(window));
 
@@ -2563,7 +2555,10 @@ void setup(void)
 	  dest.h = images[IMG_BAR] -> h;
 	
 	  my_blit(images[IMG_BAR], NULL, screen, &dest);
-	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 	}
     }
 
@@ -2841,7 +2836,10 @@ int pausescreen(void)
   dest.h = images[IMG_PAUSED] -> h;
 
   my_blit(images[IMG_PAUSED], NULL, screen, &dest);
-  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
 
   /* Pause loop: */
@@ -2899,7 +2897,10 @@ int pausescreen(void)
   dest.h = images[IMG_PAUSED] -> h;
 
   erase(dest);
-  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
 
   /* Return whether or not we ended pause because we're quitting: */
@@ -3016,11 +3017,6 @@ int optionscreen(void)
   dest.h = images[IMG_OPTIONS_OK] -> h;
 
   my_blit(images[IMG_OPTIONS_OK_OFF], NULL, screen, &dest);
-
-
-  /* Update screen: */
-
-  my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
 
 
   /* Pause loop: */
@@ -3308,8 +3304,10 @@ int optionscreen(void)
 	      dest.h = images[IMG_OPTIONS_OK] -> h;
 	
 	      my_blit(images[IMG_OPTIONS_OK_OFF], NULL, screen, &dest);
-	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
-	      my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 	    }
 	
 	
@@ -3347,8 +3345,10 @@ int optionscreen(void)
 	      dest.h = images[IMG_OPTIONS_OK] -> h;
 
 	      my_blit(images[IMG_OPTIONS_OK], NULL, screen, &dest);
-	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
-	      my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 	    }
 	
 	
@@ -3373,6 +3373,10 @@ int optionscreen(void)
 	}
 #endif
 
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
       /* Pause: */
 
@@ -3450,7 +3454,10 @@ void explodebombs(void)
 	
 	      my_blit(images[IMG_EXPLOSION1 + (i % 2)],
 			      NULL, screen, &dest);
-	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 	
 	      SDL_Delay(30);
 	    }
@@ -3464,7 +3471,6 @@ void explodebombs(void)
 	  dest.h = 32;
 	
 	  erase(dest);
-	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 	
 	
 	  /* Make sure the bomber doesn't get cropped: */
@@ -3480,7 +3486,6 @@ void explodebombs(void)
 	  else
 	    my_blit(images[IMG_BOMBER_AMAZED],
 			    NULL, screen, &dest);
-	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 
 
 	  /* Make sure the buckets don't get cropped: */
@@ -3495,9 +3500,12 @@ void explodebombs(void)
 	      my_blit(images[IMG_BUCKET1 + (((frame / 3) + i) % 3) +
 				    (player * 3) + 12 - (width[player] * 6)],
 			      NULL, screen, &dest);
-	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 	    }
 	}
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
     }
   while (bottom_most != -1);
 
@@ -3523,7 +3531,10 @@ void explodebombs(void)
 
   my_fillrect(screen, &dest,
 	       SDL_MapSurfaceRGB(screen, 0xFF, 0xFF, 0xFF));
-  my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
 
   /* (wait a brief moment) */
@@ -3575,7 +3586,10 @@ void explodebombs(void)
 
   /* ((update it all)) */
 
-  my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
 
 #ifndef NOSOUND
@@ -3684,7 +3698,10 @@ void show_option_img(int horiz, int y, int img)
   /* Draw or erase the spot: */
 
   my_blit(images[img], NULL, screen, &dest);
-  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 }
 
 
@@ -3732,9 +3749,10 @@ void show_option_meter(int horiz, int value, int selected)
 
   /* Update the screen: */
 
-  my_updaterect(screen, x, 312,
-		 (images[IMG_OPTIONS_0PERCENT] -> w) * 9,
-		 images[IMG_OPTIONS_0PERCENT] -> h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 }
 
 
@@ -3820,7 +3838,10 @@ int highscorescreen(void)
   /* Draw game background: */
 
   my_blit(images[IMG_BACKGROUND], NULL, screen, NULL);
-  my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
 
   /* Clear all spray drips: */
@@ -3909,7 +3930,6 @@ int highscorescreen(void)
 	
 	      my_blit(images[IMG_BACKGROUND], &dest, screen, &dest);
 	      my_blit(images[img], &src, screen, &dest);
-	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 	    }
 	
 
@@ -3926,6 +3946,10 @@ int highscorescreen(void)
 	    }
 #endif
 	
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 	
 	  SDL_Delay(33);
 	}
@@ -4175,7 +4199,10 @@ void spraydot(int x, int y, int img)
 
   my_blit(images[img], &src, screen, &dest);
 
-  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
 
   /* Pause: */
@@ -4236,7 +4263,10 @@ void handle_spraydrips(void)
 	  dest.h = 2;
 	
 	  my_blit(images[spraydrips[i].img], &src, screen, &dest);
-	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 	}
     }
 }
@@ -4286,7 +4316,10 @@ int sign_highscore(int player)
 
   my_blit(images[IMG_HIGHSCORE_HIGHSCORE], NULL, screen, &dest);
 
-  my_updaterect(screen, 0, 0, WIDTH, HEIGHT);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 
   strcpy(highscorer, "");
   l = 0;
@@ -4400,8 +4433,10 @@ int sign_highscore(int player)
 	  dest.w = WIDTH;
 	  dest.h = images[IMG_HIGHSCORE_LETTERS] -> h;
 	
-	  my_updaterect(screen, 0, 200,
-			 WIDTH, dest.h);
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
 	
 	  draw_text = 0;
 	}
@@ -4463,13 +4498,6 @@ void my_blit(SDL_Surface * src_img, SDL_Rect * src_rect,
 	     SDL_Surface * dest_img, SDL_Rect * dest_rect)
 {
   SDL_BlitSurface(src_img, src_rect, dest_img, dest_rect);
-}
-
-
-void my_updaterect(SDL_Surface * surf, int x, int y, int w, int h)
-{
-  /* FIXME: moot? -bjk 2026.12.27 */
-//  SDL_UpdateRect(surf, x, y, w, h);
 }
 
 
