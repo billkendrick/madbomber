@@ -2,11 +2,11 @@ README for Mad Bomber
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com
+http://www.newbreedsoftware.com/madbomber/
 
-Version 0.2.4
+Version 0.2.5
 
-April 20, 2002
+March 16, 2003
 
 
 DESCRIPTION

@@ -72,6 +72,7 @@ clean:
 	-rm madbomber madbomber.exe
 	-rm *.o
 	-rm SDL*.dll
+	-rm madbomber*.ipk
 
 
 # Main executable:

@@ -5,14 +5,14 @@
   bill@newbreedsoftware.com
   http://www.newbreedsoftware.com/
   
-  October 25, 1999 - April 20, 2002
+  October 25, 1999 - March 16, 2003
 */
 
 
 #ifndef EMBEDDED
-#define VERSION "0.2.4"
+#define VERSION "0.2.5"
 #else
-#define VERSION "0.2.4-embedded"
+#define VERSION "0.2.5-embedded"
 #define SDL_MIXER_BUG
 #endif
 
@@ -1359,7 +1359,7 @@ int game(int mode)
 {
   SDL_Event event;
   SDLKey key;
-  int done, quit, i, fire, old_bomber_x;
+  int done, quit, i, fire, old_bomber_x, posn;
 #ifndef EMBEDDED
   int flying_numbers_scale;
 #endif
@@ -1887,6 +1887,11 @@ int game(int mode)
 		  addsplash(bombs[i].x + 16,
 			    (((bombs[i].y - 336) / 32) * 32) + 352);
 		  playsound(SND_SPLASH1 + level[player] - 1, 1);
+	 
+#ifndef NOSOUND
+		  posn = (bombs[i].x * 255) / screen->w;
+	          Mix_SetPanning(1, 255 - posn, posn);
+#endif
 		  
 		  
 		  /* Add some score and update the score display: */
@@ -3178,6 +3183,7 @@ void playsound(int snd, int chan)
       chan = -1;
 #endif
       Mix_PlayChannel(chan, sounds[snd], 0);
+      Mix_SetPanning(chan, 255, 255);
     }
 #endif
 }
@@ -3924,6 +3930,7 @@ void explodebombs(void)
 {
   int i, bottom_most, lowest;
   SDL_Rect dest;
+  int posn;
   
   
   /* Explode each bomb, one at a time: */
@@ -3960,6 +3967,11 @@ void explodebombs(void)
 	  /* Play an explosion sound: */
 	  
 	  playsound(SND_EXPLOSION, 1);
+
+#ifndef NOSOUND
+	  posn = (bombs[bottom_most].x * 255) / screen->w;
+	  Mix_SetPanning(1, 255 - posn, posn);
+#endif
 	  
 	  
 	  /* Draw the explosion animation: */
@@ -4023,6 +4035,8 @@ void explodebombs(void)
 	}
     }
   while (bottom_most != -1);
+
+  Mix_SetPanning(1, 255, 255);
 
 
   /* Play a BIG explosion sound: */

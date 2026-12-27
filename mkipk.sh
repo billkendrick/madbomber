@@ -5,11 +5,12 @@
 
 # Bill Kendrick
 # bill@newbreedsoftware.com
+# http://www.newbreedsoftware.com/madbomber/
 
-# 2002.Apr.13 - 2002.Apr.20
+# 2002.Apr.13 - 2003.Mar.16
 
 
-VER=0.2.4
+VER=0.2.5
 
 
 PACKAGE=madbomber

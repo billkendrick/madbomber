@@ -4,7 +4,7 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com
 
-April 13, 2002
+March 16, 2003
 
 WISH LIST
 ---------
@@ -13,9 +13,6 @@ WISH LIST
   * Joystick support.
 
   * Paddle support (simply a variation of joystick support)
-
-  * Stereo-ify the sound effects (bomb splashes / explosions on the left
-    come out the left channel, and vice-versa)  (Maybe I should use OpenAL?)
 
   * Use a platform-independant settings-file library, so that Mad Bomber for
     Windows uses real Windows ".ini" files, and Mad Bomber for BeOS uses
