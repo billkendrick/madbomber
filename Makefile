@@ -42,10 +42,8 @@ all:	$(TARGET)
 install:
 	mkdir -p $(DATA_PREFIX)
 	cp -r data/* $(DATA_PREFIX)
-	chown -R root.root $(DATA_PREFIX)
 	chmod -R a+rX,g-w,o-w $(DATA_PREFIX)
 	cp madbomber $(BIN_PREFIX)
-	chown root.root $(BIN_PREFIX)/madbomber
 	chmod a+rx,g-w,o-w $(BIN_PREFIX)/madbomber
 
 

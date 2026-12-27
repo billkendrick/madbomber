@@ -903,8 +903,8 @@ int main(int argc, char * argv[])
 		 "-------------------------------------"
 		 "------------------------------\n"
 		 "Mad Bomber version " VERSION "\n"
-		 "Copyright (C) 1999-2002 by Bill Kendrick, "
-		 "bill@newbreedsoftware.com\n"
+		 "Copyright (C) 1999-2026 by Bill Kendrick, "
+		 "https://newbreedsoftware.com/madbomber\n"
 		 "-------------------------------------"
 		 "------------------------------\n"
 		 "\n"
@@ -1805,7 +1805,7 @@ int game(int mode)
       
       /* Erase bucket(s): */
       
-      if (x != old_x)
+      if (x[player] != old_x[player])
 	{
 	  dest.x = old_x[player];
 	  dest.y = 352;
@@ -2667,6 +2667,7 @@ void setup(void)
   int i;
   SDL_Rect dest;
   SDL_Surface * image;
+  char caption[256];
   
   
   /* Init SDL Video: */
@@ -2761,8 +2762,9 @@ void setup(void)
   
   
   /* Set window manager stuff: */
-  
-  SDL_WM_SetCaption("Mad Bomber", "Mad Bomber");
+ 
+  snprintf(caption, sizeof(caption), "Mad Bomber %s", VERSION);
+  SDL_WM_SetCaption(caption, "Mad Bomber");
   /* SDL_ShowCursor(0); */
   
   
@@ -4825,7 +4827,7 @@ void spraydot(int x, int y, int img)
   
   /* Pause: */
   
-  spray_count = spray_count++;
+  spray_count++;
   
   if ((spray_count % 3) == 0 && quick_spray == 0)
     SDL_Delay(10);
