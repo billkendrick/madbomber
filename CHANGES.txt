@@ -13,7 +13,7 @@ December 27, 2026
 -----------------------------------------------
   * [WIP] Porting from SDL1.2 & friends to SDL3 & friends.
 
-  * Dusted off docs after 23 years.
+  * Dusted off docs after 23 years.  Mended a few compile & install bugs.
 
 
 2003-03-16 - 0.2.5 (CHANGES SINCE 0.2.4):

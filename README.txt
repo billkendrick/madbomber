@@ -3,6 +3,8 @@ README for Mad Bomber
 by Bill Kendrick
 bill@newbreedsoftware.com
 https://www.newbreedsoftware.com/madbomber/
+https://github.com/billkendrick/madbomber
+
 
 Version 0.3.0
 
