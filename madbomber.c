@@ -9,14 +9,7 @@
 */
 
 
-/* FIXME: Drop EMBEDDED stuff? */
-
-#ifndef EMBEDDED
 #define VERSION "0.3.0"
-#else
-#define VERSION "0.3.0-embedded"
-#define SDL_MIXER_BUG
-#endif
 
 
 /* #includes: */
@@ -49,13 +42,8 @@ enum {
   IMG_TITLE_ONE_PLAYER_OFF,
   IMG_TITLE_TWO_PLAYERS,
   IMG_TITLE_TWO_PLAYERS_OFF,
-#ifndef EMBEDDED
   IMG_TITLE_TWO_PLAYER_VS,
   IMG_TITLE_TWO_PLAYER_VS_OFF,
-#else
-  IMG_TITLE_CONTINUE,
-  IMG_TITLE_CONTINUE_OFF,
-#endif
   IMG_TITLE_OPTIONS,
   IMG_TITLE_OPTIONS_OFF,
   IMG_TITLE_HIGHSCORE,
@@ -74,10 +62,8 @@ enum {
   IMG_OPTIONS_HARD,
   IMG_OPTIONS_HARD_OFF,
   IMG_OPTIONS_EFFECTS,
-#ifndef EMBEDDED
   IMG_OPTIONS_MUSIC,
   IMG_OPTIONS_VOLUME,
-#endif
   IMG_OPTIONS_0PERCENT,
   IMG_OPTIONS_0PERCENT_OFF,
   IMG_OPTIONS_25PERCENT,
@@ -164,13 +150,8 @@ const char * image_names[NUM_IMAGES] = {
   DATA_PREFIX "images/title/one-player-off.png",
   DATA_PREFIX "images/title/two-players.png",
   DATA_PREFIX "images/title/two-players-off.png",
-#ifndef EMBEDDED
   DATA_PREFIX "images/title/two-player-vs.png",
   DATA_PREFIX "images/title/two-player-vs-off.png",
-#else
-  DATA_PREFIX "images/title/continue.png",
-  DATA_PREFIX "images/title/continue-off.png",
-#endif
   DATA_PREFIX "images/title/options.png",
   DATA_PREFIX "images/title/options-off.png",
   DATA_PREFIX "images/title/highscore.png",
@@ -189,10 +170,8 @@ const char * image_names[NUM_IMAGES] = {
   DATA_PREFIX "images/options/hard.png",
   DATA_PREFIX "images/options/hard-off.png",
   DATA_PREFIX "images/options/effects.png",
-#ifndef EMBEDDED
   DATA_PREFIX "images/options/music.png",
   DATA_PREFIX "images/options/volume.png",
-#endif
   DATA_PREFIX "images/options/0percent.png",
   DATA_PREFIX "images/options/0percent-off.png",
   DATA_PREFIX "images/options/25percent.png",
@@ -319,8 +298,6 @@ const char * sound_names[NUM_SOUNDS] = {
 
 /* Music filenames: */
 
-#ifndef EMBEDDED
-
 #define MUS_TITLE DATA_PREFIX "music/bizjung.it"
 #define MUS_HIGHSCORE DATA_PREFIX "music/waterfal.mod"
 
@@ -332,29 +309,13 @@ const char * game_music_names[NUM_GAME_MUSICS] = {
   DATA_PREFIX "music/astraltr.mod"
 };
 
-#else
-
-#define MUS_TITLE DATA_PREFIX "music/winterwi.mod"
-
-#define NUM_GAME_MUSICS 1
-
-const char * game_music_names[NUM_GAME_MUSICS] = {
-  DATA_PREFIX "music/fdn-arab.s3m"
-};
-
-#endif
-
 
 /* Title Options: */
 
 enum {
   TITLE_OPTION_ONE_PLAYER,
   TITLE_OPTION_TWO_PLAYERS,
-#ifndef EMBEDDED
   TITLE_OPTION_TWO_PLAYER_VS,
-#else
-  TITLE_OPTION_CONTINUE,
-#endif
   TITLE_OPTION_OPTIONS,
   TITLE_OPTION_HIGHSCORE,
   TITLE_OPTION_EXIT,
@@ -367,11 +328,7 @@ enum {
 const int title_option_images[NUM_TITLE_OPTIONS] = {
   IMG_TITLE_ONE_PLAYER,
   IMG_TITLE_TWO_PLAYERS,
-#ifndef EMBEDDED
   IMG_TITLE_TWO_PLAYER_VS,
-#else
-  IMG_TITLE_CONTINUE,
-#endif
   IMG_TITLE_OPTIONS,
   IMG_TITLE_HIGHSCORE,
   IMG_TITLE_EXIT
@@ -391,16 +348,10 @@ enum {
 };
 
 
-#ifdef EMBEDDED
-#define NOSOUND_CONTROLS
-#else
 #ifdef NOSOUND
 #define NOSOUND_CONTROLS
 #endif
-#endif
 
-
-#ifndef EMBEDDED
 
 /* Flying number layouts: */
 
@@ -453,8 +404,6 @@ int flying_number_layouts[8][7] = {
    1,  1,
      1}
 };
-
-#endif
 
 
 /* Graffiti letters: */
@@ -798,10 +747,6 @@ int use_sound, use_fullscreen, zen, effects_volume, music_volume,
   num_rects, highscore, bomber_x, player, frame, vs_mode, spray_count,
   quick_spray;
 
-#ifdef EMBEDDED
-int can_continue;
-#endif
-
 int level[2], past_level_8[2], half_level[2],
   old_x[2], one_up_score[2], have_highscore[2];
 int bomber_go, bomber_happy, bombs_left, no_active_bombs,
@@ -824,9 +769,7 @@ spraydrip_type spraydrips[MAX_SPRAYDRIPS];
 #ifndef NOSOUND
 Mix_Chunk * sounds[NUM_SOUNDS];
 Mix_Music * title_music;
-#ifndef EMBEDDED
 Mix_Music * highscore_music;
-#endif
 Mix_Music * game_musics[NUM_GAME_MUSICS];
 #endif
 
@@ -848,16 +791,11 @@ int pausescreen(void);
 void explodebombs(void);
 void erase(SDL_Rect dest);
 FILE * open_option_file(char * mode);
-#ifdef EMBEDDED
-FILE * open_state_file(char * mode);
-#endif
 int optionscreen(void);
 void show_option_img(int horiz, int y, int img);
 void show_option_meter(int horiz, int value, int selected);
-#ifndef EMBEDDED
 void draw_flying_numbers(int number, int scale, int r, int g, int b);
 void erase_flying_numbers(int scale);
-#endif
 int highscorescreen(void);
 int spraytext(char * str, int y, int img, int scale);
 void sprayline(int x1, int y1, int x2, int y2, int img);
@@ -932,9 +870,7 @@ int main(int argc, char * argv[])
 #ifndef NOSOUND
 		 "  --disable-sound    Disable sound\n"
 #endif
-#ifndef EMBEDDED
 		 "  --fullscreen       (Try to) run in fullscreen\n"
-#endif
 		 "\n"
 		 "Help options\n"
 		 "  -?, --help         Show this help message\n"
@@ -942,31 +878,18 @@ int main(int argc, char * argv[])
 		 "\n"
 		 "Title screen controls\n"
 		 "  Up/Down            Choose option\n"
-#ifndef EMBEDDED
 		 "  Space/Return       Activate option\n"
 		 "  Mouse-click        Activate option under mouse pointer\n"
 		 "  Escape             Quit program\n"
-#else
-		 "  Selector           Activate option\n"
-		 "  Stylus-tap         Activate option under stylus\n"
-		 "  Cancel             Quit program\n"
-#endif
 		 "\n"
 		 "Option screen controls\n"
 		 "  Up/Down Arrows     Choose option\n"
-#ifndef EMBEDDED
 		 "  Space/Return       Activate option\n"
 		 "  Mouse-click        Activate option under mouse pointer\n"
 		 "  Escape             Return to title screen\n"
-#else
-		 "  Selector           Activate option\n"
-		 "  Stylus-tap         Activate option under stylus\n"
-		 "  Cancel             Return to title screen\n"
-#endif
 		 "\n"
 		 "Game controls\n"
 		 "  Left/Right Arrows  Move buckets\n"
-#ifndef EMBEDDED
 		 "  Mouse-motion       Move buckets\n"
 		 "  Space/Return       Fire\n"
 		 "  Mouse-click        Fire\n"
@@ -976,10 +899,6 @@ int main(int argc, char * argv[])
 		 "                      3 = right, slow\n"
 		 "                      4 = right, fast)\n"
 		 "  Tab/P              Pause\n"
-#else
-		 "  Stylus-drag        Move buckets\n"
-		 "  Ok/Selector        Fire\n"
-#endif
 		 "  Escape             Quit game (return to title screen)\n"
 		 "\n");
 	  
@@ -1114,60 +1033,6 @@ int main(int argc, char * argv[])
     }
 
 
-
-#ifdef EMBEDDED
-  /* Load state file: */
-
-  can_continue = 0;
-
-  
-  /* Load state: */
-  
-  fi = open_state_file("r");
-  
-  if (fi != NULL)
-    {
-      can_continue = fgetc(fi);
-
-      if (can_continue)
-      {
-        num_players = fgetc(fi);
-        player = fgetc(fi);
-
-        fread(&bomber_x, sizeof(int), 1, fi);
-
-        fread(level, sizeof(int), 2, fi);
-        fread(past_level_8, sizeof(int), 2, fi);
-        fread(half_level, sizeof(int), 2, fi);
-        fread(old_x, sizeof(int), 2, fi);
-        fread(one_up_score, sizeof(int), 2, fi);
-        fread(have_highscore, sizeof(int), 2, fi);
-        fread(&bomber_go, sizeof(int), 1, fi);
-        fread(&bomber_happy, sizeof(int), 1, fi);
-        fread(&bombs_left, sizeof(int), 1, fi);
-        fread(&no_active_bombs, sizeof(int), 1, fi);
-        fread(&bomber_xm, sizeof(int), 1, fi);
-        fread(&bomber_xm_time, sizeof(int), 1, fi);
-        fread(&img, sizeof(int), 1, fi);
-        fread(&explode_the_bombs, sizeof(int), 1, fi);
-        fread(&drop_bomb, sizeof(int), 1, fi);
-
-        fread(x, sizeof(int), 2, fi);
-        fread(width, sizeof(int), 2, fi);
-        fread(num_buckets, sizeof(int), 2, fi);
-        fread(score, sizeof(int), 2, fi);
-
-        fread(bombs, sizeof(bomb_type), MAX_BOMBS, fi);
-        fread(bombs, sizeof(bomb_type), MAX_DROPS, fi);
-      }
-      
-      fclose(fi);
-    }
-
-#endif
-
-  
-  
   /* Setup: */
   
   setup();
@@ -1198,11 +1063,7 @@ int main(int argc, char * argv[])
       
       if (mode == TITLE_OPTION_ONE_PLAYER ||
 	  mode == TITLE_OPTION_TWO_PLAYERS ||
-#ifndef EMBEDDED
 	  mode == TITLE_OPTION_TWO_PLAYER_VS)
-#else
-	  (mode == TITLE_OPTION_CONTINUE && can_continue))
-#endif
 	{
 	  /* Stop music: */
 	  
@@ -1301,52 +1162,6 @@ int main(int argc, char * argv[])
     }
 
   
-#ifdef EMBEDDED
-  /* Save state file: */
-
-  fi = open_state_file("w");
-  
-  if (fi != NULL)
-    {
-      fputc(can_continue, fi);
-
-      if (can_continue)
-      {
-        fputc(num_players, fi);
-        fputc(player, fi);
-
-        fwrite(&bomber_x, sizeof(int), 1, fi);
-
-        fwrite(level, sizeof(int), 2, fi);
-        fwrite(past_level_8, sizeof(int), 2, fi);
-        fwrite(half_level, sizeof(int), 2, fi);
-        fwrite(old_x, sizeof(int), 2, fi);
-        fwrite(one_up_score, sizeof(int), 2, fi);
-        fwrite(have_highscore, sizeof(int), 2, fi);
-        fwrite(&bomber_go, sizeof(int), 1, fi);
-        fwrite(&bomber_happy, sizeof(int), 1, fi);
-        fwrite(&bombs_left, sizeof(int), 1, fi);
-        fwrite(&no_active_bombs, sizeof(int), 1, fi);
-        fwrite(&bomber_xm, sizeof(int), 1, fi);
-        fwrite(&bomber_xm_time, sizeof(int), 1, fi);
-        fwrite(&img, sizeof(int), 1, fi);
-        fwrite(&explode_the_bombs, sizeof(int), 1, fi);
-        fwrite(&drop_bomb, sizeof(int), 1, fi);
-
-        fwrite(x, sizeof(int), 2, fi);
-        fwrite(width, sizeof(int), 2, fi);
-        fwrite(num_buckets, sizeof(int), 2, fi);
-        fwrite(score, sizeof(int), 2, fi);
-
-        fwrite(bombs, sizeof(bomb_type), MAX_BOMBS, fi);
-        fwrite(bombs, sizeof(bomb_type), MAX_DROPS, fi);
-      }
-      
-      fclose(fi);
-    }
-
-#endif
-  
   /* Shut down and quit: */
   
   mb_shutdown();
@@ -1362,30 +1177,17 @@ int game(int mode)
   SDL_Event event;
   SDLKey key;
   int done, quit, i, fire, old_bomber_x, posn;
-#ifndef EMBEDDED
   int flying_numbers_scale;
-#endif
   SDL_Rect dest;
   Uint32 last_time;
   
  
-#ifndef EMBEDDED
   if (mode == TITLE_OPTION_TWO_PLAYER_VS)
     vs_mode = 1;
   else
-#endif
     vs_mode = 0;
 
 
-#ifdef EMBEDDED
-  if (mode != TITLE_OPTION_CONTINUE)
-  {
-    can_continue = 0;
-  }
-#endif
-  
-  
-  
   /* Draw background screen: */
   
   dest.x = 0;
@@ -1395,11 +1197,6 @@ int game(int mode)
   erase(dest);
   
  
-#ifdef EMBEDDED
-  if (can_continue == 0)
-  {
-#endif
-
   /* Init. game variables: */
   
   for (i = 0; i < 2; i++)
@@ -1442,9 +1239,6 @@ int game(int mode)
   for (i = 0; i < MAX_DROPS; i++)
     drops[i].alive = 0;
 
-#ifdef EMBEDDED
-  }
-#endif
   
   drawscore(score[player], player);
   my_updaterect(screen, 0, 0, 640, 480);
@@ -1464,16 +1258,9 @@ int game(int mode)
   done = 0;
   quit = 0;
   game_over = 0;
-#ifndef EMBEDDED
   flying_numbers_scale = 1;
-#endif
 
 
-#ifdef EMBEDDED
-  can_continue = 1;
-#endif
-  
-  
   do
     {
       num_rects = 0;
@@ -1499,17 +1286,10 @@ int game(int mode)
 		  
 		  done = 1;
 		}
-#ifndef EMBEDDED
 	      else if (key == SDLK_LEFT)
 		left_down = 1;
 	      else if (key == SDLK_RIGHT)
 		right_down = 1;
-#else
-	      else if (key == SDLK_UP)
-		left_down = 1;
-	      else if (key == SDLK_DOWN)
-		right_down = 1;
-#endif
 	      else if (key == SDLK_1)
 		bomber_left_left_down = 1;
 	      else if (key == SDLK_2)
@@ -1542,17 +1322,10 @@ int game(int mode)
 	      
 	      key = event.key.keysym.sym;
 	     
-#ifndef EMBEDDED
 	      if (key == SDLK_LEFT)
 		left_down = 0;
 	      else if (key == SDLK_RIGHT)
 		right_down = 0;
-#else
-	      if (key == SDLK_UP)
-		left_down = 0;
-	      else if (key == SDLK_DOWN)
-		right_down = 0;
-#endif
 	      else if (key == SDLK_1)
 		bomber_left_left_down = 0;
 	      else if (key == SDLK_2)
@@ -1566,19 +1339,11 @@ int game(int mode)
 	    {
 	      /* Mouse movement - move the bucket: */
 	     
-#ifndef EMBEDDED
 	      x[player] = event.motion.x - (16 * width[player]);
 	      if (x[player] < 32)
 		x[player] = 32;
 	      else if (x[player] > 608 - (width[player] * 32))
 		x[player] = 608 - (width[player] * 32);
-#else
-	      x[player] = event.motion.y * 2 - (16 * width[player]);
-	      if (x[player] < 32)
-		x[player] = 32;
-	      else if (x[player] > 608 - (width[player] * 32))
-		x[player] = 608 - (width[player] * 32);
-#endif
 	    }
 	  else if (event.type == SDL_MOUSEBUTTONDOWN)
 	    {
@@ -1626,17 +1391,10 @@ int game(int mode)
 		  
 		  /* Erase the "Press Fire" message: */
 		  
-#ifndef EMBEDDED
 		  dest.x = (640 - (images[IMG_PRESS_FIRE] -> w)) / 2;
 		  dest.y = 480 - (images[IMG_PRESS_FIRE] -> h);
 		  dest.w = images[IMG_PRESS_FIRE] -> w;
 		  dest.h = images[IMG_PRESS_FIRE] -> h;
-#else
-		  dest.x = (640 - (images[IMG_PRESS_FIRE] -> h * 2)) / 2;
-		  dest.y = 480 - (images[IMG_PRESS_FIRE] -> w * 2);
-		  dest.w = images[IMG_PRESS_FIRE] -> h * 2;
-		  dest.h = images[IMG_PRESS_FIRE] -> w * 2;
-#endif
 		  
 		  erase(dest);
 		  addrect(dest);
@@ -1663,9 +1421,7 @@ int game(int mode)
       
       /* Move the bomber: */
      
-#ifndef EMBEDDED
       if (mode != TITLE_OPTION_TWO_PLAYER_VS)
-#endif
 	{
 	  if (bomber_go == 1 && bombs_left > 0)
 	    {
@@ -1695,7 +1451,6 @@ int game(int mode)
 		}
 	    }
 	}
-#ifndef EMBEDDED
       else
 	{
 	  if (bomber_left_left_down == 1)
@@ -1714,7 +1469,6 @@ int game(int mode)
 	  if (bomber_x > 576)
 	    bomber_x = 576;
 	}
-#endif
       
       
       /* Drop bombs: */
@@ -1760,12 +1514,10 @@ int game(int mode)
 		  playsound(SND_LEVEL8, 3);
 		}
 	    }
-#ifndef EMBEDDED
 	  else
 	    {
 	      flying_numbers_scale = 1;
 	    }
-#endif
 	}
       
       
@@ -1835,7 +1587,6 @@ int game(int mode)
 	}
       
 
-#ifndef EMBEDDED
       /* Erase and resize flying numbers: */
       
       if (flying_numbers_scale != 0 && game_over == 0)
@@ -1850,7 +1601,6 @@ int game(int mode)
 	  if (flying_numbers_scale > 20)
 	    flying_numbers_scale = 0;
 	}
-#endif
       
       
       /* Move bombs: */
@@ -1905,9 +1655,7 @@ int game(int mode)
 		  /* Did they get a high score? */
 		  
 		  if (score[player] >= highscore
-#ifndef EMBEDDED
 		      && mode != TITLE_OPTION_TWO_PLAYER_VS
-#endif
 		      )
 		    {
 		      highscore = score[player];
@@ -2099,24 +1847,13 @@ int game(int mode)
 	      game_over = 1;
 	      bomber_happy = 1;
 
-#ifndef EMBEDDED	      
 	      dest.x = (640 - (images[IMG_GAME_OVER] -> w)) / 2;
 	      dest.y = (480 - (images[IMG_GAME_OVER] -> h)) / 2;
 	      dest.w = images[IMG_GAME_OVER] -> w;
 	      dest.h = images[IMG_GAME_OVER] -> h;
-#else
-	      dest.x = (640 - (images[IMG_GAME_OVER] -> h * 2)) / 2;
-	      dest.y = (480 - (images[IMG_GAME_OVER] -> w * 2)) / 2;
-	      dest.w = images[IMG_GAME_OVER] -> h * 2;
-	      dest.h = images[IMG_GAME_OVER] -> w * 2;
-#endif
 	      
 	      my_blit(images[IMG_GAME_OVER], NULL, screen, &dest);
 	      addrect(dest);
-
-#ifdef EMBEDDED
-	      can_continue = 0;
-#endif
 	    }
 	  
 	  
@@ -2133,34 +1870,20 @@ int game(int mode)
 	  
 	  if ((frame % 30) == 0)
 	    {
-#ifndef EMBEDDED
 	      dest.x = (640 - (images[IMG_PRESS_ESCAPE] -> w)) / 2;
 	      dest.y = 480 - (images[IMG_PRESS_ESCAPE] -> h);
 	      dest.w = images[IMG_PRESS_ESCAPE] -> w;
 	      dest.h = images[IMG_PRESS_ESCAPE] -> h;
-#else
-	      dest.x = (640 - (images[IMG_PRESS_ESCAPE] -> h * 2)) / 2;
-	      dest.y = 480 - (images[IMG_PRESS_ESCAPE] -> w * 2);
-	      dest.w = images[IMG_PRESS_ESCAPE] -> h * 2;
-	      dest.h = images[IMG_PRESS_ESCAPE] -> w * 2;
-#endif
 	      
 	      my_blit(images[IMG_PRESS_ESCAPE], NULL, screen, &dest);
 	      addrect(dest);
 	    }
 	  else if ((frame % 15) == 0)
 	    {
-#ifndef EMBEDDED
 	      dest.x = (640 - (images[IMG_PRESS_ESCAPE] -> w)) / 2;
 	      dest.y = 480 - (images[IMG_PRESS_ESCAPE] -> h);
 	      dest.w = images[IMG_PRESS_ESCAPE] -> w;
 	      dest.h = images[IMG_PRESS_ESCAPE] -> h;
-#else
-	      dest.x = (640 - (images[IMG_PRESS_ESCAPE] -> h * 2)) / 2;
-	      dest.y = 480 - (images[IMG_PRESS_ESCAPE] -> w * 2);
-	      dest.w = images[IMG_PRESS_ESCAPE] -> h * 2;
-	      dest.h = images[IMG_PRESS_ESCAPE] -> w * 2;
-#endif
 	      
 	      erase(dest);
 	      addrect(dest);
@@ -2168,7 +1891,6 @@ int game(int mode)
 	}
       
 
-#ifndef EMBEDDED
       /* Draw flying numbers: */
       
       if (flying_numbers_scale != 0 && game_over == 0)
@@ -2178,7 +1900,6 @@ int game(int mode)
 			      (rand() % 128) + 128,
 			      (rand() % 128) + 128);
 	}
-#endif
       
       
       /* Flash "Press Fire" message: */
@@ -2188,34 +1909,20 @@ int game(int mode)
 	{
 	  if ((frame % 30) == 0)
 	    {
-#ifndef EMBEDDED
 	      dest.x = (640 - (images[IMG_PRESS_FIRE] -> w)) / 2;
 	      dest.y = 480 - (images[IMG_PRESS_FIRE] -> h);
 	      dest.w = images[IMG_PRESS_FIRE] -> w;
 	      dest.h = images[IMG_PRESS_FIRE] -> h;
-#else
-	      dest.x = (640 - (images[IMG_PRESS_FIRE] -> h * 2)) / 2;
-	      dest.y = 480 - (images[IMG_PRESS_FIRE] -> w * 2);
-	      dest.w = images[IMG_PRESS_FIRE] -> h * 2;
-	      dest.h = images[IMG_PRESS_FIRE] -> w * 2;
-#endif
 	      
 	      my_blit(images[IMG_PRESS_FIRE], NULL, screen, &dest);
 	      addrect(dest);
 	    }
 	  else if ((frame % 15) == 0)
 	    {
-#ifndef EMBEDDED
 	      dest.x = (640 - (images[IMG_PRESS_FIRE] -> w)) / 2;
 	      dest.y = 480 - (images[IMG_PRESS_FIRE] -> h);
 	      dest.w = images[IMG_PRESS_FIRE] -> w;
 	      dest.h = images[IMG_PRESS_FIRE] -> h;
-#else
-	      dest.x = (640 - (images[IMG_PRESS_FIRE] -> h * 2)) / 2;
-	      dest.y = 480 - (images[IMG_PRESS_FIRE] -> w * 2);
-	      dest.w = images[IMG_PRESS_FIRE] -> h * 2;
-	      dest.h = images[IMG_PRESS_FIRE] -> w * 2;
-#endif
 	      
 	      erase(dest);
 	      addrect(dest);
@@ -2271,9 +1978,7 @@ int game(int mode)
 	    {
 	      level[player]--;
 	      half_level[player] = 1;
-#ifndef EMBEDDED
 	      flying_numbers_scale = 20;
-#endif
 	    }
 	  
 	  
@@ -2331,10 +2036,8 @@ int game(int mode)
 	    }
 	  else
 	    {
-#ifndef SDL_MIXER_BUG
 	      if (Mix_Playing(2) != 0)
 		Mix_HaltChannel(2);
-#endif
 	    }
 	}
       
@@ -2410,7 +2113,6 @@ int title(void)
   
   /* Draw title screen: */
   
-#ifndef EMBEDDED
   dest.x = 0;
   dest.y = 0;
   dest.w = 640;
@@ -2422,19 +2124,6 @@ int title(void)
   dest.y = images[IMG_TITLE_TITLE] -> h;
   dest.w = 640;
   dest.h = (480 - (images[IMG_TITLE_TITLE] -> h));
-#else  
-  dest.x = 0;
-  dest.y = 0;
-  dest.w = 640;
-  dest.h = images[IMG_TITLE_TITLE] -> w * 2;
-  
-  my_blit(images[IMG_TITLE_TITLE], NULL, screen, &dest);
-  
-  dest.x = 0;
-  dest.y = images[IMG_TITLE_TITLE] -> w * 2;
-  dest.w = 640;
-  dest.h = (480 - (images[IMG_TITLE_TITLE] -> w * 2));
-#endif
   
   my_fillrect(screen, &dest,
 	      SDL_MapRGB(screen->format, 0x00, 0x00, 0x00));
@@ -2446,30 +2135,16 @@ int title(void)
   
   for (i = 0; i < NUM_TITLE_OPTIONS; i++)
     {
-#ifndef EMBEDDED
       dest.x = (640 - (images[title_option_images[i]] -> w)) / 2;
       dest.y = y;
       dest.w = images[title_option_images[i]] -> w;
       dest.h = images[title_option_images[i]] -> h;
-#else
-      dest.x = (640 - (images[title_option_images[i]] -> h * 2)) / 2;
-      dest.y = y;
-      dest.w = images[title_option_images[i]] -> h * 2;
-      dest.h = images[title_option_images[i]] -> w * 2;
-#endif
 
-#ifdef EMBEDDED
-      if (can_continue || i != TITLE_OPTION_CONTINUE)
-#endif 
-        my_blit(images[title_option_images[i] + 1], NULL, screen, &dest);
+      my_blit(images[title_option_images[i] + 1], NULL, screen, &dest);
       
       title_option_y[i] = y;
      
-#ifndef EMBEDDED
       y = y + (images[title_option_images[i]] -> h);
-#else
-      y = y + (images[title_option_images[i]] -> w * 2);
-#endif
     }
 
 
@@ -2490,39 +2165,17 @@ int title(void)
 	    {
 	      key = event.key.keysym.sym;
 	      
-#ifndef EMBEDDED
 	      if (key == SDLK_UP && option > 0)
 		option--;
 	      else if (key == SDLK_DOWN && option < NUM_TITLE_OPTIONS - 1)
 		option++;
-#else
-	      if (key == SDLK_RIGHT && option > 0)
-		option--;
-	      else if (key == SDLK_LEFT && option < NUM_TITLE_OPTIONS - 1)
-		option++;
-#endif
 	      else if (key == SDLK_ESCAPE)
 		option = TITLE_OPTION_EXIT;
-
-#ifdef EMBEDDED
-	      if (option == TITLE_OPTION_CONTINUE && !can_continue)
-	      {
-		if (key == SDLK_RIGHT)
-		  option--;
-		else if (key == SDLK_LEFT)
-	          option++;
-	      }
-#endif
 	    }
 	  else if (event.type == SDL_MOUSEBUTTONDOWN)
 	    {
-#ifndef EMBEDDED
 	      bx = event.button.x;
 	      by = event.button.y;
-#else
-              bx = event.button.y * 2;
-	      by = 480 - event.button.x * 2;
-#endif
 
 	      if (bx >= option_box.x &&
 		  bx <= option_box.x + option_box.w)
@@ -2532,21 +2185,10 @@ int title(void)
 		      if (by >= title_option_y[i] &&
 			  (by <=
 			   (title_option_y[i] +
-#ifndef EMBEDDED
 			    images[title_option_images[i]] -> h)))
-#else
-			    images[title_option_images[i]] -> w * 2)))
-#endif
 			{
-#ifdef EMBEDDED
-			  if (i != TITLE_OPTION_CONTINUE || can_continue)
-			  {
-#endif
 			    option = i;
 			    key = SDLK_RETURN;
-#ifdef EMBEDDED
-			  }
-#endif
 			}
 		    }
 		}
@@ -2567,20 +2209,11 @@ int title(void)
 	    {
 	      /* Unhighlight the old option: */
 	      
-#ifndef EMBEDDED
 	      dest.x = (640 -
 			(images[title_option_images[old_option]] -> w)) / 2;
 	      dest.y = title_option_y[old_option];
 	      dest.w = images[title_option_images[old_option]] -> w;
 	      dest.h = images[title_option_images[old_option]] -> h;
-#else
-	      dest.x = ((640 -
-			 (images[title_option_images[old_option]] -> h) * 2)
-			/ 2);
-	      dest.y = title_option_y[old_option];
-	      dest.w = images[title_option_images[old_option]] -> h * 2;
-	      dest.h = images[title_option_images[old_option]] -> w * 2;
-#endif
 	      
 	      my_blit(images[title_option_images[old_option] + 1],
 			      NULL, screen, &dest);
@@ -2589,20 +2222,11 @@ int title(void)
 	  
 	  /* Highlight the new option: */
 	  
-#ifndef EMBEDDED
 	  dest.x = (640 -
 		    (images[title_option_images[option]] -> w)) / 2;
 	  dest.y = title_option_y[option];
 	  dest.w = images[title_option_images[option]] -> w;
 	  dest.h = images[title_option_images[option]] -> h;
-#else
-	  dest.x = ((640 -
-		     (images[title_option_images[option]] -> h) * 2)
-		    / 2);
-	  dest.y = title_option_y[option];
-	  dest.w = images[title_option_images[option]] -> h * 2;
-	  dest.h = images[title_option_images[option]] -> w * 2;
-#endif
 
 
 	  
@@ -2733,7 +2357,6 @@ void setup(void)
   
   if (use_fullscreen == 0)
     {
-#ifndef EMBEDDED
       screen = SDL_SetVideoMode(640, 480, 16, 0);
       
       if (screen == NULL)
@@ -2744,18 +2367,6 @@ void setup(void)
 		  "%s\n\n", SDL_GetError());
 	  exit(1);
 	}
-#else
-      screen = SDL_SetVideoMode(240, 320, 16, 0);
-      
-      if (screen == NULL)
-	{
-	  fprintf(stderr,
-		  "\nError: I could not set up video for 240x320 mode.\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", SDL_GetError());
-	  exit(1);
-	}
-#endif
     }
   
   seticon();
@@ -2774,7 +2385,6 @@ void setup(void)
     {
       /* Load image file: */
      
-#ifndef EMBEDDED
       image = IMG_Load(image_names[i]);
       
       if (image == NULL)
@@ -2786,24 +2396,10 @@ void setup(void)
                   "%s\n\n", image_names[i], SDL_GetError());
           exit(1);
 	}
-#else
-      image = SDL_LoadBMP(image_names[i]);
-      
-      if (image == NULL)
-	{
-	  fprintf(stderr,
-                  "\nError: I couldn't load a graphics file:\n"
-                  "%s\n"
-                  "The Simple DirectMedia error that occured was:\n"
-                  "%s\n\n", image_names[i], SDL_GetError());
-          exit(1);
-	}
-#endif
       
       
       /* Set transparency: */
       
-/* #ifndef EMBEDDED */
       images[i] = SDL_DisplayFormat(image);
       if (images[i] == NULL)
 	{
@@ -2814,7 +2410,6 @@ void setup(void)
 		  "%s\n\n", image_names[i], SDL_GetError());
 	  exit(1);
 	}
-/* #endif */
       
       if (SDL_SetColorKey(images[i], (SDL_SRCCOLORKEY | SDL_RLEACCEL),
 			  SDL_MapRGB(images[i] -> format,
@@ -2828,47 +2423,29 @@ void setup(void)
 	  exit(1);
 	}
      
-#ifndef EMBEDDED
       SDL_FreeSurface(image);
-#endif
       
       
       /* Show "loading" and percentage bar: */
       
       if (i == IMG_LOADING)
 	{
-#ifndef EMBEDDED
 	  dest.x = (640 - (images[IMG_LOADING] -> w)) / 2;
 	  dest.y = (480 - (images[IMG_LOADING] -> h)) / 2;
 	  dest.w = images[IMG_LOADING] -> w;
 	  dest.h = images[IMG_LOADING] -> h;
-#else
-	  dest.x = (640 - (images[IMG_LOADING] -> h * 2)) / 2;
-	  dest.y = (480 - (images[IMG_LOADING] -> w * 2)) / 2;
-	  dest.w = images[IMG_LOADING] -> h * 2;
-	  dest.h = images[IMG_LOADING] -> w * 2;
-#endif
 	  
 	  my_blit(images[IMG_LOADING], NULL, screen, &dest);
 	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
 	}
       else if (i >= IMG_BAR)
 	{
-#ifndef EMBEDDED
 	  dest.x = (((640 - (images[IMG_BAR] -> w)) * i) /
 		    (NUM_IMAGES + NUM_SOUNDS));
 	  dest.y = (((480 - (images[IMG_LOADING] -> h)) / 2) +
 		    (images[IMG_LOADING] -> h));
 	  dest.w = images[IMG_BAR] -> w;
 	  dest.h = images[IMG_BAR] -> h;
-#else
-	  dest.x = (((640 - (images[IMG_BAR] -> h * 2)) * i) /
-		    (NUM_IMAGES + NUM_SOUNDS));
-	  dest.y = (((480 - (images[IMG_LOADING] -> w * 2)) / 2) +
-		    (images[IMG_LOADING] -> w * 2));
-	  dest.w = images[IMG_BAR] -> h * 2;
-	  dest.h = images[IMG_BAR] -> w * 2;
-#endif
 	  
 	  my_blit(images[IMG_BAR], NULL, screen, &dest);
 	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
@@ -2911,7 +2488,6 @@ void setup(void)
   
   /* Determine widest title screen option image: */
 
-#ifndef EMBEDDED  
   option_box.w = (widest(images[IMG_TITLE_ONE_PLAYER] -> w,
 		 widest(images[IMG_TITLE_TWO_PLAYERS] -> w,
 		widest(images[IMG_TITLE_TWO_PLAYER_VS] -> w,
@@ -2926,22 +2502,6 @@ void setup(void)
 		  (images[IMG_TITLE_OPTIONS] -> h) +
 		  (images[IMG_TITLE_HIGHSCORE] -> h) +
 		  (images[IMG_TITLE_EXIT] -> h));
-#else
-  option_box.w = (widest(images[IMG_TITLE_ONE_PLAYER] -> h * 2,
-		 widest(images[IMG_TITLE_TWO_PLAYERS] -> h * 2,
-		 widest(images[IMG_TITLE_CONTINUE] -> h * 2,
-	       widest(images[IMG_TITLE_OPTIONS] -> h * 2,
-	      widest(images[IMG_TITLE_HIGHSCORE]->h * 2,
-	     images[IMG_TITLE_EXIT]->h * 2))))) + 4);
-  
-  option_box.h = ((images[IMG_TITLE_ONE_PLAYER] -> w * 2) +
-		  (images[IMG_TITLE_TWO_PLAYERS] -> w * 2) +
-		  (images[IMG_TITLE_CONTINUE] -> w * 2) +
-		  (images[IMG_TITLE_OPTIONS] -> w * 2) +
-		  (images[IMG_TITLE_HIGHSCORE] -> w * 2) +
-		  (images[IMG_TITLE_EXIT] -> w * 2));
-#endif
-
   
   option_box.x = (640 - option_box.w) / 2;
   option_box.y = (640 - option_box.h) / 2;
@@ -2968,21 +2528,12 @@ void setup(void)
 	  
 	  /* Draw percentage bar: */
 	  
-#ifndef EMBEDDED
 	  dest.x = (((640 - (images[IMG_BAR] -> w)) * (i + NUM_IMAGES)) /
 		    (NUM_IMAGES + NUM_SOUNDS));
 	  dest.y = (((480 - (images[IMG_LOADING] -> h)) / 2) +
 		    (images[IMG_LOADING] -> h));
 	  dest.w = images[IMG_BAR] -> w;
 	  dest.h = images[IMG_BAR] -> h;
-#else
-	  dest.x = (((640 - (images[IMG_BAR] -> h * 2)) * (i + NUM_IMAGES)) /
-		    (NUM_IMAGES + NUM_SOUNDS));
-	  dest.y = (((480 - (images[IMG_LOADING] -> w * 2)) / 2) +
-		    (images[IMG_LOADING] -> w * 2));
-	  dest.w = images[IMG_BAR] -> h * 2;
-	  dest.h = images[IMG_BAR] -> w * 2;
-#endif
 	  
 	  my_blit(images[IMG_BAR], NULL, screen, &dest);
 	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
@@ -3006,7 +2557,6 @@ void setup(void)
 	}
       
      
-#ifndef EMBEDDED
       highscore_music = Mix_LoadMUS(MUS_HIGHSCORE);
       if (highscore_music == NULL)
 	{
@@ -3017,7 +2567,6 @@ void setup(void)
 		  "%s\n\n", MUS_TITLE, SDL_GetError());
 	  exit(1);
 	}
-#endif
       
       
       for (i = 0; i < NUM_GAME_MUSICS; i++)
@@ -3086,17 +2635,10 @@ int widest(int w1, int w2)
 
 void addrect(SDL_Rect rect)
 {
-#ifndef EMBEDDED
   rects[num_rects].x = rect.x;
   rects[num_rects].y = rect.y;
   rects[num_rects].w = rect.w;
   rects[num_rects].h = rect.h;
-#else
-  rects[num_rects].x = 240 - rect.y / 2 - rect.h / 2;
-  rects[num_rects].y = rect.x / 2;
-  rects[num_rects].w = rect.h / 2;
-  rects[num_rects].h = rect.w / 2;
-#endif
 
   num_rects++;
 }
@@ -3183,9 +2725,7 @@ void playsound(int snd, int chan)
 #ifndef NOSOUND
   if (use_sound == 1)
     {
-#ifdef SDL_MIXER_BUG
       chan = -1;
-#endif
       Mix_PlayChannel(chan, sounds[snd], 0);
       Mix_SetPanning(chan, 255, 255);
     }
@@ -3234,17 +2774,10 @@ void drawscore(int score, int player)
   
   /* Draw (or erase) high score message: */
 
-#ifndef EMBEDDED  
   dest.x = 416 - (images[IMG_HIGHSCORE] -> w);
   dest.y = 2;
   dest.w = (images[IMG_HIGHSCORE] -> w);
   dest.h = (images[IMG_HIGHSCORE] -> h);
-#else
-  dest.x = 416 - (images[IMG_HIGHSCORE] -> h * 2);
-  dest.y = 2;
-  dest.w = (images[IMG_HIGHSCORE] -> h * 2);
-  dest.h = (images[IMG_HIGHSCORE] -> w * 2);
-#endif
   
   if (score >= highscore)
     my_blit(images[IMG_HIGHSCORE], NULL, screen, &dest);
@@ -3275,17 +2808,10 @@ int pausescreen(void)
   
   /* Draw "PAUSED" message: */
 
-#ifndef EMBEDDED  
   dest.x = (640 - (images[IMG_PAUSED] -> w)) / 2;
   dest.y = (480 - (images[IMG_PAUSED] -> h)) / 2;
   dest.w = images[IMG_PAUSED] -> w;
   dest.h = images[IMG_PAUSED] -> h;
-#else
-  dest.x = (640 - (images[IMG_PAUSED] -> h * 2)) / 2;
-  dest.y = (480 - (images[IMG_PAUSED] -> w * 2)) / 2;
-  dest.w = images[IMG_PAUSED] -> h * 2;
-  dest.h = images[IMG_PAUSED] -> w * 2;
-#endif
   
   my_blit(images[IMG_PAUSED], NULL, screen, &dest);
   my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
@@ -3340,17 +2866,10 @@ int pausescreen(void)
   
   /* Erase "PAUSED" message: */
 
-#ifndef EMBEDDED  
   dest.x = (640 - (images[IMG_PAUSED] -> w)) / 2;
   dest.y = (480 - (images[IMG_PAUSED] -> h)) / 2;
   dest.w = images[IMG_PAUSED] -> w;
   dest.h = images[IMG_PAUSED] -> h;
-#else
-  dest.x = (640 - (images[IMG_PAUSED] -> h * 2)) / 2;
-  dest.y = (480 - (images[IMG_PAUSED] -> w * 2)) / 2;
-  dest.w = images[IMG_PAUSED] -> h * 2;
-  dest.h = images[IMG_PAUSED] -> w * 2;
-#endif
   
   erase(dest);
   my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
@@ -3386,17 +2905,10 @@ int optionscreen(void)
   
   /* Draw "OPTIONS" title: */
 
-#ifndef EMBEDDED  
   dest.x = (640 - (images[IMG_OPTIONS_OPTIONS] -> w)) / 2;
   dest.y = 0;
   dest.w = images[IMG_OPTIONS_OPTIONS] -> w;
   dest.h = images[IMG_OPTIONS_OPTIONS] -> h;
-#else
-  dest.x = (640 - (images[IMG_OPTIONS_OPTIONS] -> h * 2)) / 2;
-  dest.y = 0;
-  dest.w = images[IMG_OPTIONS_OPTIONS] -> h * 2;
-  dest.h = images[IMG_OPTIONS_OPTIONS] -> w * 2;
-#endif
   my_blit(images[IMG_OPTIONS_OPTIONS], NULL, screen, &dest);
   
   
@@ -3404,13 +2916,8 @@ int optionscreen(void)
 
   dest.x = 0;
   dest.y = 84;
-#ifndef EMBEDDED
   dest.w = images[IMG_OPTIONS_DETAIL] -> w;
   dest.h = images[IMG_OPTIONS_DETAIL] -> h;
-#else
-  dest.w = images[IMG_OPTIONS_DETAIL] -> h * 2;
-  dest.h = images[IMG_OPTIONS_DETAIL] -> w * 2;
-#endif
   my_blit(images[IMG_OPTIONS_DETAIL], NULL, screen, &dest);
   
   show_option_img(1, 84, IMG_OPTIONS_NORMAL + zen * 2);
@@ -3418,30 +2925,18 @@ int optionscreen(void)
   
   /* Draw "Player One" and "Player Two": */
 
-#ifndef EMBEDDED  
   show_option_img(0, 198 - (images[IMG_OPTIONS_PLAYER_ONE] -> h),
 		  IMG_OPTIONS_PLAYER_ONE);
   show_option_img(1, 198 - (images[IMG_OPTIONS_PLAYER_TWO] -> h),
 		  IMG_OPTIONS_PLAYER_TWO);
-#else
-  show_option_img(0, 198 - (images[IMG_OPTIONS_PLAYER_ONE] -> w * 2),
-		  IMG_OPTIONS_PLAYER_ONE);
-  show_option_img(1, 198 - (images[IMG_OPTIONS_PLAYER_TWO] -> w * 2),
-		  IMG_OPTIONS_PLAYER_TWO);
-#endif
   
   
   /* Draw "Difficulty": */
   
   dest.x = 0;
   dest.y = 198;
-#ifndef EMBEDDED
   dest.w = images[IMG_OPTIONS_DIFFICULTY] -> w;
   dest.h = images[IMG_OPTIONS_DIFFICULTY] -> h;
-#else
-  dest.w = images[IMG_OPTIONS_DIFFICULTY] -> h * 2;
-  dest.h = images[IMG_OPTIONS_DIFFICULTY] -> w * 2;
-#endif
   my_blit(images[IMG_OPTIONS_DIFFICULTY], NULL, screen, &dest);
 
 
@@ -3488,17 +2983,10 @@ int optionscreen(void)
   
   /* Draw OK button: */
 
-#ifndef EMBEDDED  
   dest.x = (640 - (images[IMG_OPTIONS_OK] -> w)) / 2;
   dest.y = 480 - (images[IMG_OPTIONS_OK] -> h);
   dest.w = images[IMG_OPTIONS_OK] -> w;
   dest.h = images[IMG_OPTIONS_OK] -> h;
-#else
-  dest.x = (640 - (images[IMG_OPTIONS_OK] -> h * 2)) / 2;
-  dest.y = 480 - (images[IMG_OPTIONS_OK] -> w * 2);
-  dest.w = images[IMG_OPTIONS_OK] -> h * 2;
-  dest.h = images[IMG_OPTIONS_OK] -> w * 2;
-#endif
   
   my_blit(images[IMG_OPTIONS_OK_OFF], NULL, screen, &dest);
   
@@ -3528,11 +3016,7 @@ int optionscreen(void)
 		  which_option = OPTIONS_OPTION_OK;
 		  done = 1;
 		}
-#ifndef EMBEDDED
 	      else if (key == SDLK_UP)
-#else
-	      else if (key == SDLK_RIGHT)
-#endif
 		{
 		  if (which_option > 0)
 		    which_option--;
@@ -3553,11 +3037,7 @@ int optionscreen(void)
 			which_option = OPTIONS_OPTION_EFFECTS - 1;
 		    }
 		}
-#ifndef EMBEDDED
 	      else if (key == SDLK_DOWN)
-#else
-	      else if (key == SDLK_LEFT)
-#endif
 		{
 		  if (which_option < NUM_OPTIONS_OPTIONS - 1)
 		    which_option++;
@@ -3578,11 +3058,7 @@ int optionscreen(void)
 			which_option = OPTIONS_OPTION_OK;
 		    }
 		}
-#ifndef EMBEDDED
 	      else if (key == SDLK_LEFT || key == SDLK_RIGHT ||
-#else
-	      else if (key == SDLK_DOWN || key == SDLK_UP ||
-#endif
 		       key == SDLK_SPACE || key == SDLK_RETURN)
 		{
 		  /* Any of the keys control toggles: */
@@ -3655,24 +3131,13 @@ int optionscreen(void)
 	    }
 	  else if (event.type == SDL_MOUSEBUTTONDOWN)
 	    {
-#ifndef EMBEDDED
 	      bx = event.button.x;
 	      by = event.button.y;
-#else
-              bx = event.button.y * 2;
-	      by = 480 - event.button.x * 2;
-#endif
+
 	      /* Click - figure out where! */
-	      
-#ifndef EMBEDDED
 	      if (by >= 84 &&
 		  by <= 84 + (images[IMG_OPTIONS_NORMAL] -> h) &&
 		  bx >= 640 - (images[IMG_OPTIONS_NORMAL] -> w))
-#else
-	      if (by >= 84 &&
-		  by <= 84 + (images[IMG_OPTIONS_NORMAL] -> w * 2) &&
-		  bx >= 640 - (images[IMG_OPTIONS_NORMAL] -> h * 2))
-#endif
 		{
 		  /* Detail: */
 		  
@@ -3683,20 +3148,12 @@ int optionscreen(void)
 		    old_which_option = -1;
 		}
 	      else if (by >= 198 &&
-#ifndef EMBEDDED
 		       by <= (198 + (images[IMG_OPTIONS_NORMAL] -> h)))
-#else
-		       by <= (198 + (images[IMG_OPTIONS_NORMAL] -> w * 2)))
-#endif
 		{
 		  /* Difficulty: */
 		  
 		  if (bx >= 220 &&
-#ifndef EMBEDDED
 		      bx <= (220 + (images[IMG_OPTIONS_NORMAL] -> w)))
-#else
-		      bx <= (220 + (images[IMG_OPTIONS_NORMAL] -> h * 2)))
-#endif
 		    {
 		      /* Player one: */
 		      
@@ -3706,11 +3163,7 @@ int optionscreen(void)
 		      if (old_which_option == which_option)
 			old_which_option = -1;
 		    }
-#ifndef EMBEDDED
 		  else if (bx >= (640 - (images[IMG_OPTIONS_NORMAL] -> w)))
-#else
-		  else if (bx >= (640 - (images[IMG_OPTIONS_NORMAL] -> h * 2)))
-#endif
 		    {
 		      /* Player two: */
 		      
@@ -3721,17 +3174,10 @@ int optionscreen(void)
 			old_which_option = -1;
 		    }
 		}
-#ifndef EMBEDDED
 	      else if (by >= 480 - (images[IMG_OPTIONS_OK] -> h) &&
 		       bx >= (640 - (images[IMG_OPTIONS_OK] -> w)) / 2 &&
 		       bx <= ((640 - (images[IMG_OPTIONS_OK] -> w))
 					  / 2) + (images[IMG_OPTIONS_OK] -> w))
-#else
-	      else if (by >= 480 - (images[IMG_OPTIONS_OK] -> w * 2) &&
-		       bx >= (640 - (images[IMG_OPTIONS_OK] -> h * 2)) / 2 &&
-		       bx <= ((640 - (images[IMG_OPTIONS_OK] -> h * 2))
-			  / 2) + (images[IMG_OPTIONS_OK] -> h * 2))
-#endif
 		{
 		  /* OK button: */
 		  
@@ -3829,17 +3275,10 @@ int optionscreen(void)
 	    }
 	  else if (old_which_option == OPTIONS_OPTION_OK)
 	    {
-#ifndef EMBEDDED
 	      dest.x = (640 - (images[IMG_OPTIONS_OK] -> w)) / 2;
 	      dest.y = 480 - (images[IMG_OPTIONS_OK] -> h);
 	      dest.w = images[IMG_OPTIONS_OK] -> w;
 	      dest.h = images[IMG_OPTIONS_OK] -> h;
-#else
-	      dest.x = (640 - (images[IMG_OPTIONS_OK] -> h * 2)) / 2;
-	      dest.y = 480 - (images[IMG_OPTIONS_OK] -> w * 2);
-	      dest.w = images[IMG_OPTIONS_OK] -> h * 2;
-	      dest.h = images[IMG_OPTIONS_OK] -> w * 2;
-#endif	 
 	      
 	      my_blit(images[IMG_OPTIONS_OK_OFF], NULL, screen, &dest);
 	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
@@ -3875,17 +3314,10 @@ int optionscreen(void)
 	    }
 	  else if (which_option == OPTIONS_OPTION_OK)
 	    {
-#ifndef EMBEDDED
 	      dest.x = (640 - (images[IMG_OPTIONS_OK] -> w)) / 2;
 	      dest.y = 480 - (images[IMG_OPTIONS_OK] -> h);
 	      dest.w = images[IMG_OPTIONS_OK] -> w;
 	      dest.h = images[IMG_OPTIONS_OK] -> h;
-#else
-	      dest.x = (640 - (images[IMG_OPTIONS_OK] -> h * 2)) / 2;
-	      dest.y = 480 - (images[IMG_OPTIONS_OK] -> w * 2);
-	      dest.w = images[IMG_OPTIONS_OK] -> h * 2;
-	      dest.h = images[IMG_OPTIONS_OK] -> w * 2;
-#endif
 
 	      my_blit(images[IMG_OPTIONS_OK], NULL, screen, &dest);
 	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
@@ -4199,58 +3631,6 @@ FILE * open_option_file(char * mode)
 }
 
 
-#ifdef EMBEDDED
-/* Open the state file: */
-
-FILE * open_state_file(char * mode)
-{
-  char * filename, * home;
-  FILE * fi;
-  
-  
-  /* Get home directory (from $HOME variable)... if we can't determine it,
-     use the current directory ("."): */
-
-  if (getenv("HOME") != NULL)
-    home = getenv("HOME");
-  else
-    home = ".";
-  
-  
-  /* Create the buffer for the filename: */
-  
-  filename = (char *) malloc(sizeof(char) * (strlen(home) +
-					     strlen("/.madbomber-state") + 1));
-  
-  strcpy(filename, home);
-  strcat(filename, "/.madbomber-state");
-  
-  
-  /* Try opening the file: */
-  
-  fi = fopen(filename, mode);
-  
-  if (fi == NULL)
-    {
-      fprintf(stderr, "\nWarning: I could not open the state file "); 
-      
-      if (strcmp(mode, "r") == 0)
-	fprintf(stderr, "for read:");
-      else if (strcmp(mode, "w") == 0)
-	fprintf(stderr, "for write:");
-      
-     fprintf(stderr, "\n%s\n"
-	      "The error that occured was:\n"
-	      "%s\n\n", filename, strerror(errno));
-    }
-  
-  return(fi);
-}
-
-#endif
-
-
-
 /* Show an option image: */
 
 void show_option_img(int horiz, int y, int img)
@@ -4263,20 +3643,11 @@ void show_option_img(int horiz, int y, int img)
   if (horiz == 0)
     dest.x = 220;
   else
-#ifndef EMBEDDED
     dest.x = 640 - (images[img] -> w);
-#else
-    dest.x = 640 - (images[img] -> h * 2);
-#endif
   
   dest.y = y;
-#ifndef EMBEDDED
   dest.w = images[img] -> w;
   dest.h = images[img] -> h;
-#else
-  dest.w = images[img] -> h * 2;
-  dest.h = images[img] -> w * 2;
-#endif
   
   
   /* Draw or erase the spot: */
@@ -4335,8 +3706,6 @@ void show_option_meter(int horiz, int value, int selected)
 		 images[IMG_OPTIONS_0PERCENT] -> h);
 }
 
-
-#ifndef EMBEDDED
 
 /* Draw flying numbers on the screen: */
 
@@ -4404,8 +3773,6 @@ void erase_flying_numbers(int scale)
   erase(dest);
   addrect(dest);
 }
-
-#endif
 
 
 /* High Score Screen: */
@@ -4494,7 +3861,6 @@ int highscorescreen(void)
 	    {
 	      y++;
 	 
-#ifndef EMBEDDED
 	      src.x = 0;
 	      src.y = 0;
 	      src.w = 32;
@@ -4513,26 +3879,6 @@ int highscorescreen(void)
 	      my_blit(images[IMG_BACKGROUND], &dest, screen, &dest);
 	      my_blit(images[img], &src, screen, &dest);
 	      my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
-#else
-	      src.x = 32 - (y / 2);
-	      src.y = 0;
-	      src.w = y / 2;
-	      src.h = 32;
-
-	      if (y < 61)
-	        dest.x = 240 - 63;
-	      else
-		dest.x = 240 - 64;
-	      dest.y = 250;
-	      
-	      dest.w = y / 2;
-	      dest.h = 32;
-
-
-	      SDL_BlitSurface(images[IMG_BACKGROUND], &dest, screen, &dest);
-	      SDL_BlitSurface(images[img], &src, screen, &dest);
-	      SDL_UpdateRect(screen, dest.x, dest.y, dest.w, dest.h);
-#endif
 	    }
 	  
 
@@ -4635,9 +3981,7 @@ int spraytext(char * str, int y, int img, int scale)
       
       x = x + (scale * 6);
     
-#ifndef EMBEDDED
       SDL_Delay(30);
-#endif
       
       
       /* Handle events: */
@@ -4663,10 +4007,8 @@ int spraytext(char * str, int y, int img, int scale)
   SDL_Delay(100);
   
 #ifndef NOSOUND
-#ifndef SDL_MIXER_BUG
   if (use_sound == 1)
     Mix_HaltChannel(2);
-#endif
 #endif
   
   return(0);
@@ -4775,10 +4117,6 @@ void sprayline(int x1, int y1, int x2, int y2, int img)
       
       spraydot(x2, y2, img);
     }
-
-#ifdef EMBEDDED
-  SDL_Flip(screen);
-#endif
 }
 
 
@@ -4791,7 +4129,6 @@ void spraydot(int x, int y, int img)
   
   /* Pick a semi-random spot with a random spray bit: */
  
-#ifndef EMBEDDED
   dest.x = x + (rand() % 3);
   dest.y = y + (rand() % 4);
   dest.w = 4;
@@ -4808,21 +4145,6 @@ void spraydot(int x, int y, int img)
   my_blit(images[img], &src, screen, &dest);
   
   my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
-#else
-  dest.x = 240 - y / 2 - 2;
-  dest.y = x / 2;
-  dest.w = 2;
-  dest.h = 2;
-
-  src.x = (rand() % 6);
-  src.y = (rand() % 6);
-  src.w = 2;
-  src.h = 2;
-
-
-  SDL_BlitSurface(images[img], &src, screen, &dest);
-  /* SDL_UpdateRect(screen, dest.x, dest.y, dest.w, dest.h); */
-#endif
   
   
   /* Pause: */
@@ -4837,11 +4159,7 @@ void spraydot(int x, int y, int img)
   
   if ((rand() % 10) == 0)
     {
-#ifndef EMBEDDED
       add_spraydrip(dest.x, dest.y, img);
-#else
-      add_spraydrip(x, y, img);
-#endif
     }
 
   
@@ -4876,7 +4194,6 @@ void handle_spraydrips(void)
 	  
 	  /* Draw spraydrip: */
 	  
-#ifndef EMBEDDED
 	  src.x = (rand() % ((images[spraydrips[i].img] -> w) - 2));
 	  src.y = (rand() % ((images[spraydrips[i].img] -> h) - 2));
 	  src.w = 2;
@@ -4889,21 +4206,6 @@ void handle_spraydrips(void)
 	  
 	  my_blit(images[spraydrips[i].img], &src, screen, &dest);
 	  my_updaterect(screen, dest.x, dest.y, dest.w, dest.h);
-#else
-	  dest.x = 240 - spraydrips[i].y / 2 - 1;
-	  dest.y = spraydrips[i].x / 2;
-	  dest.w = 1;
-	  dest.h = 1;
-
-	  src.x = (rand() % 6);
-	  src.y = (rand() % 6);
-	  src.w = 1;
-	  src.h = 1;
-
-
-	  SDL_BlitSurface(images[spraydrips[i].img], &src, screen, &dest);
-/*	  SDL_UpdateRect(screen, dest.x, dest.y, dest.w, dest.h); */
-#endif
 	}
     }
 }
@@ -4949,11 +4251,7 @@ int sign_highscore(int player)
   dest.x = 0;
   dest.y = 0;
   dest.w = 640;
-#ifndef EMBEDDED
   dest.h = images[IMG_HIGHSCORE_HIGHSCORE] -> h;
-#else
-  dest.h = images[IMG_HIGHSCORE_HIGHSCORE] -> w * 2;
-#endif
   
   my_blit(images[IMG_HIGHSCORE_HIGHSCORE], NULL, screen, &dest);
   
@@ -5025,11 +4323,7 @@ int sign_highscore(int player)
 	  dest.x = 0;
 	  dest.y = 200;
 	  dest.w = 640;
-#ifndef EMBEDDED
 	  dest.h = images[IMG_HIGHSCORE_LETTERS] -> h;
-#else
-	  dest.h = images[IMG_HIGHSCORE_LETTERS] -> w * 2;
-#endif
 	  
 	  my_fillrect(screen, &dest,
 		       SDL_MapRGB(screen->format, 0, 0, 0));
@@ -5041,7 +4335,6 @@ int sign_highscore(int player)
 	    {
 	      if (highscorer[i] != ' ')
 		{
-#ifndef EMBEDDED
 		  if (highscorer[i] >= '0' && highscorer[i] <= '9')
 		    src.x = ((highscorer[i] - '0') *
 			     (images[IMG_HIGHSCORE_LETTERS] -> w) / 36);
@@ -5064,30 +4357,6 @@ int sign_highscore(int player)
 
 	  	  my_blit(images[IMG_HIGHSCORE_LETTERS], &src,
 				  screen, &dest);
-#else
-		  if (highscorer[i] >= '0' && highscorer[i] <= '9')
-		    src.y = ((highscorer[i] - '0') *
-			     (images[IMG_HIGHSCORE_LETTERS] -> h) / 36);
-		  else if (highscorer[i] >= 'A' && highscorer[i] <= 'Z')
-		    src.y = ((highscorer[i] - 'A' + 10) *
-			     (images[IMG_HIGHSCORE_LETTERS] -> h) / 36);
-
-		  src.x = 0;
-		  src.h = (images[IMG_HIGHSCORE_LETTERS] -> h) / 36;
-		  src.w = images[IMG_HIGHSCORE_LETTERS] -> w;
-		  
-		  dest.y = ((320 - (strlen(highscorer) *
-				    ((images[IMG_HIGHSCORE_LETTERS] -> h) /
-				     36)))
-			    / 2) + (i * (images[IMG_HIGHSCORE_LETTERS] -> h) /
-				    36);
-		  dest.x = 100;
-		  dest.w = src.w;
-		  dest.h = src.h;
-
-		  SDL_BlitSurface(images[IMG_HIGHSCORE_LETTERS] , &src,
-				  screen, &dest);
-#endif
 		  
 		}
 	    }
@@ -5098,11 +4367,7 @@ int sign_highscore(int player)
 	  dest.x = 0;
 	  dest.y = 200;
 	  dest.w = 640;
-#ifndef EMBEDDED
 	  dest.h = images[IMG_HIGHSCORE_LETTERS] -> h;
-#else
-	  dest.h = images[IMG_HIGHSCORE_LETTERS] -> w * 2;
-#endif
 	 
 	  my_updaterect(screen, 0, 200,
 			 640, dest.h);
@@ -5112,7 +4377,6 @@ int sign_highscore(int player)
       
       
 #ifndef NOSOUND
-#ifndef EMBEDDED
       /* Keep playing music: */
       
       if (use_sound == 1)
@@ -5123,7 +4387,6 @@ int sign_highscore(int player)
 	      Mix_VolumeMusic(music_volume * 16);
 	    }
 	}
-#endif
 #endif
       
       
@@ -5144,7 +4407,6 @@ int sign_highscore(int player)
 
 void seticon(void)
 {
-#ifndef EMBEDDED
   int masklen;
   Uint8 * mask;
   SDL_Surface * icon;
@@ -5179,62 +4441,24 @@ void seticon(void)
   
   free(mask);
   SDL_FreeSurface(icon);
-#endif
 }
 
 
 void my_blit(SDL_Surface * src_img, SDL_Rect * src_rect,
 	     SDL_Surface * dest_img, SDL_Rect * dest_rect)
 {
-#ifdef EMBEDDED
-  SDL_Rect src_rect2, dest_rect2;
-
-  if (src_rect != NULL)
-  {
-    src_rect2.x = 240 - src_rect->y / 2 - src_rect->h / 2;
-    src_rect2.y = src_rect->x / 2;
-    src_rect2.w = src_rect->h / 2;
-    src_rect2.h = src_rect->w / 2;
-    src_rect = &src_rect2;
-  }
-
-  if (dest_rect != NULL)
-  {
-    dest_rect2.x = 240 - dest_rect->y / 2 - dest_rect->h / 2;
-    dest_rect2.y = dest_rect->x / 2;
-    dest_rect2.w = dest_rect->h / 2;
-    dest_rect2.h = dest_rect->w / 2;
-    dest_rect = &dest_rect2;
-  }
-#endif
-  
   SDL_BlitSurface(src_img, src_rect, dest_img, dest_rect);
 }
 
 
 void my_updaterect(SDL_Surface * surf, int x, int y, int w, int h)
 {
-#ifndef EMBEDDED
   SDL_UpdateRect(surf, x, y, w, h);
-#else
-  SDL_UpdateRect(surf, 240 - y / 2 - h / 2, x / 2, h / 2, w / 2);
-#endif
 }
 
 
 void my_fillrect(SDL_Surface * surf, SDL_Rect * dest, Uint32 color)
 {
-#ifdef EMBEDDED
-  SDL_Rect dest2;
-  
-  dest2.x = 240 - dest->y / 2 - dest->h / 2;
-  dest2.y = dest->x / 2;
-  dest2.w = dest->h / 2;
-  dest2.h = dest->w / 2;
-  
-  dest = &dest2;
-#endif
-
   SDL_FillRect(surf, dest, color);  
 }
 

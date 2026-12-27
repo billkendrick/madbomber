@@ -10,15 +10,15 @@
 # User-definable stuff:
 
 BIN_PREFIX=/usr/local/bin/
-DATA_PREFIX=/usr/share/madbomber/
+DATA_PREFIX=/usr/local/share/madbomber/
 
 
 # Defaults for Linux:
 
 TARGET=madbomber
 TARGET_DEF=LINUX
-SDL_CFLAGS := $(shell sdl-config --cflags)
-SDL_LDFLAGS := $(shell sdl-config --libs)
+SDL_CFLAGS := $(shell pkg-config sdl --cflags)
+SDL_LDFLAGS := $(shell pkg-config sdl --libs)
 
 
 # Sound-related definitions:
@@ -50,27 +50,17 @@ install:
 nosound:
 	make $(TARGET) MIXER= NOSOUNDFLAG=NOSOUND
 
+# FIXME: Update for SDL3, if it's even still useful!?
 win32:
 	make TARGET_DEF=WIN32 TARGET=madbomber.exe \
 		DATA_PREFIX=data/ IMAGE="-lSDL_image -lpng -lz"
 	cp /usr/local/cross-tools/i386-mingw32/lib/SDL*.dll .
 	chmod 644 SDL*.dll
 
-embedded:
-	make TARGET_DEF=EMBEDDED MIXER= \
-		DATA_PREFIX=/opt/QtPalmtop/share/madbomber/ \
-		SDL_LIB="/usr/local/arm/lib/libSDL_mixer.a /usr/local/arm/lib/libSDL.a -L/opt/Qtopia/sharp/lib -lpthread -lqpe -lqte" \
-		CC=/usr/local/arm/bin/arm-linux-gcc
-	/usr/local/arm/bin/arm-linux-strip ${TARGET}
-
-emtest:
-	make $(TARGET) TARGET_DEF=EMBEDDED DATA_PREFIX=e/
-
 clean:
 	-rm madbomber madbomber.exe
 	-rm *.o
 	-rm SDL*.dll
-	-rm madbomber*.ipk
 
 
 # Main executable:

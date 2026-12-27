@@ -155,27 +155,4 @@ COMPILING FOR WINDOWS USING A CROSS-COMPILER UNDER LINUX/UNIX
     make clean
 
 
-COMPILING THE EMBEDDED VERSION
-------------------------------
-  The embedded version uses a C '#define' called "EMBEDDED" to compile
-  the game using sideways, quarter-sized graphics and mouse (stylus) input,
-  and sideways keyboard control.
-
-  Other differences currently include:
-  
-    * No sound (and, therefore, no sound settings or music)
-    * No "Two Player Vs" mode
-    * The zooming level number effect is removed (for CPU speed consideration)
-
-  To build the embedded version, simply run:
-
-    make embedded
-
-
-  (Once SDL and SDL_image are ported to Zaurus and/or iPAQ-running-Linux,
-  I'll add cross-compiling options to the Makefile.  For now, you're on your
-  own!)
-
-
-
 That's it!
