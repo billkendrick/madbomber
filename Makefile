@@ -17,14 +17,14 @@ DATA_PREFIX=/usr/local/share/madbomber/
 
 TARGET=madbomber
 TARGET_DEF=LINUX
-SDL_CFLAGS := $(shell pkg-config sdl --cflags)
-SDL_LDFLAGS := $(shell pkg-config sdl --libs)
+SDL_CFLAGS := $(shell pkg-config sdl3 --cflags)
+SDL_LDFLAGS := $(shell pkg-config sdl3 --libs)
 
 
 # Sound-related definitions:
 
-MIXER=-lSDL_mixer
-IMAGE=-lSDL_image
+MIXER=-lSDL3_mixer
+IMAGE=-lSDL3_image
 NOSOUNDFLAG=__SOUND
 
 
