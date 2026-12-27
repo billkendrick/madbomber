@@ -38,7 +38,8 @@
 
 /* Image enumerations: */
 
-enum {
+enum
+{
   IMG_LOADING,
   IMG_BAR,
   IMG_TITLE_TITLE,
@@ -146,7 +147,7 @@ enum {
 
 /* Image filenames: */
 
-const char * image_names[NUM_IMAGES] = {
+const char *image_names[NUM_IMAGES] = {
   DATA_PREFIX "images/loading.png",
   DATA_PREFIX "images/bar.png",
   DATA_PREFIX "images/title/title.png",
@@ -253,7 +254,8 @@ const char * image_names[NUM_IMAGES] = {
 
 /* Sound enumerations: */
 
-enum {
+enum
+{
   SND_SELECT,
   SND_CONFIRM,
   SND_FUSE,
@@ -278,7 +280,7 @@ enum {
 
 /* Sound filenames: */
 
-const char * sound_names[NUM_SOUNDS] = {
+const char *sound_names[NUM_SOUNDS] = {
   DATA_PREFIX "sounds/select.wav",
   DATA_PREFIX "sounds/confirm.wav",
   DATA_PREFIX "sounds/fuse.wav",
@@ -307,7 +309,7 @@ const char * sound_names[NUM_SOUNDS] = {
 
 #define NUM_GAME_MUSICS 3
 
-const char * game_music_names[NUM_GAME_MUSICS] = {
+const char *game_music_names[NUM_GAME_MUSICS] = {
   DATA_PREFIX "music/fdn-arab.s3m",
   DATA_PREFIX "music/gluppobe.mod",
   DATA_PREFIX "music/astraltr.mod"
@@ -316,7 +318,8 @@ const char * game_music_names[NUM_GAME_MUSICS] = {
 
 /* Title Options: */
 
-enum {
+enum
+{
   TITLE_OPTION_ONE_PLAYER,
   TITLE_OPTION_TWO_PLAYERS,
   TITLE_OPTION_TWO_PLAYER_VS,
@@ -341,7 +344,8 @@ const int title_option_images[NUM_TITLE_OPTIONS] = {
 
 /* Option screen option enumerations: */
 
-enum {
+enum
+{
   OPTIONS_OPTION_DETAIL,
   OPTIONS_OPTION_PLAYER_ONE,
   OPTIONS_OPTION_PLAYER_TWO,
@@ -360,53 +364,53 @@ enum {
 /* Flying number layouts: */
 
 int flying_number_layouts[8][7] = {
-  {  0,
-   0,  1,
-     0,
-   0,  1,
-     0},
+  {0,
+   0, 1,
+   0,
+   0, 1,
+   0},
 
-  {  1,
-   0,  1,
-     1,
-   1,  0,
-     1},
+  {1,
+   0, 1,
+   1,
+   1, 0,
+   1},
 
-  {  1,
-   0,  1,
-     1,
-   0,  1,
-     1},
+  {1,
+   0, 1,
+   1,
+   0, 1,
+   1},
 
-  {  0,
-   1,  1,
-     1,
-   0,  1,
-     0},
+  {0,
+   1, 1,
+   1,
+   0, 1,
+   0},
 
-  {  1,
-   1,  0,
-     1,
-   0,  1,
-     1},
+  {1,
+   1, 0,
+   1,
+   0, 1,
+   1},
 
-  {  1,
-   1,  0,
-     1,
-   1,  1,
-     1},
+  {1,
+   1, 0,
+   1,
+   1, 1,
+   1},
 
-  {  1,
-   0,  1,
-     0,
-   0,  1,
-     0},
+  {1,
+   0, 1,
+   0,
+   0, 1,
+   0},
 
-  {  1,
-   1,  1,
-     1,
-   1,  1,
-     1}
+  {1,
+   1, 1,
+   1,
+   1, 1,
+   1}
 };
 
 
@@ -414,293 +418,293 @@ int flying_number_layouts[8][7] = {
 
 int graffiti[36][5][2][2] = {
   {
-    /* 0 */
-    { { 2, 0 }, { 0, 4 } },
-    { { 0, 4 }, { 2, 8 } },
-    { { 2, 8 }, { 4, 4 } },
-    { { 4, 4 }, { 2, 0 } },
-    { { 4, 0 }, { 0, 8 } }
-  },
+   /* 0 */
+   {{2, 0}, {0, 4}},
+   {{0, 4}, {2, 8}},
+   {{2, 8}, {4, 4}},
+   {{4, 4}, {2, 0}},
+   {{4, 0}, {0, 8}}
+   },
   {
-    /* 1 */
-    { { 0, 1 }, { 2, 0 } },
-    { { 2, 0 }, { 2, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* 1 */
+   {{0, 1}, {2, 0}},
+   {{2, 0}, {2, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* 2 */
-    { { 1, 1 }, { 2, 0 } },
-    { { 2, 0 }, { 3, 0 } },
-    { { 3, 0 }, { 4, 3 } },
-    { { 4, 3 }, { 0, 8 } },
-    { { 0, 8 }, { 4, 8 } }
-  },
+   /* 2 */
+   {{1, 1}, {2, 0}},
+   {{2, 0}, {3, 0}},
+   {{3, 0}, {4, 3}},
+   {{4, 3}, {0, 8}},
+   {{0, 8}, {4, 8}}
+   },
   {
-    /* 3 */
-    { { 0, 0 }, { 4, 2 } },
-    { { 4, 2 }, { 1, 4 } },
-    { { 1, 4 }, { 4, 6 } },
-    { { 4, 6 }, { 0, 8 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* 3 */
+   {{0, 0}, {4, 2}},
+   {{4, 2}, {1, 4}},
+   {{1, 4}, {4, 6}},
+   {{4, 6}, {0, 8}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* 4 */
-    { { 1, 0 }, { 0, 4 } },
-    { { 0, 4 }, { 4, 4 } },
-    { { 4, 0 }, { 2, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* 4 */
+   {{1, 0}, {0, 4}},
+   {{0, 4}, {4, 4}},
+   {{4, 0}, {2, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* 5 */
-    { { 4, 0 }, { 0, 0 } },
-    { { 0, 0 }, { 0, 5 } },
-    { { 0, 5 }, { 3, 4 } },
-    { { 3, 4 }, { 4, 6 } },
-    { { 4, 6 }, { 0, 8 } }
-  },
+   /* 5 */
+   {{4, 0}, {0, 0}},
+   {{0, 0}, {0, 5}},
+   {{0, 5}, {3, 4}},
+   {{3, 4}, {4, 6}},
+   {{4, 6}, {0, 8}}
+   },
   {
-    /* 6 */
-    { { 4, 0 }, { 0, 6 } },
-    { { 0, 6 }, { 2, 8 } },
-    { { 2, 8 }, { 4, 6 } },
-    { { 4, 6 }, { 2, 4 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* 6 */
+   {{4, 0}, {0, 6}},
+   {{0, 6}, {2, 8}},
+   {{2, 8}, {4, 6}},
+   {{4, 6}, {2, 4}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* 7 */
-    { { 0, 1 }, { 4, 0 } },
-    { { 4, 0 }, { 1, 8 } },
-    { { 1, 4 }, { 4, 3 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* 7 */
+   {{0, 1}, {4, 0}},
+   {{4, 0}, {1, 8}},
+   {{1, 4}, {4, 3}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* 8 */
-    { { 0, 1 }, { 4, 0 } },
-    { { 4, 0 }, { 0, 5 } },
-    { { 0, 5 }, { 2, 8 } },
-    { { 2, 8 }, { 4, 5 } },
-    { { 4, 5 }, { 0, 1 } }
-  },
+   /* 8 */
+   {{0, 1}, {4, 0}},
+   {{4, 0}, {0, 5}},
+   {{0, 5}, {2, 8}},
+   {{2, 8}, {4, 5}},
+   {{4, 5}, {0, 1}}
+   },
   {
-    /* 9 */
-    { { 4, 0 }, { 1, 1 } },
-    { { 1, 1 }, { 0, 4 } },
-    { { 0, 4 }, { 2, 3 } },
-    { { 2, 3 }, { 4, 0 } },
-    { { 4, 0 }, { 3, 8 } }
-  },
+   /* 9 */
+   {{4, 0}, {1, 1}},
+   {{1, 1}, {0, 4}},
+   {{0, 4}, {2, 3}},
+   {{2, 3}, {4, 0}},
+   {{4, 0}, {3, 8}}
+   },
   {
-    /* A */
-    { { 0, 8 }, { 2, 0 } },
-    { { 2, 0 }, { 4, 8 } },
-    { { 0, 7 }, { 4, 4 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* A */
+   {{0, 8}, {2, 0}},
+   {{2, 0}, {4, 8}},
+   {{0, 7}, {4, 4}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* B */
-    { { 0, 8 }, { 0, 0 } },
-    { { 0, 0 }, { 4, 2 } },
-    { { 4, 2 }, { 0, 4 } },
-    { { 0, 4 }, { 4, 6 } },
-    { { 4, 6 }, { 0, 8 } }
-  },
+   /* B */
+   {{0, 8}, {0, 0}},
+   {{0, 0}, {4, 2}},
+   {{4, 2}, {0, 4}},
+   {{0, 4}, {4, 6}},
+   {{4, 6}, {0, 8}}
+   },
   {
-    /* C */
-    { { 4, 0 }, { 0, 4 } },
-    { { 0, 4 }, { 4, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* C */
+   {{4, 0}, {0, 4}},
+   {{0, 4}, {4, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* D */
-    { { 0, 0 }, { 0, 8 } },
-    { { 0, 8 }, { 4, 4 } },
-    { { 4, 4 }, { 0, 0 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* D */
+   {{0, 0}, {0, 8}},
+   {{0, 8}, {4, 4}},
+   {{4, 4}, {0, 0}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* E */
-    { { 4, 0 }, { 0, 2 } },
-    { { 0, 2 }, { 3, 4 } },
-    { { 3, 4 }, { 0, 6 } },
-    { { 0, 6 }, { 4, 8 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* E */
+   {{4, 0}, {0, 2}},
+   {{0, 2}, {3, 4}},
+   {{3, 4}, {0, 6}},
+   {{0, 6}, {4, 8}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* F */
-    { { 4, 0 }, { 0, 1 } },
-    { { 0, 1 }, { 1, 8 } },
-    { { 0, 4 }, { 4, 3 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* F */
+   {{4, 0}, {0, 1}},
+   {{0, 1}, {1, 8}},
+   {{0, 4}, {4, 3}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* G */
-    { { 4, 0 }, { 0, 4 } },
-    { { 0, 4 }, { 4, 8 } },
-    { { 4, 8 }, { 4, 4 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* G */
+   {{4, 0}, {0, 4}},
+   {{0, 4}, {4, 8}},
+   {{4, 8}, {4, 4}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* H */
-    { { 1, 0 }, { 0, 8 } },
-    { { 4, 0 }, { 4, 8 } },
-    { { 0, 4 }, { 5, 3 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* H */
+   {{1, 0}, {0, 8}},
+   {{4, 0}, {4, 8}},
+   {{0, 4}, {5, 3}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* I */
-    { { 3, 0 }, { 2, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* I */
+   {{3, 0}, {2, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* J */
-    { { 4, 0 }, { 4, 6 } },
-    { { 4, 6 }, { 2, 8 } },
-    { { 2, 8 }, { 0, 5 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* J */
+   {{4, 0}, {4, 6}},
+   {{4, 6}, {2, 8}},
+   {{2, 8}, {0, 5}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* K */
-    { { 0, 0 }, { 0, 8 } },
-    { { 3, 0 }, { 0, 4 } },
-    { { 0, 4 }, { 4, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* K */
+   {{0, 0}, {0, 8}},
+   {{3, 0}, {0, 4}},
+   {{0, 4}, {4, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* L */
-    { { 0, 0 }, { 0, 8 } },
-    { { 0, 8 }, { 4, 7 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* L */
+   {{0, 0}, {0, 8}},
+   {{0, 8}, {4, 7}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* M */
-    { { 0, 8 }, { 1, 0 } },
-    { { 1, 0 }, { 2, 4 } },
-    { { 2, 4 }, { 4, 0 } },
-    { { 4, 0 }, { 4, 8 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* M */
+   {{0, 8}, {1, 0}},
+   {{1, 0}, {2, 4}},
+   {{2, 4}, {4, 0}},
+   {{4, 0}, {4, 8}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* N */
-    { { 0, 8 }, { 0, 0 } },
-    { { 0, 0 }, { 4, 8 } },
-    { { 4, 8 }, { 4, 1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* N */
+   {{0, 8}, {0, 0}},
+   {{0, 0}, {4, 8}},
+   {{4, 8}, {4, 1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* O */
-    { { 2, 0 }, { 0, 4 } },
-    { { 0, 4 }, { 2, 8 } },
-    { { 2, 8 }, { 4, 4 } },
-    { { 4, 4 }, { 2, 0 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* O */
+   {{2, 0}, {0, 4}},
+   {{0, 4}, {2, 8}},
+   {{2, 8}, {4, 4}},
+   {{4, 4}, {2, 0}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* P */
-    { { 0, 8 }, { 0, 0 } },
-    { { 0, 0 }, { 4, 2 } },
-    { { 4, 2 }, { 0, 4 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* P */
+   {{0, 8}, {0, 0}},
+   {{0, 0}, {4, 2}},
+   {{4, 2}, {0, 4}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* Q */
-    { { 2, 0 }, { 0, 4 } },
-    { { 0, 4 }, { 2, 8 } },
-    { { 2, 8 }, { 4, 4 } },
-    { { 4, 4 }, { 2, 0 } },
-    { { 2, 4 }, { 4, 8 } }
-  },
+   /* Q */
+   {{2, 0}, {0, 4}},
+   {{0, 4}, {2, 8}},
+   {{2, 8}, {4, 4}},
+   {{4, 4}, {2, 0}},
+   {{2, 4}, {4, 8}}
+   },
   {
-    /* R */
-    { { 0, 8 }, { 0, 0 } },
-    { { 0, 0 }, { 4, 2 } },
-    { { 4, 2 }, { 0, 4 } },
-    { { 0, 4 }, { 4, 8 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* R */
+   {{0, 8}, {0, 0}},
+   {{0, 0}, {4, 2}},
+   {{4, 2}, {0, 4}},
+   {{0, 4}, {4, 8}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* S */
-    { { 4, 0 }, { 0, 3 } },
-    { { 0, 2 }, { 4, 5 } },
-    { { 4, 5 }, { 0, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* S */
+   {{4, 0}, {0, 3}},
+   {{0, 2}, {4, 5}},
+   {{4, 5}, {0, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* T */
-    { { 0, 0 }, { 4, 0 } },
-    { { 2, 0 }, { 1, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* T */
+   {{0, 0}, {4, 0}},
+   {{2, 0}, {1, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* U */
-    { { 0, 0 }, { 0, 8 } },
-    { { 0, 8 }, { 4, 7 } },
-    { { 4, 7 }, { 4, 0 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* U */
+   {{0, 0}, {0, 8}},
+   {{0, 8}, {4, 7}},
+   {{4, 7}, {4, 0}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* V */
-    { { 0, 0 }, { 2, 8 } },
-    { { 2, 8 }, { 4, 0 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* V */
+   {{0, 0}, {2, 8}},
+   {{2, 8}, {4, 0}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* W */
-    { { 0, 0 }, { 1, 8 } },
-    { { 1, 8 }, { 2, 5 } },
-    { { 2, 5 }, { 3, 8 } },
-    { { 3, 8 }, { 4, 0 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* W */
+   {{0, 0}, {1, 8}},
+   {{1, 8}, {2, 5}},
+   {{2, 5}, {3, 8}},
+   {{3, 8}, {4, 0}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* X */
-    { { 0, 0 }, { 4, 8 } },
-    { { 4, 0 }, { 0, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* X */
+   {{0, 0}, {4, 8}},
+   {{4, 0}, {0, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* Y */
-    { { 0, 0 }, { 2, 4 } },
-    { { 4, 0 }, { 0, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  },
+   /* Y */
+   {{0, 0}, {2, 4}},
+   {{4, 0}, {0, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   },
   {
-    /* Z */
-    { { 0, 0 }, { 4, 0 } },
-    { { 4, 0 }, { 0, 8 } },
-    { { 0, 8 }, { 4, 8 } },
-    { { -1, -1 }, { -1, -1 } },
-    { { -1, -1 }, { -1, -1 } }
-  }
+   /* Z */
+   {{0, 0}, {4, 0}},
+   {{4, 0}, {0, 8}},
+   {{0, 8}, {4, 8}},
+   {{-1, -1}, {-1, -1}},
+   {{-1, -1}, {-1, -1}}
+   }
 };
 
 
@@ -722,7 +726,8 @@ int bombs_per_level[8] = {
 
 #define MAX_BOMBS 128
 
-typedef struct bomb_type {
+typedef struct bomb_type
+{
   int alive, x, y;
 } bomb_type;
 
@@ -731,7 +736,8 @@ typedef struct bomb_type {
 
 #define MAX_DROPS 256
 
-typedef struct drop_type {
+typedef struct drop_type
+{
   int alive, timer, x, y, xm, ym;
 } drop_type;
 
@@ -740,7 +746,8 @@ typedef struct drop_type {
 
 #define MAX_SPRAYDRIPS 16
 
-typedef struct spraydrip_type {
+typedef struct spraydrip_type
+{
   int alive, timer, img, x, y;
 } spraydrip_type;
 
@@ -764,9 +771,9 @@ int x[2], width[2], num_buckets[2], score[2];
 char highscorer[13];
 SDL_Window *window;
 SDL_Renderer *renderer;
-SDL_Surface * screen, * zen_background;
+SDL_Surface *screen, *zen_background;
 SDL_Texture *screenTexture;
-SDL_Surface * images[NUM_IMAGES];
+SDL_Surface *images[NUM_IMAGES];
 SDL_Rect option_box;
 SDL_Rect rects[(MAX_BOMBS + MAX_DROPS + 4) * 2 + 128];
 bomb_type bombs[MAX_BOMBS];
@@ -774,10 +781,10 @@ drop_type drops[MAX_DROPS];
 spraydrip_type spraydrips[MAX_SPRAYDRIPS];
 
 #ifndef NOSOUND
-Mix_Chunk * sounds[NUM_SOUNDS];
-Mix_Music * title_music;
-Mix_Music * highscore_music;
-Mix_Music * game_musics[NUM_GAME_MUSICS];
+Mix_Chunk *sounds[NUM_SOUNDS];
+Mix_Music *title_music;
+Mix_Music *highscore_music;
+Mix_Music *game_musics[NUM_GAME_MUSICS];
 #endif
 
 
@@ -797,14 +804,14 @@ void drawscore(int score, int player);
 int pausescreen(void);
 void explodebombs(void);
 void erase(SDL_Rect dest);
-FILE * open_option_file(char * mode);
+FILE *open_option_file(char *mode);
 int optionscreen(void);
 void show_option_img(int horiz, int y, int img);
 void show_option_meter(int horiz, int value, int selected);
 void draw_flying_numbers(int number, int scale, int r, int g, int b);
 void erase_flying_numbers(int scale);
 int highscorescreen(void);
-int spraytext(char * str, int y, int img, int scale);
+int spraytext(char *str, int y, int img, int scale);
 void sprayline(int x1, int y1, int x2, int y2, int img);
 void spraydot(int x, int y, int img);
 void handle_spraydrips(void);
@@ -812,7 +819,7 @@ void add_spraydrip(int x, int y, int img);
 int sign_highscore(int player);
 void seticon(void);
 void my_blit(SDL_Surface * src_img, SDL_Rect * src_rect,
-	     SDL_Surface * dest_img, SDL_Rect * dest_rect);
+             SDL_Surface * dest_img, SDL_Rect * dest_rect);
 void my_fillrect(SDL_Surface * surf, SDL_Rect * dest, Uint32 color);
 #ifndef NOSOUND
 void my_Mix_SetPanning(int t, int l, int r);
@@ -822,12 +829,12 @@ void my_Mix_SetPanning(int t, int l, int r);
 /* --- MAIN --- */
 
 #ifdef WIN32
-main(int argc, char * argv[])
+main(int argc, char *argv[])
 #else
-int main(int argc, char * argv[])
+int main(int argc, char *argv[])
 #endif
 {
-  FILE * fi;
+  FILE *fi;
   int mode, quit, i;
   char temp[512];
 
@@ -841,122 +848,118 @@ int main(int argc, char * argv[])
   /* Check for arguments: */
 
   if (argc == 2)
+  {
+    if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-?") == 0)
     {
-      if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-?") == 0)
-	{
-	  /* Display help stuff: */
-	
-	  printf("\n"
-		 "-------------------------------------"
-		 "------------------------------\n"
-		 "Mad Bomber version " VERSION "\n"
-		 "Copyright (C) 1999-2026 by Bill Kendrick, "
-		 "https://newbreedsoftware.com/madbomber\n"
-		 "-------------------------------------"
-		 "------------------------------\n"
-		 "\n"
-		 "This program is free software; you can redistribute it\n"
-		 "and/or modify it under the terms of the GNU General Public\n"
-		 "License as published by the Free Software Foundation;\n"
-		 "either version 2 of the License, or (at your option) any\n"
-		 "later version.\n"
-		 "\n"
-		 "This program is distributed in the hope that it will be\n"
-		 "useful and entertaning, but WITHOUT ANY WARRANTY; without\n"
-		 "even the implied warranty of MERCHANTABILITY or FITNESS\n"
-		 "FOR A PARTICULAR PURPOSE.  See the GNU General Public\n"
-		 "License for more details.\n"
-		 "\n"
-		 "You should have received a copy of the GNU General Public\n"
-		 "License along with this program; if not, write to the Free\n"
-		 "Software Foundation, Inc., 59 Temple Place, Suite 330,\n"
-		 "Boston, MA  02111-1307  USA\n"
-		 "\n");
-	
-	  printf("Usage: %s [OPTION]\n\n", argv[0]);
-	
-	  printf("Game options\n"
+      /* Display help stuff: */
+
+      printf("\n"
+             "-------------------------------------"
+             "------------------------------\n"
+             "Mad Bomber version " VERSION "\n"
+             "Copyright (C) 1999-2026 by Bill Kendrick, "
+             "https://newbreedsoftware.com/madbomber\n"
+             "-------------------------------------"
+             "------------------------------\n"
+             "\n"
+             "This program is free software; you can redistribute it\n"
+             "and/or modify it under the terms of the GNU General Public\n"
+             "License as published by the Free Software Foundation;\n"
+             "either version 2 of the License, or (at your option) any\n"
+             "later version.\n"
+             "\n"
+             "This program is distributed in the hope that it will be\n"
+             "useful and entertaning, but WITHOUT ANY WARRANTY; without\n"
+             "even the implied warranty of MERCHANTABILITY or FITNESS\n"
+             "FOR A PARTICULAR PURPOSE.  See the GNU General Public\n"
+             "License for more details.\n"
+             "\n"
+             "You should have received a copy of the GNU General Public\n"
+             "License along with this program; if not, write to the Free\n"
+             "Software Foundation, Inc., 59 Temple Place, Suite 330,\n"
+             "Boston, MA  02111-1307  USA\n" "\n");
+
+      printf("Usage: %s [OPTION]\n\n", argv[0]);
+
+      printf("Game options\n"
 #ifndef NOSOUND
-		 "  --disable-sound    Disable sound\n"
+             "  --disable-sound    Disable sound\n"
 #endif
-		 "  --fullscreen       (Try to) run in fullscreen\n"
-		 "\n"
-		 "Help options\n"
-		 "  -?, --help         Show this help message\n"
-		 "  --usage            Display brief usage message\n"
-		 "\n"
-		 "Title screen controls\n"
-		 "  Up/Down            Choose option\n"
-		 "  Space/Return       Activate option\n"
-		 "  Mouse-click        Activate option under mouse pointer\n"
-		 "  Escape             Quit program\n"
-		 "\n"
-		 "Option screen controls\n"
-		 "  Up/Down Arrows     Choose option\n"
-		 "  Space/Return       Activate option\n"
-		 "  Mouse-click        Activate option under mouse pointer\n"
-		 "  Escape             Return to title screen\n"
-		 "\n"
-		 "Game controls\n"
-		 "  Left/Right Arrows  Move buckets\n"
-		 "  Mouse-motion       Move buckets\n"
-		 "  Space/Return       Fire\n"
-		 "  Mouse-click        Fire\n"
-		 "  1/2/3/4            (in Vs. mode) Move Mad Bomber\n"
-		 "                     (1 = left, fast\n"
-		 "                      2 = left, slow\n"
-		 "                      3 = right, slow\n"
-		 "                      4 = right, fast)\n"
-		 "  Tab/P              Pause\n"
-		 "  Escape             Quit game (return to title screen)\n"
-		 "\n");
-	
-	  exit(0);
-	}
-      else if (strcmp(argv[1], "--usage") == 0)
-	{
-	  /* Display usage: */
-	
-	  printf("Usage: %s [-?] [--help] [--usage] [--disable-sound] "
-		 "[--fullscreen]\n",
-		 argv[0]);
-	
-	  exit(0);
-	}
-      else if (strcmp(argv[1], "--disable-sound") == 0)
-	{
-	  /* Turn off sound: */
-	
-	  use_sound = 0;
-	}
-      else if (strcmp(argv[1], "--fullscreen") == 0)
-	{
-	  /* Turn on fullscreen mode: */
-	
-	  use_fullscreen = 1;
-	}
-      else
-	{
-	  /* Display usage (as an error!): */
-	
-	  fprintf(stderr,
-		  "Usage: %s [-?] [--help] [--usage] [--disable-sound] "
-		  "[--fullscreen]\n",
-		  argv[0]);
-	
-	  exit(1);
-	}
+             "  --fullscreen       (Try to) run in fullscreen\n"
+             "\n"
+             "Help options\n"
+             "  -?, --help         Show this help message\n"
+             "  --usage            Display brief usage message\n"
+             "\n"
+             "Title screen controls\n"
+             "  Up/Down            Choose option\n"
+             "  Space/Return       Activate option\n"
+             "  Mouse-click        Activate option under mouse pointer\n"
+             "  Escape             Quit program\n"
+             "\n"
+             "Option screen controls\n"
+             "  Up/Down Arrows     Choose option\n"
+             "  Space/Return       Activate option\n"
+             "  Mouse-click        Activate option under mouse pointer\n"
+             "  Escape             Return to title screen\n"
+             "\n"
+             "Game controls\n"
+             "  Left/Right Arrows  Move buckets\n"
+             "  Mouse-motion       Move buckets\n"
+             "  Space/Return       Fire\n"
+             "  Mouse-click        Fire\n"
+             "  1/2/3/4            (in Vs. mode) Move Mad Bomber\n"
+             "                     (1 = left, fast\n"
+             "                      2 = left, slow\n"
+             "                      3 = right, slow\n"
+             "                      4 = right, fast)\n"
+             "  Tab/P              Pause\n"
+             "  Escape             Quit game (return to title screen)\n"
+             "\n");
+
+      exit(0);
     }
-  else if (argc > 2)
+    else if (strcmp(argv[1], "--usage") == 0)
+    {
+      /* Display usage: */
+
+      printf("Usage: %s [-?] [--help] [--usage] [--disable-sound] "
+             "[--fullscreen]\n", argv[0]);
+
+      exit(0);
+    }
+    else if (strcmp(argv[1], "--disable-sound") == 0)
+    {
+      /* Turn off sound: */
+
+      use_sound = 0;
+    }
+    else if (strcmp(argv[1], "--fullscreen") == 0)
+    {
+      /* Turn on fullscreen mode: */
+
+      use_fullscreen = 1;
+    }
+    else
     {
       /* Display usage (as an error!): */
 
-      fprintf(stderr, "Usage: %s [-?] [--help] [--usage] [--disable-sound] "
-	      "[--fullscreen]\n",
-	      argv[0]);
+      fprintf(stderr,
+              "Usage: %s [-?] [--help] [--usage] [--disable-sound] "
+              "[--fullscreen]\n", argv[0]);
 
       exit(1);
-   }
+    }
+  }
+  else if (argc > 2)
+  {
+    /* Display usage (as an error!): */
+
+    fprintf(stderr, "Usage: %s [-?] [--help] [--usage] [--disable-sound] "
+            "[--fullscreen]\n", argv[0]);
+
+    exit(1);
+  }
 
 
   /* Set defaults: */
@@ -975,71 +978,71 @@ int main(int argc, char * argv[])
   fi = open_option_file("r");
 
   if (fi != NULL)
+  {
+    do
     {
-      do
-	{
-	  fgets(temp, sizeof(temp), fi);
-	
-	  if (!feof(fi))
-	    {
-	      temp[strlen(temp) - 1] = '\0';
-	
-	
-	      /* Parse each line: */
-	
-	      if (strstr(temp, "highscore=") == temp)
-		{
-		  highscore = atoi(temp + 10);
-		
-		  if (highscore == 0)
-		    highscore = 500;
-		}
-	      else if (strstr(temp, "highscorer=") == temp)
-		{
-		  if (strlen(temp) > 11 + sizeof(highscorer))
-		    temp[11 + sizeof(highscorer)] = '\0';
-		
-		  strcpy(highscorer, temp + 11);
-		}
-	      else if (strstr(temp, "details=") == temp)
-		{
-		  if (strcmp(temp + 8, "zen") == 0)
-		    zen = 1;
-		}
-	      else if (strstr(temp, "diff1=") == temp)
-		{
-		  if (strcmp(temp + 6, "hard") == 0)
-		    width[0] = 1;
-		}
-	      else if (strstr(temp, "diff2=") == temp)
-		{
-		  if (strcmp(temp + 6, "hard") == 0)
-		    width[1] = 1;
-		}
-	      else if (strstr(temp, "effects=") == temp)
-		{
-		  effects_volume = atoi(temp + 8);
-		
-		  if (effects_volume < 0)
-		    effects_volume = 0;
-		  else if (effects_volume > 8)
-		    effects_volume = 8;
-		}
-	      else if (strstr(temp, "music=") == temp)
-		{
-		  music_volume = atoi(temp + 6);
-		
-		  if (music_volume < 0)
-		    music_volume = 0;
-		  else if (music_volume > 8)
-		    music_volume = 8;
-		}
-	    }
-	}
-      while (!feof(fi));
+      fgets(temp, sizeof(temp), fi);
 
-      fclose(fi);
+      if (!feof(fi))
+      {
+        temp[strlen(temp) - 1] = '\0';
+
+
+        /* Parse each line: */
+
+        if (strstr(temp, "highscore=") == temp)
+        {
+          highscore = atoi(temp + 10);
+
+          if (highscore == 0)
+            highscore = 500;
+        }
+        else if (strstr(temp, "highscorer=") == temp)
+        {
+          if (strlen(temp) > 11 + sizeof(highscorer))
+            temp[11 + sizeof(highscorer)] = '\0';
+
+          strcpy(highscorer, temp + 11);
+        }
+        else if (strstr(temp, "details=") == temp)
+        {
+          if (strcmp(temp + 8, "zen") == 0)
+            zen = 1;
+        }
+        else if (strstr(temp, "diff1=") == temp)
+        {
+          if (strcmp(temp + 6, "hard") == 0)
+            width[0] = 1;
+        }
+        else if (strstr(temp, "diff2=") == temp)
+        {
+          if (strcmp(temp + 6, "hard") == 0)
+            width[1] = 1;
+        }
+        else if (strstr(temp, "effects=") == temp)
+        {
+          effects_volume = atoi(temp + 8);
+
+          if (effects_volume < 0)
+            effects_volume = 0;
+          else if (effects_volume > 8)
+            effects_volume = 8;
+        }
+        else if (strstr(temp, "music=") == temp)
+        {
+          music_volume = atoi(temp + 6);
+
+          if (music_volume < 0)
+            music_volume = 0;
+          else if (music_volume > 8)
+            music_volume = 8;
+        }
+      }
     }
+    while (!feof(fi));
+
+    fclose(fi);
+  }
 
 
   /* Setup: */
@@ -1052,50 +1055,50 @@ int main(int argc, char * argv[])
 
 #ifndef NOSOUND
   if (use_sound)
-    {
-      Mix_Volume(-1, effects_volume * 16);
-      Mix_VolumeMusic(music_volume * 16);
-    }
+  {
+    Mix_Volume(-1, effects_volume * 16);
+    Mix_VolumeMusic(music_volume * 16);
+  }
 #endif
 
 
   /* MAIN INTERFACE LOOP! */
 
   do
+  {
+    /* Display title screen: */
+
+    mode = title();
+
+
+    /* Decide what to based on title screen command: */
+
+    if (mode == TITLE_OPTION_ONE_PLAYER ||
+        mode == TITLE_OPTION_TWO_PLAYERS ||
+        mode == TITLE_OPTION_TWO_PLAYER_VS)
     {
-      /* Display title screen: */
+      /* Stop music: */
 
-      mode = title();
-
-
-      /* Decide what to based on title screen command: */
-
-      if (mode == TITLE_OPTION_ONE_PLAYER ||
-	  mode == TITLE_OPTION_TWO_PLAYERS ||
-	  mode == TITLE_OPTION_TWO_PLAYER_VS)
-	{
-	  /* Stop music: */
-	
 #ifndef NOSOUND
-	  if (use_sound == 1)
-	    Mix_HaltMusic();
+      if (use_sound == 1)
+        Mix_HaltMusic();
 #endif
-	
-	  quit = game(mode);
-	}
-      else if (mode == TITLE_OPTION_OPTIONS)
-	{
-	  quit = optionscreen();
-	}
-      else if (mode == TITLE_OPTION_EXIT)
-	{
-	  quit = 1;
-	}
-      else if (mode == TITLE_OPTION_HIGHSCORE)
-	{
-	  quit = highscorescreen();
-	}
+
+      quit = game(mode);
     }
+    else if (mode == TITLE_OPTION_OPTIONS)
+    {
+      quit = optionscreen();
+    }
+    else if (mode == TITLE_OPTION_EXIT)
+    {
+      quit = 1;
+    }
+    else if (mode == TITLE_OPTION_HIGHSCORE)
+    {
+      quit = highscorescreen();
+    }
+  }
   while (quit == 0);
 
 
@@ -1103,79 +1106,79 @@ int main(int argc, char * argv[])
 
   fi = open_option_file("w");
   if (fi != NULL)
+  {
+    /* Comment at the top (I wish _everyone_ did this!) */
+
+    fprintf(fi, "# Mad Bomber options file\n\n");
+
+
+    /* High score: */
+
+    fprintf(fi, "# Highscore:\n\n");
+    fprintf(fi, "highscore=%d\n\n", highscore);
+    fprintf(fi, "highscorer=%s\n\n\n", highscorer);
+
+
+    /* Background details: */
+
+    fprintf(fi,
+            "# Set \"details\" to \"zen\" for plain background,\n"
+            "# or \"normal\" for photorealistic background.\n\n"
+            "# (Default: normal)\n\n");
+
+    if (zen == 1)
+      fprintf(fi, "details=zen\n\n\n");
+    else
+      fprintf(fi, "details=normal\n\n\n");
+
+
+    /* Difficulty levels: */
+
+    fprintf(fi,
+            "# Set \"diff#\" to \"hard\" for thin buckets, or\n"
+            "# \"normal\" for wide buckets.\n"
+            "# Where \"#\" is \"1\" or \"2\", for player one or two.\n\n"
+            "# (Default: normal)\n\n");
+
+    for (i = 0; i < 2; i++)
     {
-      /* Comment at the top (I wish _everyone_ did this!) */
+      fprintf(fi, "diff%d=", i + 1);
 
-      fprintf(fi, "# Mad Bomber options file\n\n");
-
-
-      /* High score: */
-
-      fprintf(fi, "# Highscore:\n\n");
-      fprintf(fi, "highscore=%d\n\n", highscore);
-      fprintf(fi, "highscorer=%s\n\n\n", highscorer);
-
-
-      /* Background details: */
-
-      fprintf(fi,
-	      "# Set \"details\" to \"zen\" for plain background,\n"
-	      "# or \"normal\" for photorealistic background.\n\n"
-	      "# (Default: normal)\n\n");
-
-      if (zen == 1)
-	fprintf(fi, "details=zen\n\n\n");
+      if (width[i] == 1)
+        fprintf(fi, "hard\n");
       else
-	fprintf(fi, "details=normal\n\n\n");
-
-
-      /* Difficulty levels: */
-
-      fprintf(fi,
-	      "# Set \"diff#\" to \"hard\" for thin buckets, or\n"
-	      "# \"normal\" for wide buckets.\n"
-	      "# Where \"#\" is \"1\" or \"2\", for player one or two.\n\n"
-	      "# (Default: normal)\n\n");
-
-      for (i = 0; i < 2; i++)
-	{
-	  fprintf(fi, "diff%d=", i + 1);
-	
-	  if (width[i] == 1)
-	    fprintf(fi, "hard\n");
-	  else
-	    fprintf(fi, "normal\n");
-	}
-
-      fprintf(fi, "\n");
-
-
-      /* Volume levels: */
-
-      fprintf(fi,
-	      "# Set \"effects\" and \"music\" to a value between 0 and 8.\n"
-	      "# Where \"0\" is silent and \"8\" is maximum volume (loud).\n"
-	      "# Where \"effects\" sets sound effects volume, and\n"
-	      "# where \"music\" sets music volume.\n\n"
-	      "# (Default: 7 and 5, respectively)\n\n");
-
-      fprintf(fi, "effects=%d\n", effects_volume);
-      fprintf(fi, "music=%d\n\n", music_volume);
-
-
-      /* The end! */
-
-      fprintf(fi, "# (File automatically created.)\n");
-
-      fclose(fi);
+        fprintf(fi, "normal\n");
     }
+
+    fprintf(fi, "\n");
+
+
+    /* Volume levels: */
+
+    fprintf(fi,
+            "# Set \"effects\" and \"music\" to a value between 0 and 8.\n"
+            "# Where \"0\" is silent and \"8\" is maximum volume (loud).\n"
+            "# Where \"effects\" sets sound effects volume, and\n"
+            "# where \"music\" sets music volume.\n\n"
+            "# (Default: 7 and 5, respectively)\n\n");
+
+    fprintf(fi, "effects=%d\n", effects_volume);
+    fprintf(fi, "music=%d\n\n", music_volume);
+
+
+    /* The end! */
+
+    fprintf(fi, "# (File automatically created.)\n");
+
+    fclose(fi);
+  }
 
 
   /* Shut down and quit: */
 
   mb_shutdown();
 
-  return(0);
+  return (0);
 }
 
 
@@ -1212,16 +1215,16 @@ int game(int mode)
   /* Init. game variables: */
 
   for (i = 0; i < 2; i++)
-    {
-      score[i] = 0;
-      one_up_score[i] = 1000;
-      level[i] = 1;
-      half_level[i] = 0;
-      past_level_8[i] = 0;
-      x[i] = 32;
-      old_x[i] = 32;
-      have_highscore[i] = 0;
-    }
+  {
+    score[i] = 0;
+    one_up_score[i] = 1000;
+    level[i] = 1;
+    half_level[i] = 0;
+    past_level_8[i] = 0;
+    x[i] = 32;
+    old_x[i] = 32;
+    have_highscore[i] = 0;
+  }
 
   if (mode == TITLE_OPTION_TWO_PLAYERS)
     num_players = 2;
@@ -1236,8 +1239,8 @@ int game(int mode)
 
   player = 0;
 
-  bomber_x = WIDTH-64;
-  old_bomber_x = WIDTH-64;
+  bomber_x = WIDTH - 64;
+  old_bomber_x = WIDTH - 64;
   bomber_go = 0;
   bomber_happy = 1;
   bombs_left = 0;
@@ -1273,491 +1276,684 @@ int game(int mode)
 
 
   do
+  {
+    num_rects = 0;
+    last_time = SDL_GetTicks();
+    frame++;
+
+
+    /* Get events: */
+
+    fire = 0;
+
+    while (SDL_PollEvent(&event))
     {
-      num_rects = 0;
-      last_time = SDL_GetTicks();
-      frame++;
+      if (event.type == SDL_EVENT_KEY_DOWN)
+      {
+        /* A keypress! */
+
+        keycode =
+          SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
+
+        if (keycode == SDLK_ESCAPE)
+        {
+          /* Escape: Quit the game and return to main menu: */
+
+          done = 1;
+        }
+        else if (keycode == SDLK_LEFT)
+          left_down = 1;
+        else if (keycode == SDLK_RIGHT)
+          right_down = 1;
+        else if (keycode == SDLK_1)
+          bomber_left_left_down = 1;
+        else if (keycode == SDLK_2)
+          bomber_left_down = 1;
+        else if (keycode == SDLK_3)
+          bomber_right_down = 1;
+        else if (keycode == SDLK_4)
+          bomber_right_right_down = 1;
+        else if (keycode == SDLK_SPACE || keycode == SDLK_RETURN)
+          fire = 1;
+        else if (keycode == SDLK_TAB || keycode == SDLK_P)
+        {
+          /* Tab or P pauses: */
+
+          if (game_over == 0)
+          {
+            done = pausescreen();
+
+            if (done == 2)
+              quit = 1;
+
+            left_down = 0;
+            right_down = 0;
+          }
+        }
+      }
+      else if (event.type == SDL_EVENT_KEY_UP)
+      {
+        /* A key-release (for movement keys): */
+
+        keycode =
+          SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
+
+        if (keycode == SDLK_LEFT)
+          left_down = 0;
+        else if (keycode == SDLK_RIGHT)
+          right_down = 0;
+        else if (keycode == SDLK_1)
+          bomber_left_left_down = 0;
+        else if (keycode == SDLK_2)
+          bomber_left_down = 0;
+        else if (keycode == SDLK_3)
+          bomber_right_down = 0;
+        else if (keycode == SDLK_4)
+          bomber_right_right_down = 0;
+      }
+      else if (event.type == SDL_EVENT_MOUSE_MOTION)
+      {
+        /* Mouse movement - move the bucket: */
+
+        x[player] = event.motion.x - (16 * width[player]);
+        if (x[player] < 32)
+          x[player] = 32;
+        else if (x[player] > 608 - (width[player] * 32))
+          x[player] = 608 - (width[player] * 32);
+      }
+      else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+      {
+        /* Mouse click - fire! */
+
+        fire = 1;
+      }
+      else if (event.type == SDL_EVENT_QUIT)
+      {
+        /* Window close - quit the program completely: */
+
+        quit = 1;
+      }
+    }
 
 
-      /* Get events: */
+    /* Fire button activates the bomber: */
 
-      fire = 0;
+    if (fire == 1)
+    {
+      if (num_buckets[0] != 0 || num_buckets[1] != 0)
+      {
+        if (bomber_go == 0 && no_active_bombs == 1)
+        {
+          /* Decide how many we're to drop this turn: */
 
-      while (SDL_PollEvent(&event))
-	{
-	  if (event.type == SDL_EVENT_KEY_DOWN)
-	    {
-	      /* A keypress! */
-	
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-	
-	      if (keycode == SDLK_ESCAPE)
-		{
-		  /* Escape: Quit the game and return to main menu: */
-		
-		  done = 1;
-		}
-	      else if (keycode == SDLK_LEFT)
-		left_down = 1;
-	      else if (keycode == SDLK_RIGHT)
-		right_down = 1;
-	      else if (keycode == SDLK_1)
-		bomber_left_left_down = 1;
-	      else if (keycode == SDLK_2)
-		bomber_left_down = 1;
-	      else if (keycode == SDLK_3)
-		bomber_right_down = 1;
-	      else if (keycode == SDLK_4)
-		bomber_right_right_down = 1;
-	      else if (keycode == SDLK_SPACE || keycode == SDLK_RETURN)
-		fire = 1;
-	      else if (keycode == SDLK_TAB || keycode == SDLK_P)
-		{
-		  /* Tab or P pauses: */
-		
-		  if (game_over == 0)
-		    {
-		      done = pausescreen();
-		
-		      if (done == 2)
-			quit = 1;
-		
-		      left_down = 0;
-		      right_down = 0;
-		    }
-		}
-	    }
-	  else if (event.type == SDL_EVENT_KEY_UP)
-	    {
-	      /* A key-release (for movement keys): */
-	
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-	
-	      if (keycode == SDLK_LEFT)
-		left_down = 0;
-	      else if (keycode == SDLK_RIGHT)
-		right_down = 0;
-	      else if (keycode == SDLK_1)
-		bomber_left_left_down = 0;
-	      else if (keycode == SDLK_2)
-		bomber_left_down = 0;
-	      else if (keycode == SDLK_3)
-		bomber_right_down = 0;
-	      else if (keycode == SDLK_4)
-		bomber_right_right_down = 0;
-	    }
-	  else if (event.type == SDL_EVENT_MOUSE_MOTION)
-	    {
-	      /* Mouse movement - move the bucket: */
-	
-	      x[player] = event.motion.x - (16 * width[player]);
-	      if (x[player] < 32)
-		x[player] = 32;
-	      else if (x[player] > 608 - (width[player] * 32))
-		x[player] = 608 - (width[player] * 32);
-	    }
-	  else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-	    {
-	      /* Mouse click - fire! */
-	
-	      fire = 1;
-	    }
-	  else if (event.type == SDL_EVENT_QUIT)
-	    {
-	      /* Window close - quit the program completely: */
-	
-	      quit = 1;
-	    }
-	}
+          bombs_left = bombs_per_level[level[player] - 1];
+          drop_bomb = 0;
 
 
-      /* Fire button activates the bomber: */
+          /* (On a half-level?) */
 
-      if (fire == 1)
-	{
-	  if (num_buckets[0] != 0 || num_buckets[1] != 0)
-	    {		
-	      if (bomber_go == 0 && no_active_bombs == 1)
-		{
-		  /* Decide how many we're to drop this turn: */
-		
-		  bombs_left = bombs_per_level[level[player] - 1];
-		  drop_bomb = 0;
-		
-		
-		  /* (On a half-level?) */
-		
-		  if (half_level[player])
-		    bombs_left = bombs_left / 2;
-		
-		  half_level[player] = 0;
-		
-		
-		  /* Turn on the mad bomber! */
-		
-		  bomber_go = 1;
-		  frame = 0;
-		  bomber_happy = 0;
+          if (half_level[player])
+            bombs_left = bombs_left / 2;
 
-		
-		  /* Erase the "Press Fire" message: */
-		
-		  dest.x = (WIDTH - (images[IMG_PRESS_FIRE] -> w)) / 2;
-		  dest.y = HEIGHT - (images[IMG_PRESS_FIRE] -> h);
-		  dest.w = images[IMG_PRESS_FIRE] -> w;
-		  dest.h = images[IMG_PRESS_FIRE] -> h;
-		
-		  erase(dest);
-		  addrect(dest);
-		}
-	    }
-	}
+          half_level[player] = 0;
 
 
-      /* Move bucket(s): */
+          /* Turn on the mad bomber! */
 
-      if (left_down == 1 && right_down == 0)
-	{
-	  x[player] = x[player] - 24;
-	  if (x[player] < 32)
-	    x[player] = 32;
-	}
-      else if (right_down == 1 && left_down == 0)
-	{
-	  x[player] = x[player] + 24;
-	  if (x[player] > 608 - (width[player] * 32))
-	    x[player] = 608 - (width[player] * 32);
-	}
+          bomber_go = 1;
+          frame = 0;
+          bomber_happy = 0;
 
 
-      /* Move the bomber: */
+          /* Erase the "Press Fire" message: */
 
-      if (mode != TITLE_OPTION_TWO_PLAYER_VS)
-	{
-	  if (bomber_go == 1 && bombs_left > 0)
-	    {
-	      bomber_x = bomber_x + bomber_xm;
-	
-	      if (bomber_x < 32)
-		{
-		  bomber_x = 32;
-		  bomber_xm_time = 0;
-		}
-	      else if (bomber_x > 576)
-		{
-		  bomber_x = 576;
-		  bomber_xm_time = 0;
-		}
-	
-	      bomber_xm_time--;
-	      if (bomber_xm_time <= 0)
-		{
-		  do
-		    {
-		      bomber_xm = ((rand() % 8) - 4) * (level[player] * 2);
-		    }
-		  while (bomber_xm == 0);
-		
-		  bomber_xm_time = (rand() % (level[player] * 10)) + 5;
-		}
-	    }
-	}
-      else
-	{
-	  if (bomber_left_left_down == 1)
-	    bomber_x = bomber_x - 32;
-	  else if (bomber_left_down == 1)
-	    bomber_x = bomber_x - 16;
-	
-	  if (bomber_x < 32)
-	    bomber_x = 32;
-	
-	  if (bomber_right_right_down == 1)
-	    bomber_x = bomber_x + 32;
-	  else if (bomber_right_down == 1)
-	    bomber_x = bomber_x + 16;
-	
-	  if (bomber_x > 576)
-	    bomber_x = 576;
-	}
+          dest.x = (WIDTH - (images[IMG_PRESS_FIRE]->w)) / 2;
+          dest.y = HEIGHT - (images[IMG_PRESS_FIRE]->h);
+          dest.w = images[IMG_PRESS_FIRE]->w;
+          dest.h = images[IMG_PRESS_FIRE]->h;
+
+          erase(dest);
+          addrect(dest);
+        }
+      }
+    }
 
 
-      /* Drop bombs: */
+    /* Move bucket(s): */
 
+    if (left_down == 1 && right_down == 0)
+    {
+      x[player] = x[player] - 24;
+      if (x[player] < 32)
+        x[player] = 32;
+    }
+    else if (right_down == 1 && left_down == 0)
+    {
+      x[player] = x[player] + 24;
+      if (x[player] > 608 - (width[player] * 32))
+        x[player] = 608 - (width[player] * 32);
+    }
+
+
+    /* Move the bomber: */
+
+    if (mode != TITLE_OPTION_TWO_PLAYER_VS)
+    {
       if (bomber_go == 1 && bombs_left > 0)
-	{
-	  if ((frame % (10 - level[player])) == 0)
-	    {
-	      if ((level[player] % 2) == 1)
-		drop_bomb = 1 - drop_bomb;
-	      else
-		drop_bomb = 1;
-	
-	      if (drop_bomb == 1)
-		{
-		  addbomb(bomber_x);
-		  bombs_left--;
-		}
-	    }
-	}
+      {
+        bomber_x = bomber_x + bomber_xm;
+
+        if (bomber_x < 32)
+        {
+          bomber_x = 32;
+          bomber_xm_time = 0;
+        }
+        else if (bomber_x > 576)
+        {
+          bomber_x = 576;
+          bomber_xm_time = 0;
+        }
+
+        bomber_xm_time--;
+        if (bomber_xm_time <= 0)
+        {
+          do
+          {
+            bomber_xm = ((rand() % 8) - 4) * (level[player] * 2);
+          }
+          while (bomber_xm == 0);
+
+          bomber_xm_time = (rand() % (level[player] * 10)) + 5;
+        }
+      }
+    }
+    else
+    {
+      if (bomber_left_left_down == 1)
+        bomber_x = bomber_x - 32;
+      else if (bomber_left_down == 1)
+        bomber_x = bomber_x - 16;
+
+      if (bomber_x < 32)
+        bomber_x = 32;
+
+      if (bomber_right_right_down == 1)
+        bomber_x = bomber_x + 32;
+      else if (bomber_right_down == 1)
+        bomber_x = bomber_x + 16;
+
+      if (bomber_x > 576)
+        bomber_x = 576;
+    }
 
 
-      /* Go to next level? */
+    /* Drop bombs: */
 
-      no_active_bombs = 1;
-      for (i = 0; i < MAX_BOMBS; i++)
-	{
-	  if (bombs[i].alive)
-	    no_active_bombs = 0;
-	}
+    if (bomber_go == 1 && bombs_left > 0)
+    {
+      if ((frame % (10 - level[player])) == 0)
+      {
+        if ((level[player] % 2) == 1)
+          drop_bomb = 1 - drop_bomb;
+        else
+          drop_bomb = 1;
 
-      if (bomber_go == 1 && bombs_left == 0 && no_active_bombs == 1)
-	{
-	  bomber_go = 0;
-	  level[player]++;
-	
-	  if (level[player] > 8)
-	    {
-	      level[player] = 8;
-	      if (past_level_8[player] == 0)
-		{
-		  past_level_8[player] = 1;
-		  playsound(SND_LEVEL8, 3);
-		}
-	    }
-	  else
-	    {
-	      flying_numbers_scale = 1;
-	    }
-	}
+        if (drop_bomb == 1)
+        {
+          addbomb(bomber_x);
+          bombs_left--;
+        }
+      }
+    }
 
 
-      /* Erase bombs: */
+    /* Go to next level? */
 
-      for (i = 0; i < MAX_BOMBS; i++)
-	{
-	  if (bombs[i].alive == 1)
-	    {
-	      dest.x = bombs[i].x;
-	      dest.y = bombs[i].y;
-	      dest.w = 32;
-	      dest.h = 32;
-	
-	      erase(dest);
-	      addrect(dest);
-	    }
-	}
+    no_active_bombs = 1;
+    for (i = 0; i < MAX_BOMBS; i++)
+    {
+      if (bombs[i].alive)
+        no_active_bombs = 0;
+    }
 
+    if (bomber_go == 1 && bombs_left == 0 && no_active_bombs == 1)
+    {
+      bomber_go = 0;
+      level[player]++;
 
-      /* Erase drops: */
-
-      for (i = 0; i < MAX_DROPS; i++)
-	{
-	  if (drops[i].alive == 1)
-	    {
-	      dest.x = drops[i].x;
-	      dest.y = drops[i].y;
-	      dest.w = 8;
-	      dest.h = 8;
-	
-	      erase(dest);
-	      addrect(dest);
-	    }
-	}
+      if (level[player] > 8)
+      {
+        level[player] = 8;
+        if (past_level_8[player] == 0)
+        {
+          past_level_8[player] = 1;
+          playsound(SND_LEVEL8, 3);
+        }
+      }
+      else
+      {
+        flying_numbers_scale = 1;
+      }
+    }
 
 
-      /* Erase bucket(s): */
+    /* Erase bombs: */
 
-      if (x[player] != old_x[player])
-	{
-	  dest.x = old_x[player];
-	  dest.y = 352;
-	  dest.w = 64;
-	  dest.h = 96;
-	
-	  erase(dest);
-	  addrect(dest);
-	
-	  old_x[player] = x[player];
-	}
+    for (i = 0; i < MAX_BOMBS; i++)
+    {
+      if (bombs[i].alive == 1)
+      {
+        dest.x = bombs[i].x;
+        dest.y = bombs[i].y;
+        dest.w = 32;
+        dest.h = 32;
 
-
-      /* Erase the mad bomber: */
-
-      if (bomber_x != old_bomber_x)
-	{
-	  dest.x = old_bomber_x;
-	  dest.y = 67;
-	  dest.w = 32;
-	  dest.h = 64;
-	
-	  erase(dest);
-	  addrect(dest);
-	
-	  old_bomber_x = bomber_x;
-	}
+        erase(dest);
+        addrect(dest);
+      }
+    }
 
 
-      /* Erase and resize flying numbers: */
+    /* Erase drops: */
 
-      if (flying_numbers_scale != 0 && game_over == 0)
-	{
-	  erase_flying_numbers(flying_numbers_scale);
-	
-	  if (half_level[player] == 0)
-	    flying_numbers_scale++;
-	  else
-	    flying_numbers_scale--;
-	
-	  if (flying_numbers_scale > 20)
-	    flying_numbers_scale = 0;
-	}
+    for (i = 0; i < MAX_DROPS; i++)
+    {
+      if (drops[i].alive == 1)
+      {
+        dest.x = drops[i].x;
+        dest.y = drops[i].y;
+        dest.w = 8;
+        dest.h = 8;
+
+        erase(dest);
+        addrect(dest);
+      }
+    }
 
 
-      /* Move bombs: */
+    /* Erase bucket(s): */
 
-      for (i = 0; i < MAX_BOMBS; i++)
-	{
-	  if (bombs[i].alive)
-	    {
-	      /* Move bomb downwards: */
-	
-	      bombs[i].y = bombs[i].y + (level[player] + 1) * 2;
-	
-	
-	      /* Blow bombs up when they hit bottom! */
-	
-	      if (bombs[i].y >= 416)
-		{
-		  explode_the_bombs = 1;
-		}
-	
-	
-	      /* Catch bombs: */
-	
-	      if (bombs[i].y >= 336 &&
-		  bombs[i].y <= 336 + (num_buckets[player] * 32) &&
-		  bombs[i].x >= x[player] - 32 &&
-		  bombs[i].x <= x[player] + (32 * width[player]))
-		{
-		  /* Get rid of the bomb: */
-		
-		  bombs[i].alive = 0;
-		
-		
-		  /* Make a splash: */
-		
-		  addsplash(bombs[i].x + 16,
-			    (((bombs[i].y - 336) / 32) * 32) + 352);
-		  playsound(SND_SPLASH1 + level[player] - 1, 1);
-	
+    if (x[player] != old_x[player])
+    {
+      dest.x = old_x[player];
+      dest.y = 352;
+      dest.w = 64;
+      dest.h = 96;
+
+      erase(dest);
+      addrect(dest);
+
+      old_x[player] = x[player];
+    }
+
+
+    /* Erase the mad bomber: */
+
+    if (bomber_x != old_bomber_x)
+    {
+      dest.x = old_bomber_x;
+      dest.y = 67;
+      dest.w = 32;
+      dest.h = 64;
+
+      erase(dest);
+      addrect(dest);
+
+      old_bomber_x = bomber_x;
+    }
+
+
+    /* Erase and resize flying numbers: */
+
+    if (flying_numbers_scale != 0 && game_over == 0)
+    {
+      erase_flying_numbers(flying_numbers_scale);
+
+      if (half_level[player] == 0)
+        flying_numbers_scale++;
+      else
+        flying_numbers_scale--;
+
+      if (flying_numbers_scale > 20)
+        flying_numbers_scale = 0;
+    }
+
+
+    /* Move bombs: */
+
+    for (i = 0; i < MAX_BOMBS; i++)
+    {
+      if (bombs[i].alive)
+      {
+        /* Move bomb downwards: */
+
+        bombs[i].y = bombs[i].y + (level[player] + 1) * 2;
+
+
+        /* Blow bombs up when they hit bottom! */
+
+        if (bombs[i].y >= 416)
+        {
+          explode_the_bombs = 1;
+        }
+
+
+        /* Catch bombs: */
+
+        if (bombs[i].y >= 336 &&
+            bombs[i].y <= 336 + (num_buckets[player] * 32) &&
+            bombs[i].x >= x[player] - 32 &&
+            bombs[i].x <= x[player] + (32 * width[player]))
+        {
+          /* Get rid of the bomb: */
+
+          bombs[i].alive = 0;
+
+
+          /* Make a splash: */
+
+          addsplash(bombs[i].x + 16, (((bombs[i].y - 336) / 32) * 32) + 352);
+          playsound(SND_SPLASH1 + level[player] - 1, 1);
+
 #ifndef NOSOUND
-		  posn = (bombs[i].x * 255) / screen->w;
-	          my_Mix_SetPanning(1, 255 - posn, posn);
+          posn = (bombs[i].x * 255) / screen->w;
+          my_Mix_SetPanning(1, 255 - posn, posn);
 #endif
-		
-		
-		  /* Add some score and update the score display: */
-		
-		  score[player] = score[player] + level[player];
-		  drawscore(score[player], player);
-		
-		
-		  /* Did they get a high score? */
-		
-		  if (score[player] >= highscore
-		      && mode != TITLE_OPTION_TWO_PLAYER_VS
-		      )
-		    {
-		      highscore = score[player];
-		
-		
-		      /* Did they just get the high score? */
-		
-		      if (have_highscore[player] == 0)
-			{
-			  have_highscore[player] = 1;
-			  playsound(SND_HIGHSCORE, 3);
-			}
-		    }
-		  else
-		    {
-		      have_highscore[player] = 0;
-		    }
-		
-		
-		  /* Add a one-up if we hit the 1000 mark! */
-		
-		  if (score[player] >= one_up_score[player])
-		    {
-		      /* Add another bucket! */
-		
-		      if (num_buckets[player] < 3)
-			num_buckets[player]++;
-		
-		
-		      /* Play a sound: */
-		
-		      playsound(SND_ONEUP, 3);
-		
-		
-		      /* Set the next higher one-up threshold: */
-		
-		      one_up_score[player] = one_up_score[player] + 1000;
-		    }
-		}
-	    }
-	}
 
 
-      /* Move drops: */
+          /* Add some score and update the score display: */
 
-      for (i = 0; i < MAX_DROPS; i++)
-	{
-	  if (drops[i].alive)
-	    {
-	      /* Move drops: */
-	
-	      drops[i].x = drops[i].x + drops[i].xm;
-	      drops[i].y = drops[i].y + drops[i].ym;
-	
-	
-	      /* Be influenced by gravity: */
-	
-	      drops[i].ym++;
-	
-	
-	      /* Count-down: */
-	
-	      drops[i].timer--;
-	
-	
-	      /* Kill drop */
-	
-	      if (drops[i].y >= 440 || drops[i].timer <= 0 ||
-		  drops[i].x < 32 || drops[i].x >= 600)
-		drops[i].alive = 0;
-	    }
-	}
+          score[player] = score[player] + level[player];
+          drawscore(score[player], player);
 
 
-      /* Draw bucket(s): */
+          /* Did they get a high score? */
 
-      for (i = 0; i < num_buckets[player]; i++)
-	{
-	  dest.x = x[player];
-	  dest.y = 352 + i * 32;
-	  dest.w = 32 * width[player];
-	  dest.h = 32;
-	
-	  my_blit(images[IMG_BUCKET1 + (((frame / 3) + i) % 3) +
-		  (player * 3) + 12 - (width[player] * 6)],
-		  NULL, screen, &dest);
-	  addrect(dest);
-	}
+          if (score[player] >= highscore
+              && mode != TITLE_OPTION_TWO_PLAYER_VS)
+          {
+            highscore = score[player];
 
 
-      /* Draw the mad bomber: */
+            /* Did they just get the high score? */
+
+            if (have_highscore[player] == 0)
+            {
+              have_highscore[player] = 1;
+              playsound(SND_HIGHSCORE, 3);
+            }
+          }
+          else
+          {
+            have_highscore[player] = 0;
+          }
+
+
+          /* Add a one-up if we hit the 1000 mark! */
+
+          if (score[player] >= one_up_score[player])
+          {
+            /* Add another bucket! */
+
+            if (num_buckets[player] < 3)
+              num_buckets[player]++;
+
+
+            /* Play a sound: */
+
+            playsound(SND_ONEUP, 3);
+
+
+            /* Set the next higher one-up threshold: */
+
+            one_up_score[player] = one_up_score[player] + 1000;
+          }
+        }
+      }
+    }
+
+
+    /* Move drops: */
+
+    for (i = 0; i < MAX_DROPS; i++)
+    {
+      if (drops[i].alive)
+      {
+        /* Move drops: */
+
+        drops[i].x = drops[i].x + drops[i].xm;
+        drops[i].y = drops[i].y + drops[i].ym;
+
+
+        /* Be influenced by gravity: */
+
+        drops[i].ym++;
+
+
+        /* Count-down: */
+
+        drops[i].timer--;
+
+
+        /* Kill drop */
+
+        if (drops[i].y >= 440 || drops[i].timer <= 0 ||
+            drops[i].x < 32 || drops[i].x >= 600)
+          drops[i].alive = 0;
+      }
+    }
+
+
+    /* Draw bucket(s): */
+
+    for (i = 0; i < num_buckets[player]; i++)
+    {
+      dest.x = x[player];
+      dest.y = 352 + i * 32;
+      dest.w = 32 * width[player];
+      dest.h = 32;
+
+      my_blit(images[IMG_BUCKET1 + (((frame / 3) + i) % 3) +
+                     (player * 3) + 12 - (width[player] * 6)],
+              NULL, screen, &dest);
+      addrect(dest);
+    }
+
+
+    /* Draw the mad bomber: */
+
+    dest.x = bomber_x;
+    dest.y = 67;
+    dest.w = 32;
+    dest.h = 64;
+
+    if (score[player] < 10000 || vs_mode == 1)
+      my_blit(images[IMG_BOMBER_SAD + bomber_happy], NULL, screen, &dest);
+    else
+      my_blit(images[IMG_BOMBER_AMAZED], NULL, screen, &dest);
+    addrect(dest);
+
+
+    /* Draw a bomb in the bomber's hand: */
+
+    if (bomber_happy == 0 && bomber_go == 0)
+    {
+      dest.x = bomber_x;
+      dest.y = 99;
+      dest.w = 32;
+      dest.h = 32;
+
+      my_blit(images[IMG_BOMB0], NULL, screen, &dest);
+    }
+
+
+    /* Draw bombs: */
+
+    for (i = 0; i < MAX_BOMBS; i++)
+    {
+      if (bombs[i].alive == 1)
+      {
+        dest.x = bombs[i].x;
+        dest.y = bombs[i].y;
+        dest.w = 32;
+        dest.h = 32;
+
+        if (((frame + i) % 2) == 0)
+          my_blit(images[IMG_BOMB0], NULL, screen, &dest);
+        else
+          my_blit(images[IMG_BOMB1 + (rand() % 3)], NULL, screen, &dest);
+
+        addrect(dest);
+      }
+    }
+
+
+    /* Draw drops: */
+
+    for (i = 0; i < MAX_DROPS; i++)
+    {
+      if (drops[i].alive == 1)
+      {
+        dest.x = drops[i].x;
+        dest.y = drops[i].y;
+        dest.w = 8;
+        dest.h = 8;
+
+        if (drops[i].xm > 1)
+        {
+          if (drops[i].ym >= 0)
+            img = IMG_DROP_RIGHT_DOWN;
+          else
+            img = IMG_DROP_RIGHT_UP;
+        }
+        else if (drops[i].xm < -1)
+        {
+          if (drops[i].ym >= 0)
+            img = IMG_DROP_LEFT_DOWN;
+          else
+            img = IMG_DROP_LEFT_UP;
+        }
+        else
+        {
+          if (drops[i].ym < 0)
+            img = IMG_DROP_UP;
+          else
+            img = IMG_DROP_DOWN;
+        }
+
+        my_blit(images[img], NULL, screen, &dest);
+        addrect(dest);
+      }
+    }
+
+
+    /* If everyone's died, make the bomber happy and show score(s): */
+
+    if (num_buckets[0] == 0 && num_buckets[1] == 0)
+    {
+      /* Display "GAME OVER" text: */
+
+      if (game_over == 0)
+      {
+        game_over = 1;
+        bomber_happy = 1;
+
+        dest.x = (WIDTH - (images[IMG_GAME_OVER]->w)) / 2;
+        dest.y = (HEIGHT - (images[IMG_GAME_OVER]->h)) / 2;
+        dest.w = images[IMG_GAME_OVER]->w;
+        dest.h = images[IMG_GAME_OVER]->h;
+
+        my_blit(images[IMG_GAME_OVER], NULL, screen, &dest);
+        addrect(dest);
+      }
+
+
+      /* Toggle between player one's and two's scores: */
+
+      if (num_players == 2 && (frame % 40) == 0)
+      {
+        player = 1 - player;
+        drawscore(score[player], player);
+      }
+
+
+      /* Flash "Press ESCAPE" message: */
+
+      if ((frame % 30) == 0)
+      {
+        dest.x = (WIDTH - (images[IMG_PRESS_ESCAPE]->w)) / 2;
+        dest.y = HEIGHT - (images[IMG_PRESS_ESCAPE]->h);
+        dest.w = images[IMG_PRESS_ESCAPE]->w;
+        dest.h = images[IMG_PRESS_ESCAPE]->h;
+
+        my_blit(images[IMG_PRESS_ESCAPE], NULL, screen, &dest);
+        addrect(dest);
+      }
+      else if ((frame % 15) == 0)
+      {
+        dest.x = (WIDTH - (images[IMG_PRESS_ESCAPE]->w)) / 2;
+        dest.y = HEIGHT - (images[IMG_PRESS_ESCAPE]->h);
+        dest.w = images[IMG_PRESS_ESCAPE]->w;
+        dest.h = images[IMG_PRESS_ESCAPE]->h;
+
+        erase(dest);
+        addrect(dest);
+      }
+    }
+
+
+    /* Draw flying numbers: */
+
+    if (flying_numbers_scale != 0 && game_over == 0)
+    {
+      draw_flying_numbers(level[player] - 1, flying_numbers_scale,
+                          (rand() % 128) + 128,
+                          (rand() % 128) + 128, (rand() % 128) + 128);
+    }
+
+
+    /* Flash "Press Fire" message: */
+
+    if (bomber_go == 0 && (num_buckets[0] != 0 || num_buckets[1] != 0) &&
+        no_active_bombs == 1)
+    {
+      if ((frame % 30) == 0)
+      {
+        dest.x = (WIDTH - (images[IMG_PRESS_FIRE]->w)) / 2;
+        dest.y = HEIGHT - (images[IMG_PRESS_FIRE]->h);
+        dest.w = images[IMG_PRESS_FIRE]->w;
+        dest.h = images[IMG_PRESS_FIRE]->h;
+
+        my_blit(images[IMG_PRESS_FIRE], NULL, screen, &dest);
+        addrect(dest);
+      }
+      else if ((frame % 15) == 0)
+      {
+        dest.x = (WIDTH - (images[IMG_PRESS_FIRE]->w)) / 2;
+        dest.y = HEIGHT - (images[IMG_PRESS_FIRE]->h);
+        dest.w = images[IMG_PRESS_FIRE]->w;
+        dest.h = images[IMG_PRESS_FIRE]->h;
+
+        erase(dest);
+        addrect(dest);
+      }
+    }
+
+
+    /* Did the bombs hit the ground? Deal with it! */
+
+    if (explode_the_bombs == 1)
+    {
+      /* Update the screen: */
+
+      SDL_RenderPresent(renderer);      /* FIXME -bjk 2026.12.27 */
+//        SDL_UpdateRects(screen, num_rects, rects);
+      num_rects = 0;
+
+      explode_the_bombs = 0;
+
+
+      /* Draw happy bomber: */
 
       dest.x = bomber_x;
       dest.y = 67;
@@ -1765,272 +1961,75 @@ int game(int mode)
       dest.h = 64;
 
       if (score[player] < 10000 || vs_mode == 1)
-	my_blit(images[IMG_BOMBER_SAD + bomber_happy],
-		NULL, screen, &dest);
+        my_blit(images[IMG_BOMBER_HAPPY], NULL, screen, &dest);
       else
-	my_blit(images[IMG_BOMBER_AMAZED],
-		NULL, screen, &dest);
-      addrect(dest);
+        my_blit(images[IMG_BOMBER_AMAZED], NULL, screen, &dest);
 
 
-      /* Draw a bomb in the bomber's hand: */
+      /* Explode the bombs! */
 
-      if (bomber_happy == 0 && bomber_go == 0)
-	{
-	  dest.x = bomber_x;
-	  dest.y = 99;
-	  dest.w = 32;
-	  dest.h = 32;
-	
-	  my_blit(images[IMG_BOMB0], NULL, screen, &dest);
-	}
+      explodebombs();
 
 
-      /* Draw bombs: */
+      /* Turn off all bombs: */
 
       for (i = 0; i < MAX_BOMBS; i++)
-	{
-	  if (bombs[i].alive == 1)
-	    {
-	      dest.x = bombs[i].x;
-	      dest.y = bombs[i].y;
-	      dest.w = 32;
-	      dest.h = 32;
-	
-	      if (((frame + i) % 2) == 0)
-		my_blit(images[IMG_BOMB0], NULL, screen, &dest);
-	      else
-		my_blit(images[IMG_BOMB1 + (rand() % 3)],
-				NULL, screen, &dest);
-	
-	      addrect(dest);
-	    }
-	}
+        bombs[i].alive = 0;
 
 
-      /* Draw drops: */
+      /* Turn off the mad bomber: */
 
-      for (i = 0; i < MAX_DROPS; i++)
-	{
-	  if (drops[i].alive == 1)
-	    {
-	      dest.x = drops[i].x;
-	      dest.y = drops[i].y;
-	      dest.w = 8;
-	      dest.h = 8;
-	
-	      if (drops[i].xm > 1)
-		{
-		  if (drops[i].ym >= 0)
-		    img = IMG_DROP_RIGHT_DOWN;
-		  else
-		    img = IMG_DROP_RIGHT_UP;
-		}
-	      else if (drops[i].xm < -1)
-		{
-		  if (drops[i].ym >= 0)
-		    img = IMG_DROP_LEFT_DOWN;
-		  else
-		    img = IMG_DROP_LEFT_UP;
-		}
-	      else
-		{
-		  if (drops[i].ym < 0)
-		    img = IMG_DROP_UP;
-		  else
-		    img = IMG_DROP_DOWN;
-		}
-	
-	      my_blit(images[img], NULL, screen, &dest);
-	      addrect(dest);
-	    }
-	}
+      bomber_go = 0;
 
 
-      /* If everyone's died, make the bomber happy and show score(s): */
+      /* Jump back a level: */
 
-      if (num_buckets[0] == 0 && num_buckets[1] == 0)
-	{
-	  /* Display "GAME OVER" text: */
-	
-	  if (game_over == 0)
-	    {
-	      game_over = 1;
-	      bomber_happy = 1;
-
-	      dest.x = (WIDTH - (images[IMG_GAME_OVER] -> w)) / 2;
-	      dest.y = (HEIGHT - (images[IMG_GAME_OVER] -> h)) / 2;
-	      dest.w = images[IMG_GAME_OVER] -> w;
-	      dest.h = images[IMG_GAME_OVER] -> h;
-	
-	      my_blit(images[IMG_GAME_OVER], NULL, screen, &dest);
-	      addrect(dest);
-	    }
-	
-	
-	  /* Toggle between player one's and two's scores: */
-	
-	  if (num_players == 2 && (frame % 40) == 0)
-	    {
-	      player = 1 - player;
-	      drawscore(score[player], player);
-	    }
-	
-	
-	  /* Flash "Press ESCAPE" message: */
-	
-	  if ((frame % 30) == 0)
-	    {
-	      dest.x = (WIDTH - (images[IMG_PRESS_ESCAPE] -> w)) / 2;
-	      dest.y = HEIGHT - (images[IMG_PRESS_ESCAPE] -> h);
-	      dest.w = images[IMG_PRESS_ESCAPE] -> w;
-	      dest.h = images[IMG_PRESS_ESCAPE] -> h;
-	
-	      my_blit(images[IMG_PRESS_ESCAPE], NULL, screen, &dest);
-	      addrect(dest);
-	    }
-	  else if ((frame % 15) == 0)
-	    {
-	      dest.x = (WIDTH - (images[IMG_PRESS_ESCAPE] -> w)) / 2;
-	      dest.y = HEIGHT - (images[IMG_PRESS_ESCAPE] -> h);
-	      dest.w = images[IMG_PRESS_ESCAPE] -> w;
-	      dest.h = images[IMG_PRESS_ESCAPE] -> h;
-	
-	      erase(dest);
-	      addrect(dest);
-	    }
-	}
+      if (level[player] > 1)
+      {
+        level[player]--;
+        half_level[player] = 1;
+        flying_numbers_scale = 20;
+      }
 
 
-      /* Draw flying numbers: */
+      /* Remove a bucket: */
 
-      if (flying_numbers_scale != 0 && game_over == 0)
-	{
-	  draw_flying_numbers(level[player] - 1, flying_numbers_scale,
-			      (rand() % 128) + 128,	
-			      (rand() % 128) + 128,
-			      (rand() % 128) + 128);
-	}
+      num_buckets[player]--;
 
 
-      /* Flash "Press Fire" message: */
+      /* Switch to the other player: */
 
-      if (bomber_go == 0 && (num_buckets[0] != 0 || num_buckets[1] != 0) &&
-	  no_active_bombs == 1)
-	{
-	  if ((frame % 30) == 0)
-	    {
-	      dest.x = (WIDTH - (images[IMG_PRESS_FIRE] -> w)) / 2;
-	      dest.y = HEIGHT - (images[IMG_PRESS_FIRE] -> h);
-	      dest.w = images[IMG_PRESS_FIRE] -> w;
-	      dest.h = images[IMG_PRESS_FIRE] -> h;
-	
-	      my_blit(images[IMG_PRESS_FIRE], NULL, screen, &dest);
-	      addrect(dest);
-	    }
-	  else if ((frame % 15) == 0)
-	    {
-	      dest.x = (WIDTH - (images[IMG_PRESS_FIRE] -> w)) / 2;
-	      dest.y = HEIGHT - (images[IMG_PRESS_FIRE] -> h);
-	      dest.w = images[IMG_PRESS_FIRE] -> w;
-	      dest.h = images[IMG_PRESS_FIRE] -> h;
-	
-	      erase(dest);
-	      addrect(dest);
-	    }
-	}
+      if (num_players == 2)
+      {
+        /* If the other player is still alive... */
+
+        if (num_buckets[1 - player])
+        {
+          /* Erase the last player's bucket bucket: */
+
+          dest.x = x[player];
+          dest.y = 352;
+          dest.w = 64;
+          dest.h = 96;
+
+          erase(dest);
+          addrect(dest);
 
 
-      /* Did the bombs hit the ground? Deal with it! */
+          /* Switch to the new player: */
 
-      if (explode_the_bombs == 1)
-	{
-	  /* Update the screen: */
-
-      SDL_RenderPresent(renderer); /* FIXME -bjk 2026.12.27 */
-//	  SDL_UpdateRects(screen, num_rects, rects);
-	  num_rects = 0;
-	
-	  explode_the_bombs = 0;
-	
-	
-	  /* Draw happy bomber: */
-	
-	  dest.x = bomber_x;
-	  dest.y = 67;
-	  dest.w = 32;
-	  dest.h = 64;
-	
-	  if (score[player] < 10000 || vs_mode == 1)
-	    my_blit(images[IMG_BOMBER_HAPPY], NULL, screen, &dest);
-	  else
-	    my_blit(images[IMG_BOMBER_AMAZED], NULL, screen, &dest);
-	
-	
-	  /* Explode the bombs! */
-	
-	  explodebombs();
-	
-	
-	  /* Turn off all bombs: */
-	
-	  for (i = 0; i < MAX_BOMBS; i++)
-	    bombs[i].alive = 0;
-	
-	
-	  /* Turn off the mad bomber: */
-	
-	  bomber_go = 0;
-	
-	
-	  /* Jump back a level: */
-	
-	  if (level[player] > 1)
-	    {
-	      level[player]--;
-	      half_level[player] = 1;
-	      flying_numbers_scale = 20;
-	    }
-	
-	
-	  /* Remove a bucket: */
-	
-	  num_buckets[player]--;
-	
-	
-	  /* Switch to the other player: */
-	
-	  if (num_players == 2)
-	    {
-	      /* If the other player is still alive... */
-	
-	      if (num_buckets[1 - player])
-		{
-		  /* Erase the last player's bucket bucket: */
-		
-		  dest.x = x[player];
-		  dest.y = 352;
-		  dest.w = 64;
-		  dest.h = 96;
-		
-		  erase(dest);
-		  addrect(dest);
-		
-		
-		  /* Switch to the new player: */
-		
-		  player = 1 - player;
-		
-		
-		  /* Draw the new player's score: */
-		
-		  drawscore(score[player], player);
-		}
-	    }
-	}
+          player = 1 - player;
 
 
-      /* Update the screen: */
+          /* Draw the new player's score: */
+
+          drawscore(score[player], player);
+        }
+      }
+    }
+
+
+    /* Update the screen: */
 
     SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
     SDL_RenderClear(renderer);
@@ -2039,40 +2038,40 @@ int game(int mode)
 
 
 #ifndef NOSOUND
-      /* Play hissing noise: */
+    /* Play hissing noise: */
 
-      if (use_sound == 1)
-	{
-	  if (no_active_bombs == 0)
-	    {
-	      if ((frame % 5) == 0 || Mix_Playing(2) == 0)
-		playsound(SND_FUSE, 2);
-	    }
-	  else
-	    {
-	      if (Mix_Playing(2) != 0)
-		Mix_HaltChannel(2);
-	    }
-	}
+    if (use_sound == 1)
+    {
+      if (no_active_bombs == 0)
+      {
+        if ((frame % 5) == 0 || Mix_Playing(2) == 0)
+          playsound(SND_FUSE, 2);
+      }
+      else
+      {
+        if (Mix_Playing(2) != 0)
+          Mix_HaltChannel(2);
+      }
+    }
 
 
-      /* Keep playing music: */
+    /* Keep playing music: */
 
-      if (use_sound == 1)
-	{
-	  if (!Mix_PlayingMusic())
-	    {
-	      Mix_PlayMusic(game_musics[rand() % NUM_GAME_MUSICS], 0);
-	      Mix_VolumeMusic(music_volume * 16);
-	    }
-	}
+    if (use_sound == 1)
+    {
+      if (!Mix_PlayingMusic())
+      {
+        Mix_PlayMusic(game_musics[rand() % NUM_GAME_MUSICS], 0);
+        Mix_VolumeMusic(music_volume * 16);
+      }
+    }
 #endif
 
-      /* Pause: */
+    /* Pause: */
 
-      if (SDL_GetTicks() < last_time + 33)
-	SDL_Delay(last_time + 45 - SDL_GetTicks());
-    }
+    if (SDL_GetTicks() < last_time + 33)
+      SDL_Delay(last_time + 45 - SDL_GetTicks());
+  }
   while (done == 0 && quit == 0);
 
 
@@ -2109,7 +2108,7 @@ int game(int mode)
     Mix_HaltMusic();
 #endif
 
-  return(quit);
+  return (quit);
 }
 
 
@@ -2130,17 +2129,16 @@ int title(void)
   dest.x = 0;
   dest.y = 0;
   dest.w = WIDTH;
-  dest.h = images[IMG_TITLE_TITLE] -> h;
+  dest.h = images[IMG_TITLE_TITLE]->h;
 
   my_blit(images[IMG_TITLE_TITLE], NULL, screen, &dest);
 
   dest.x = 0;
-  dest.y = images[IMG_TITLE_TITLE] -> h;
+  dest.y = images[IMG_TITLE_TITLE]->h;
   dest.w = WIDTH;
-  dest.h = (HEIGHT - (images[IMG_TITLE_TITLE] -> h));
+  dest.h = (HEIGHT - (images[IMG_TITLE_TITLE]->h));
 
-  my_fillrect(screen, &dest,
-	      SDL_MapSurfaceRGB(screen, 0x00, 0x00, 0x00));
+  my_fillrect(screen, &dest, SDL_MapSurfaceRGB(screen, 0x00, 0x00, 0x00));
 
 
   /* Draw controls: */
@@ -2148,18 +2146,18 @@ int title(void)
   y = option_box.y + 2;
 
   for (i = 0; i < NUM_TITLE_OPTIONS; i++)
-    {
-      dest.x = (WIDTH - (images[title_option_images[i]] -> w)) / 2;
-      dest.y = y;
-      dest.w = images[title_option_images[i]] -> w;
-      dest.h = images[title_option_images[i]] -> h;
+  {
+    dest.x = (WIDTH - (images[title_option_images[i]]->w)) / 2;
+    dest.y = y;
+    dest.w = images[title_option_images[i]]->w;
+    dest.h = images[title_option_images[i]]->h;
 
-      my_blit(images[title_option_images[i] + 1], NULL, screen, &dest);
+    my_blit(images[title_option_images[i] + 1], NULL, screen, &dest);
 
-      title_option_y[i] = y;
+    title_option_y[i] = y;
 
-      y = y + (images[title_option_images[i]] -> h);
-    }
+    y = y + (images[title_option_images[i]]->h);
+  }
 
 
 
@@ -2171,108 +2169,104 @@ int title(void)
   keycode = SDLK_UNKNOWN;
 
   do
+  {
+    while (SDL_PollEvent(&event))
     {
-      while (SDL_PollEvent(&event))
-	{
-	  if (event.type == SDL_EVENT_KEY_DOWN)
-	    {
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-	
-	      if (keycode == SDLK_UP && option > 0)
-		option--;
-	      else if (keycode == SDLK_DOWN && option < NUM_TITLE_OPTIONS - 1)
-		option++;
-	      else if (keycode == SDLK_ESCAPE)
-		option = TITLE_OPTION_EXIT;
-	    }
-	  else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-	    {
-	      bx = event.button.x;
-	      by = event.button.y;
+      if (event.type == SDL_EVENT_KEY_DOWN)
+      {
+        keycode =
+          SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
 
-	      if (bx >= option_box.x &&
-		  bx <= option_box.x + option_box.w)
-		{
-		  for (i = 0; i < NUM_TITLE_OPTIONS; i++)
-		    {
-		      if (by >= title_option_y[i] &&
-			  (by <=
-			   (title_option_y[i] +
-			    images[title_option_images[i]] -> h)))
-			{
-			    option = i;
-			    keycode = SDLK_RETURN;
-			}
-		    }
-		}
-	    }
-	  else if (event.type == SDL_EVENT_QUIT)
-	    {
-	      option = TITLE_OPTION_EXIT;
-	      keycode = SDLK_ESCAPE;
-	    }
-	}
+        if (keycode == SDLK_UP && option > 0)
+          option--;
+        else if (keycode == SDLK_DOWN && option < NUM_TITLE_OPTIONS - 1)
+          option++;
+        else if (keycode == SDLK_ESCAPE)
+          option = TITLE_OPTION_EXIT;
+      }
+      else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+      {
+        bx = event.button.x;
+        by = event.button.y;
+
+        if (bx >= option_box.x && bx <= option_box.x + option_box.w)
+        {
+          for (i = 0; i < NUM_TITLE_OPTIONS; i++)
+          {
+            if (by >= title_option_y[i] &&
+                (by <=
+                 (title_option_y[i] + images[title_option_images[i]]->h)))
+            {
+              option = i;
+              keycode = SDLK_RETURN;
+            }
+          }
+        }
+      }
+      else if (event.type == SDL_EVENT_QUIT)
+      {
+        option = TITLE_OPTION_EXIT;
+        keycode = SDLK_ESCAPE;
+      }
+    }
 
 
-      /* Update the control box: */
+    /* Update the control box: */
 
-      if (old_option != option)
-	{
-	  if (old_option != -1)
-	    {
-	      /* Unhighlight the old option: */
-	
-	      dest.x = (WIDTH -
-			(images[title_option_images[old_option]] -> w)) / 2;
-	      dest.y = title_option_y[old_option];
-	      dest.w = images[title_option_images[old_option]] -> w;
-	      dest.h = images[title_option_images[old_option]] -> h;
-	
-	      my_blit(images[title_option_images[old_option] + 1],
-			      NULL, screen, &dest);
-	    }
-	
-	
-	  /* Highlight the new option: */
-	
-	  dest.x = (WIDTH -
-		    (images[title_option_images[option]] -> w)) / 2;
-	  dest.y = title_option_y[option];
-	  dest.w = images[title_option_images[option]] -> w;
-	  dest.h = images[title_option_images[option]] -> h;
+    if (old_option != option)
+    {
+      if (old_option != -1)
+      {
+        /* Unhighlight the old option: */
+
+        dest.x = (WIDTH - (images[title_option_images[old_option]]->w)) / 2;
+        dest.y = title_option_y[old_option];
+        dest.w = images[title_option_images[old_option]]->w;
+        dest.h = images[title_option_images[old_option]]->h;
+
+        my_blit(images[title_option_images[old_option] + 1],
+                NULL, screen, &dest);
+      }
 
 
-	
-	  my_blit(images[title_option_images[option]],
-			  NULL, screen, &dest);
-	
+      /* Highlight the new option: */
 
-	
-	  if (old_option != -1)
-	    {
-	      /* Play selection sound: */
-	
-	      playsound(SND_SELECT, -1);
-	    }
-	
-
-	  /* Keep track of old option: */
-	
-	  old_option = option;
-	}
+      dest.x = (WIDTH - (images[title_option_images[option]]->w)) / 2;
+      dest.y = title_option_y[option];
+      dest.w = images[title_option_images[option]]->w;
+      dest.h = images[title_option_images[option]]->h;
 
 
-      /* Keep playing music: */
+
+      my_blit(images[title_option_images[option]], NULL, screen, &dest);
+
+
+
+      if (old_option != -1)
+      {
+        /* Play selection sound: */
+
+        playsound(SND_SELECT, -1);
+      }
+
+
+      /* Keep track of old option: */
+
+      old_option = option;
+    }
+
+
+    /* Keep playing music: */
 
 #ifndef NOSOUND
-      if (use_sound == 1)
-	{
-	  if (!Mix_PlayingMusic())
-	    {
-	      Mix_PlayMusic(title_music, 0);
-	      Mix_VolumeMusic(music_volume * 16);
-	    }
-	}
+    if (use_sound == 1)
+    {
+      if (!Mix_PlayingMusic())
+      {
+        Mix_PlayMusic(title_music, 0);
+        Mix_VolumeMusic(music_volume * 16);
+      }
+    }
 #endif
 
     SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
@@ -2280,11 +2274,12 @@ int title(void)
     SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
     SDL_RenderPresent(renderer);
 
-      /* Pause: */
+    /* Pause: */
 
-      SDL_Delay(50);
-    }
-  while (keycode != SDLK_RETURN && keycode != SDLK_SPACE && keycode != SDLK_ESCAPE);
+    SDL_Delay(50);
+  }
+  while (keycode != SDLK_RETURN && keycode != SDLK_SPACE
+         && keycode != SDLK_ESCAPE);
 
 
   /* Confirm sound! */
@@ -2292,7 +2287,7 @@ int title(void)
   playsound(SND_CONFIRM, -1);
 
 
-  return(option);
+  return (option);
 }
 
 
@@ -2302,52 +2297,52 @@ void setup(void)
 {
   int i;
   SDL_Rect dest;
-  SDL_Surface * image;
+  SDL_Surface *image;
   char caption[256];
 
 
   /* Init SDL Video: */
 
   if (!SDL_Init(SDL_INIT_VIDEO))
-    {
-      fprintf(stderr,
-	      "\nError: I could not initialize video!\n"
-	      "The Simple DirectMedia error that occured was:\n"
-	      "%s\n\n", SDL_GetError());
-      exit(1);
-    }
+  {
+    fprintf(stderr,
+            "\nError: I could not initialize video!\n"
+            "The Simple DirectMedia error that occured was:\n"
+            "%s\n\n", SDL_GetError());
+    exit(1);
+  }
 
 
   /* Init SDL Audio: */
 
   if (use_sound == 1)
+  {
+    if (!SDL_Init(SDL_INIT_AUDIO))
     {
-      if (!SDL_Init(SDL_INIT_AUDIO))
-	{
-	  fprintf(stderr,
-		  "\nWarning: I could not initialize audio!\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", SDL_GetError());
-	  use_sound = 0;
-	}
+      fprintf(stderr,
+              "\nWarning: I could not initialize audio!\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", SDL_GetError());
+      use_sound = 0;
     }
+  }
 
 
   /* Open sound: */
 
 #ifndef NOSOUND
   if (use_sound == 1)
+  {
+    if (Mix_OpenAudio(22050, AUDIO_S16, 2, 256) < 0)
     {
-      if (Mix_OpenAudio(22050, AUDIO_S16, 2, 256) < 0)
-	{
-          fprintf(stderr,
-                  "\nWarning: I could not set up audio for 22050 Hz "
-		  "16-bit stereo.\n"
-                  "The Simple DirectMedia error that occured was:\n"
-                  "%s\n\n", SDL_GetError());
-          use_sound = 0;
-        }
+      fprintf(stderr,
+              "\nWarning: I could not set up audio for 22050 Hz "
+              "16-bit stereo.\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", SDL_GetError());
+      use_sound = 0;
     }
+  }
 #endif
 
 
@@ -2355,32 +2350,32 @@ void setup(void)
   snprintf(caption, sizeof(caption), "Mad Bomber %s", VERSION);
 
   if (use_fullscreen == 1)
+  {
+    window = SDL_CreateWindow(caption, WIDTH, HEIGHT, SDL_WINDOW_FULLSCREEN);
+    if (window == NULL)
     {
-      window = SDL_CreateWindow(caption, WIDTH, HEIGHT, SDL_WINDOW_FULLSCREEN);
-      if (window == NULL)
-	{
-	  fprintf(stderr,
-		  "\nWarning: I could not set up fullscreen video for "
-		  "%dx%d mode.\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", WIDTH, HEIGHT, SDL_GetError());
-	  use_fullscreen = 0;
-	}
+      fprintf(stderr,
+              "\nWarning: I could not set up fullscreen video for "
+              "%dx%d mode.\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", WIDTH, HEIGHT, SDL_GetError());
+      use_fullscreen = 0;
     }
+  }
 
   if (use_fullscreen == 0)
-    {
-      window = SDL_CreateWindow(caption, WIDTH, HEIGHT, SDL_WINDOW_RESIZABLE);
+  {
+    window = SDL_CreateWindow(caption, WIDTH, HEIGHT, SDL_WINDOW_RESIZABLE);
 
-      if (window == NULL)
-	{
-	  fprintf(stderr,
-		  "\nError: I could not set up video for %dx%d mode.\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", WIDTH, HEIGHT, SDL_GetError());
-	  exit(1);
-	}
+    if (window == NULL)
+    {
+      fprintf(stderr,
+              "\nError: I could not set up video for %dx%d mode.\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", WIDTH, HEIGHT, SDL_GetError());
+      exit(1);
     }
+  }
 
   renderer = SDL_CreateRenderer(window, NULL);
 
@@ -2390,7 +2385,8 @@ void setup(void)
 
 
   screenTexture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
-                      SDL_TEXTUREACCESS_STREAMING, WIDTH, HEIGHT);
+                                    SDL_TEXTUREACCESS_STREAMING, WIDTH,
+                                    HEIGHT);
 
   SDL_SetTextureScaleMode(screenTexture, SDL_SCALEMODE_NEAREST);
 
@@ -2400,78 +2396,78 @@ void setup(void)
   /* Load graphics: */
 
   for (i = 0; i < NUM_IMAGES; i++)
+  {
+    /* Load image file: */
+
+    image = IMG_Load(image_names[i]);
+
+    if (image == NULL)
     {
-      /* Load image file: */
-
-      image = IMG_Load(image_names[i]);
-
-      if (image == NULL)
-	{
-	  fprintf(stderr,
-                  "\nError: I couldn't load a graphics file:\n"
-                  "%s\n"
-                  "The Simple DirectMedia error that occured was:\n"
-                  "%s\n\n", image_names[i], SDL_GetError());
-          exit(1);
-	}
+      fprintf(stderr,
+              "\nError: I couldn't load a graphics file:\n"
+              "%s\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", image_names[i], SDL_GetError());
+      exit(1);
+    }
 
 
-      /* Set transparency: */
+    /* Set transparency: */
 
-      images[i] = SDL_ConvertSurface(image, SDL_GetWindowPixelFormat(window));
-      if (images[i] == NULL)
-	{
-	  fprintf(stderr,
-		  "\nError: I couldn't convert a file to the display format:\n"
-		  "%s\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", image_names[i], SDL_GetError());
-	  exit(1);
-	}
+    images[i] = SDL_ConvertSurface(image, SDL_GetWindowPixelFormat(window));
+    if (images[i] == NULL)
+    {
+      fprintf(stderr,
+              "\nError: I couldn't convert a file to the display format:\n"
+              "%s\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", image_names[i], SDL_GetError());
+      exit(1);
+    }
 
-	/* FIXME: Drop color keys and just use image alpha -bjk 2026.12.27 */
-      if (!SDL_SetSurfaceColorKey(images[i], true,
-			  SDL_MapSurfaceRGB(images[i],
-				     0xFF, 0xFF, 0xFF)))
-	{
-	  fprintf(stderr,
-		  "\nError: I could not set the color key for the file:\n"
-		  "%s\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", image_names[i], SDL_GetError());
-	  exit(1);
-	}
+    /* FIXME: Drop color keys and just use image alpha -bjk 2026.12.27 */
+    if (!SDL_SetSurfaceColorKey(images[i], true,
+                                SDL_MapSurfaceRGB(images[i],
+                                                  0xFF, 0xFF, 0xFF)))
+    {
+      fprintf(stderr,
+              "\nError: I could not set the color key for the file:\n"
+              "%s\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", image_names[i], SDL_GetError());
+      exit(1);
+    }
 
-      SDL_DestroySurface(image);
+    SDL_DestroySurface(image);
 
 
-      /* Show "loading" and percentage bar: */
+    /* Show "loading" and percentage bar: */
 
-      if (i == IMG_LOADING)
-	{
-	  dest.x = (WIDTH - (images[IMG_LOADING] -> w)) / 2;
-	  dest.y = (HEIGHT - (images[IMG_LOADING] -> h)) / 2;
-	  dest.w = images[IMG_LOADING] -> w;
-	  dest.h = images[IMG_LOADING] -> h;
-	
-	  my_blit(images[IMG_LOADING], NULL, screen, &dest);
-	}
-      else if (i >= IMG_BAR)
-	{
-	  dest.x = (((WIDTH - (images[IMG_BAR] -> w)) * i) /
-		    (NUM_IMAGES + NUM_SOUNDS));
-	  dest.y = (((HEIGHT - (images[IMG_LOADING] -> h)) / 2) +
-		    (images[IMG_LOADING] -> h));
-	  dest.w = images[IMG_BAR] -> w;
-	  dest.h = images[IMG_BAR] -> h;
-	
-	  my_blit(images[IMG_BAR], NULL, screen, &dest);
-	}
+    if (i == IMG_LOADING)
+    {
+      dest.x = (WIDTH - (images[IMG_LOADING]->w)) / 2;
+      dest.y = (HEIGHT - (images[IMG_LOADING]->h)) / 2;
+      dest.w = images[IMG_LOADING]->w;
+      dest.h = images[IMG_LOADING]->h;
+
+      my_blit(images[IMG_LOADING], NULL, screen, &dest);
+    }
+    else if (i >= IMG_BAR)
+    {
+      dest.x = (((WIDTH - (images[IMG_BAR]->w)) * i) /
+                (NUM_IMAGES + NUM_SOUNDS));
+      dest.y = (((HEIGHT - (images[IMG_LOADING]->h)) / 2) +
+                (images[IMG_LOADING]->h));
+      dest.w = images[IMG_BAR]->w;
+      dest.h = images[IMG_BAR]->h;
+
+      my_blit(images[IMG_BAR], NULL, screen, &dest);
+    }
     SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
     SDL_RenderClear(renderer);
     SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
     SDL_RenderPresent(renderer);
-    }
+  }
 
 
   /* Create zen background: */
@@ -2483,44 +2479,44 @@ void setup(void)
   dest.w = WIDTH;
   dest.h = HEIGHT;
 
-  my_fillrect(image, &dest,
-	       SDL_MapSurfaceRGB(image, 0x00, 0x00, 0x00));
+  my_fillrect(image, &dest, SDL_MapSurfaceRGB(image, 0x00, 0x00, 0x00));
 
   dest.x = 31;
   dest.y = 39;
   dest.w = 577;
   dest.h = 88;
 
-  my_fillrect(image, &dest,
-	       SDL_MapSurfaceRGB(image, 165, 165, 165));
+  my_fillrect(image, &dest, SDL_MapSurfaceRGB(image, 165, 165, 165));
 
   dest.x = 31;
   dest.y = 127;
   dest.w = 577;
   dest.h = 313;
 
-  my_fillrect(image, &dest,
-	       SDL_MapSurfaceRGB(image, 74, 115, 24));
+  my_fillrect(image, &dest, SDL_MapSurfaceRGB(image, 74, 115, 24));
 
-  zen_background = SDL_ConvertSurface(image, SDL_GetWindowPixelFormat(window));
+  zen_background =
+    SDL_ConvertSurface(image, SDL_GetWindowPixelFormat(window));
 
 
   /* Determine widest title screen option image: */
 
-  option_box.w = (widest(images[IMG_TITLE_ONE_PLAYER] -> w,
-		 widest(images[IMG_TITLE_TWO_PLAYERS] -> w,
-		widest(images[IMG_TITLE_TWO_PLAYER_VS] -> w,
-	       widest(images[IMG_TITLE_OPTIONS] -> w,
-	      widest(images[IMG_TITLE_HIGHSCORE]->w,
-		     images[IMG_TITLE_EXIT]->w)))))
-		  + 4);
+  option_box.w = (widest(images[IMG_TITLE_ONE_PLAYER]->w,
+                         widest(images[IMG_TITLE_TWO_PLAYERS]->w,
+                                widest(images[IMG_TITLE_TWO_PLAYER_VS]->w,
+                                       widest(images[IMG_TITLE_OPTIONS]->w,
+                                              widest(images
+                                                     [IMG_TITLE_HIGHSCORE]->w,
+                                                     images
+                                                     [IMG_TITLE_EXIT]->w)))))
+                  + 4);
 
-  option_box.h = ((images[IMG_TITLE_ONE_PLAYER] -> h) +
-		  (images[IMG_TITLE_TWO_PLAYERS] -> h) +
-		  (images[IMG_TITLE_TWO_PLAYER_VS] -> h) +
-		  (images[IMG_TITLE_OPTIONS] -> h) +
-		  (images[IMG_TITLE_HIGHSCORE] -> h) +
-		  (images[IMG_TITLE_EXIT] -> h));
+  option_box.h = ((images[IMG_TITLE_ONE_PLAYER]->h) +
+                  (images[IMG_TITLE_TWO_PLAYERS]->h) +
+                  (images[IMG_TITLE_TWO_PLAYER_VS]->h) +
+                  (images[IMG_TITLE_OPTIONS]->h) +
+                  (images[IMG_TITLE_HIGHSCORE]->h) +
+                  (images[IMG_TITLE_EXIT]->h));
 
   option_box.x = (WIDTH - option_box.w) / 2;
   option_box.y = (WIDTH - option_box.h) / 2;
@@ -2530,81 +2526,81 @@ void setup(void)
   /* Load sounds: */
 
   if (use_sound == 1)
+  {
+    for (i = 0; i < NUM_SOUNDS; i++)
     {
-      for (i = 0; i < NUM_SOUNDS; i++)
-	{
-	  sounds[i] = Mix_LoadWAV(sound_names[i]);
-	  if (sounds[i] == NULL)
-	    {
-	      fprintf(stderr,
-		      "\nError: I could not load the sound file:\n"
-		      "%s\n"
-		      "The Simple DirectMedia error that occured was:\n"
-		      "%s\n\n", sound_names[i], SDL_GetError());
-	      exit(1);
-	    }
-	
-	
-	  /* Draw percentage bar: */
-	
-	  dest.x = (((WIDTH - (images[IMG_BAR] -> w)) * (i + NUM_IMAGES)) /
-		    (NUM_IMAGES + NUM_SOUNDS));
-	  dest.y = (((HEIGHT - (images[IMG_LOADING] -> h)) / 2) +
-		    (images[IMG_LOADING] -> h));
-	  dest.w = images[IMG_BAR] -> w;
-	  dest.h = images[IMG_BAR] -> h;
-	
-	  my_blit(images[IMG_BAR], NULL, screen, &dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-	}
+      sounds[i] = Mix_LoadWAV(sound_names[i]);
+      if (sounds[i] == NULL)
+      {
+        fprintf(stderr,
+                "\nError: I could not load the sound file:\n"
+                "%s\n"
+                "The Simple DirectMedia error that occured was:\n"
+                "%s\n\n", sound_names[i], SDL_GetError());
+        exit(1);
+      }
+
+
+      /* Draw percentage bar: */
+
+      dest.x = (((WIDTH - (images[IMG_BAR]->w)) * (i + NUM_IMAGES)) /
+                (NUM_IMAGES + NUM_SOUNDS));
+      dest.y = (((HEIGHT - (images[IMG_LOADING]->h)) / 2) +
+                (images[IMG_LOADING]->h));
+      dest.w = images[IMG_BAR]->w;
+      dest.h = images[IMG_BAR]->h;
+
+      my_blit(images[IMG_BAR], NULL, screen, &dest);
+      SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+      SDL_RenderClear(renderer);
+      SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+      SDL_RenderPresent(renderer);
     }
+  }
 
 
   /* Load music: */
 
   if (use_sound == 1)
+  {
+    title_music = Mix_LoadMUS(MUS_TITLE);
+    if (title_music == NULL)
     {
-      title_music = Mix_LoadMUS(MUS_TITLE);
-      if (title_music == NULL)
-	{
-	  fprintf(stderr,
-		  "\nError: I could not load the music file:\n"
-		  "%s\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", MUS_TITLE, SDL_GetError());
-	  exit(1);
-	}
-
-
-      highscore_music = Mix_LoadMUS(MUS_HIGHSCORE);
-      if (highscore_music == NULL)
-	{
-	  fprintf(stderr,
-		  "\nError: I could not load the music file:\n"
-		  "%s\n"
-		  "The Simple DirectMedia error that occured was:\n"
-		  "%s\n\n", MUS_TITLE, SDL_GetError());
-	  exit(1);
-	}
-
-
-      for (i = 0; i < NUM_GAME_MUSICS; i++)
-	{
-	  game_musics[i] = Mix_LoadMUS(game_music_names[i]);
-	  if (game_musics[i] == NULL)
-	    {
-	      fprintf(stderr,
-		      "\nError: I could not load the music file:\n"
-		      "%s\n"
-		      "The Simple DirectMedia error that occured was:\n"
-		      "%s\n\n", game_music_names[i], SDL_GetError());
-	      exit(1);
-	    }
-	}
+      fprintf(stderr,
+              "\nError: I could not load the music file:\n"
+              "%s\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", MUS_TITLE, SDL_GetError());
+      exit(1);
     }
+
+
+    highscore_music = Mix_LoadMUS(MUS_HIGHSCORE);
+    if (highscore_music == NULL)
+    {
+      fprintf(stderr,
+              "\nError: I could not load the music file:\n"
+              "%s\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n\n", MUS_TITLE, SDL_GetError());
+      exit(1);
+    }
+
+
+    for (i = 0; i < NUM_GAME_MUSICS; i++)
+    {
+      game_musics[i] = Mix_LoadMUS(game_music_names[i]);
+      if (game_musics[i] == NULL)
+      {
+        fprintf(stderr,
+                "\nError: I could not load the music file:\n"
+                "%s\n"
+                "The Simple DirectMedia error that occured was:\n"
+                "%s\n\n", game_music_names[i], SDL_GetError());
+        exit(1);
+      }
+    }
+  }
 #endif
 
 
@@ -2626,9 +2622,9 @@ void mb_shutdown(void)
   /* Not really necessary, but.. I'm nice: */
 
   for (i = 0; i < NUM_IMAGES; i++)
-    {
-      SDL_DestroySurface(images[i]);
-    }
+  {
+    SDL_DestroySurface(images[i]);
+  }
 
 
   /* Close sound: */
@@ -2647,9 +2643,9 @@ void mb_shutdown(void)
 int widest(int w1, int w2)
 {
   if (w1 > w2)
-    return(w1);
+    return (w1);
   else
-    return(w2);
+    return (w2);
 }
 
 
@@ -2677,20 +2673,20 @@ void addbomb(int x)
 
   found = -1;
   for (i = 0; i < MAX_BOMBS && found == -1; i++)
-    {
-      if (bombs[i].alive == 0)
-	found = i;
-    }
+  {
+    if (bombs[i].alive == 0)
+      found = i;
+  }
 
 
   /* Add a bomb: */
 
   if (found != -1)
-    {
-      bombs[found].alive = 1;
-      bombs[found].x = x;
-      bombs[found].y = 96;
-    }
+  {
+    bombs[found].alive = 1;
+    bombs[found].x = x;
+    bombs[found].y = 96;
+  }
 }
 
 
@@ -2701,11 +2697,11 @@ void addsplash(int x, int y)
   int i, offset;
 
   for (i = 0; i < 8; i++)
-    {
-      offset = (rand() % 32) - 16;
+  {
+    offset = (rand() % 32) - 16;
 
-      adddrop(x + offset, y, offset / 6);
-    }
+    adddrop(x + offset, y, offset / 6);
+  }
 }
 
 
@@ -2720,23 +2716,23 @@ void adddrop(int x, int y, int xm)
 
   found = -1;
   for (i = 0; i < MAX_DROPS && found == -1; i++)
-    {
-      if (drops[i].alive == 0)
-	found = i;
-    }
+  {
+    if (drops[i].alive == 0)
+      found = i;
+  }
 
 
   /* Add a drop: */
 
   if (found != -1)
-    {
-      drops[found].alive = 1;
-      drops[found].x = x;
-      drops[found].y = y;
-      drops[found].xm = xm;
-      drops[found].ym = -((rand() % 6) + 2);
-      drops[found].timer = (rand() % 15) + 30;
-    }
+  {
+    drops[found].alive = 1;
+    drops[found].x = x;
+    drops[found].y = y;
+    drops[found].xm = xm;
+    drops[found].ym = -((rand() % 6) + 2);
+    drops[found].timer = (rand() % 15) + 30;
+  }
 }
 
 
@@ -2746,11 +2742,11 @@ void playsound(int snd, int chan)
 {
 #ifndef NOSOUND
   if (use_sound == 1)
-    {
-      chan = -1;
-      Mix_PlayChannel(chan, sounds[snd], 0);
-      my_Mix_SetPanning(chan, 255, 255);
-    }
+  {
+    chan = -1;
+    Mix_PlayChannel(chan, sounds[snd], 0);
+    my_Mix_SetPanning(chan, 255, 255);
+  }
 #endif
 }
 
@@ -2780,26 +2776,26 @@ void drawscore(int score, int player)
   sprintf(str, "%6d", score);
 
   for (i = 0; i < 6; i++)
-    {
-      dest.x = 416 + (i * 32);
-      dest.y = 2;
-      dest.w = 32;
-      dest.h = 32;
+  {
+    dest.x = 416 + (i * 32);
+    dest.y = 2;
+    dest.w = 32;
+    dest.h = 32;
 
-      if (str[i] != ' ')
-	{
-	  my_blit(images[IMG_0 + (str[i] - '0') + (player * 10)],
-			  NULL, screen, &dest);
-	}
+    if (str[i] != ' ')
+    {
+      my_blit(images[IMG_0 + (str[i] - '0') + (player * 10)],
+              NULL, screen, &dest);
     }
+  }
 
 
   /* Draw (or erase) high score message: */
 
-  dest.x = 416 - (images[IMG_HIGHSCORE] -> w);
+  dest.x = 416 - (images[IMG_HIGHSCORE]->w);
   dest.y = 2;
-  dest.w = (images[IMG_HIGHSCORE] -> w);
-  dest.h = (images[IMG_HIGHSCORE] -> h);
+  dest.w = (images[IMG_HIGHSCORE]->w);
+  dest.h = (images[IMG_HIGHSCORE]->h);
 
   if (score >= highscore)
     my_blit(images[IMG_HIGHSCORE], NULL, screen, &dest);
@@ -2830,16 +2826,16 @@ int pausescreen(void)
 
   /* Draw "PAUSED" message: */
 
-  dest.x = (WIDTH - (images[IMG_PAUSED] -> w)) / 2;
-  dest.y = (HEIGHT - (images[IMG_PAUSED] -> h)) / 2;
-  dest.w = images[IMG_PAUSED] -> w;
-  dest.h = images[IMG_PAUSED] -> h;
+  dest.x = (WIDTH - (images[IMG_PAUSED]->w)) / 2;
+  dest.y = (HEIGHT - (images[IMG_PAUSED]->h)) / 2;
+  dest.w = images[IMG_PAUSED]->w;
+  dest.h = images[IMG_PAUSED]->h;
 
   my_blit(images[IMG_PAUSED], NULL, screen, &dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 
 
   /* Pause loop: */
@@ -2848,64 +2844,65 @@ int pausescreen(void)
   quit = 0;
 
   do
+  {
+    /* TAB or "P" key unpause: */
+
+    while (SDL_PollEvent(&event))
     {
-      /* TAB or "P" key unpause: */
+      if (event.type == SDL_EVENT_KEY_DOWN)
+      {
+        keycode =
+          SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
 
-      while (SDL_PollEvent(&event))
-	{
-	  if (event.type == SDL_EVENT_KEY_DOWN)
-	    {
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-	
-	      if (keycode == SDLK_TAB || keycode == SDLK_P)
-		done = 1;
-	      else if (keycode == SDLK_ESCAPE)
-		{
-		  done = 1;
-		  quit = 1;
-		}
-	    }
-	  else if (event.type == SDL_EVENT_QUIT)
-	    {
-	      done = 1;
-	      quit = 2;
-	    }
-	}
+        if (keycode == SDLK_TAB || keycode == SDLK_P)
+          done = 1;
+        else if (keycode == SDLK_ESCAPE)
+        {
+          done = 1;
+          quit = 1;
+        }
+      }
+      else if (event.type == SDL_EVENT_QUIT)
+      {
+        done = 1;
+        quit = 2;
+      }
+    }
 
-      SDL_Delay(50);
+    SDL_Delay(50);
 
 
 #ifndef NOSOUND
-      if (use_sound == 1)
-	{
-	  if (!Mix_PlayingMusic())
-	    {
-	      Mix_PlayMusic(game_musics[rand() % NUM_GAME_MUSICS], 0);
-	      Mix_VolumeMusic(music_volume * 16);
-	    }
-	}
-#endif
+    if (use_sound == 1)
+    {
+      if (!Mix_PlayingMusic())
+      {
+        Mix_PlayMusic(game_musics[rand() % NUM_GAME_MUSICS], 0);
+        Mix_VolumeMusic(music_volume * 16);
+      }
     }
+#endif
+  }
   while (done == 0);
 
 
   /* Erase "PAUSED" message: */
 
-  dest.x = (WIDTH - (images[IMG_PAUSED] -> w)) / 2;
-  dest.y = (HEIGHT - (images[IMG_PAUSED] -> h)) / 2;
-  dest.w = images[IMG_PAUSED] -> w;
-  dest.h = images[IMG_PAUSED] -> h;
+  dest.x = (WIDTH - (images[IMG_PAUSED]->w)) / 2;
+  dest.y = (HEIGHT - (images[IMG_PAUSED]->h)) / 2;
+  dest.w = images[IMG_PAUSED]->w;
+  dest.h = images[IMG_PAUSED]->h;
 
   erase(dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 
 
   /* Return whether or not we ended pause because we're quitting: */
 
-  return(quit);
+  return (quit);
 }
 
 
@@ -2927,16 +2924,15 @@ int optionscreen(void)
   dest.w = WIDTH;
   dest.h = HEIGHT;
 
-  my_fillrect(screen, &dest,
-	       SDL_MapSurfaceRGB(screen, 0x00, 0x00, 0x00));
+  my_fillrect(screen, &dest, SDL_MapSurfaceRGB(screen, 0x00, 0x00, 0x00));
 
 
   /* Draw "OPTIONS" title: */
 
-  dest.x = (WIDTH - (images[IMG_OPTIONS_OPTIONS] -> w)) / 2;
+  dest.x = (WIDTH - (images[IMG_OPTIONS_OPTIONS]->w)) / 2;
   dest.y = 0;
-  dest.w = images[IMG_OPTIONS_OPTIONS] -> w;
-  dest.h = images[IMG_OPTIONS_OPTIONS] -> h;
+  dest.w = images[IMG_OPTIONS_OPTIONS]->w;
+  dest.h = images[IMG_OPTIONS_OPTIONS]->h;
   my_blit(images[IMG_OPTIONS_OPTIONS], NULL, screen, &dest);
 
 
@@ -2944,8 +2940,8 @@ int optionscreen(void)
 
   dest.x = 0;
   dest.y = 84;
-  dest.w = images[IMG_OPTIONS_DETAIL] -> w;
-  dest.h = images[IMG_OPTIONS_DETAIL] -> h;
+  dest.w = images[IMG_OPTIONS_DETAIL]->w;
+  dest.h = images[IMG_OPTIONS_DETAIL]->h;
   my_blit(images[IMG_OPTIONS_DETAIL], NULL, screen, &dest);
 
   show_option_img(1, 84, IMG_OPTIONS_NORMAL + zen * 2);
@@ -2953,18 +2949,18 @@ int optionscreen(void)
 
   /* Draw "Player One" and "Player Two": */
 
-  show_option_img(0, 198 - (images[IMG_OPTIONS_PLAYER_ONE] -> h),
-		  IMG_OPTIONS_PLAYER_ONE);
-  show_option_img(1, 198 - (images[IMG_OPTIONS_PLAYER_TWO] -> h),
-		  IMG_OPTIONS_PLAYER_TWO);
+  show_option_img(0, 198 - (images[IMG_OPTIONS_PLAYER_ONE]->h),
+                  IMG_OPTIONS_PLAYER_ONE);
+  show_option_img(1, 198 - (images[IMG_OPTIONS_PLAYER_TWO]->h),
+                  IMG_OPTIONS_PLAYER_TWO);
 
 
   /* Draw "Difficulty": */
 
   dest.x = 0;
   dest.y = 198;
-  dest.w = images[IMG_OPTIONS_DIFFICULTY] -> w;
-  dest.h = images[IMG_OPTIONS_DIFFICULTY] -> h;
+  dest.w = images[IMG_OPTIONS_DIFFICULTY]->w;
+  dest.h = images[IMG_OPTIONS_DIFFICULTY]->h;
   my_blit(images[IMG_OPTIONS_DIFFICULTY], NULL, screen, &dest);
 
 
@@ -2983,38 +2979,38 @@ int optionscreen(void)
 
 #ifndef NOSOUND_CONTROLS
   if (use_sound)
-    {
-      /* Draw "Effects" and "Music": */
+  {
+    /* Draw "Effects" and "Music": */
 
-      show_option_img(0, 312 - (images[IMG_OPTIONS_EFFECTS] -> h),
-		      IMG_OPTIONS_EFFECTS);
-      show_option_img(1, 312 - (images[IMG_OPTIONS_MUSIC] -> h),
-		      IMG_OPTIONS_MUSIC);
-
-
-      /* Draw "Volume": */
-
-      dest.x = 0;
-      dest.y = 312;
-      dest.w = images[IMG_OPTIONS_VOLUME] -> w;
-      dest.h = images[IMG_OPTIONS_VOLUME] -> h;
-      my_blit(images[IMG_OPTIONS_VOLUME], NULL, screen, &dest);
+    show_option_img(0, 312 - (images[IMG_OPTIONS_EFFECTS]->h),
+                    IMG_OPTIONS_EFFECTS);
+    show_option_img(1, 312 - (images[IMG_OPTIONS_MUSIC]->h),
+                    IMG_OPTIONS_MUSIC);
 
 
-      /* Draw volume settings: */
+    /* Draw "Volume": */
 
-      show_option_meter(0, effects_volume, 0);
-      show_option_meter(1, music_volume, 0);
-    }
+    dest.x = 0;
+    dest.y = 312;
+    dest.w = images[IMG_OPTIONS_VOLUME]->w;
+    dest.h = images[IMG_OPTIONS_VOLUME]->h;
+    my_blit(images[IMG_OPTIONS_VOLUME], NULL, screen, &dest);
+
+
+    /* Draw volume settings: */
+
+    show_option_meter(0, effects_volume, 0);
+    show_option_meter(1, music_volume, 0);
+  }
 #endif
 
 
   /* Draw OK button: */
 
-  dest.x = (WIDTH - (images[IMG_OPTIONS_OK] -> w)) / 2;
-  dest.y = HEIGHT - (images[IMG_OPTIONS_OK] -> h);
-  dest.w = images[IMG_OPTIONS_OK] -> w;
-  dest.h = images[IMG_OPTIONS_OK] -> h;
+  dest.x = (WIDTH - (images[IMG_OPTIONS_OK]->w)) / 2;
+  dest.y = HEIGHT - (images[IMG_OPTIONS_OK]->h);
+  dest.w = images[IMG_OPTIONS_OK]->w;
+  dest.h = images[IMG_OPTIONS_OK]->h;
 
   my_blit(images[IMG_OPTIONS_OK_OFF], NULL, screen, &dest);
 
@@ -3027,350 +3023,346 @@ int optionscreen(void)
   old_which_option = OPTIONS_OPTION_DETAIL;
 
   do
+  {
+    while (SDL_PollEvent(&event))
     {
-      while (SDL_PollEvent(&event))
-	{
-	  if (event.type == SDL_EVENT_KEY_DOWN)
-	    {
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-	
-	      if (keycode == SDLK_ESCAPE)
-		{
-		  which_option = OPTIONS_OPTION_OK;
-		  done = 1;
-		}
-	      else if (keycode == SDLK_UP)
-		{
-		  if (which_option > 0)
-		    which_option--;
+      if (event.type == SDL_EVENT_KEY_DOWN)
+      {
+        keycode =
+          SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
+
+        if (keycode == SDLK_ESCAPE)
+        {
+          which_option = OPTIONS_OPTION_OK;
+          done = 1;
+        }
+        else if (keycode == SDLK_UP)
+        {
+          if (which_option > 0)
+            which_option--;
 
 
-		  /* Don't select sound options if we have no sound! */
-		
+          /* Don't select sound options if we have no sound! */
+
 #ifdef NOSOUND_CONTROLS
-		  if (which_option >= OPTIONS_OPTION_EFFECTS &&
-		      which_option != OPTIONS_OPTION_OK)
-		    which_option = OPTIONS_OPTION_EFFECTS - 1;
+          if (which_option >= OPTIONS_OPTION_EFFECTS &&
+              which_option != OPTIONS_OPTION_OK)
+            which_option = OPTIONS_OPTION_EFFECTS - 1;
 #endif
-		
-		  if (use_sound == 0)
-		    {
-		      if (which_option >= OPTIONS_OPTION_EFFECTS &&
-			  which_option != OPTIONS_OPTION_OK)
-			which_option = OPTIONS_OPTION_EFFECTS - 1;
-		    }
-		}
-	      else if (keycode == SDLK_DOWN)
-		{
-		  if (which_option < NUM_OPTIONS_OPTIONS - 1)
-		    which_option++;
-		
-		
-		  /* Don't select sound options if we have no sound! */
-		
+
+          if (use_sound == 0)
+          {
+            if (which_option >= OPTIONS_OPTION_EFFECTS &&
+                which_option != OPTIONS_OPTION_OK)
+              which_option = OPTIONS_OPTION_EFFECTS - 1;
+          }
+        }
+        else if (keycode == SDLK_DOWN)
+        {
+          if (which_option < NUM_OPTIONS_OPTIONS - 1)
+            which_option++;
+
+
+          /* Don't select sound options if we have no sound! */
+
 #ifdef NOSOUND_CONTROLS
-		  if (which_option >= OPTIONS_OPTION_EFFECTS &&
-		      which_option != OPTIONS_OPTION_OK)
-		    which_option = OPTIONS_OPTION_OK;
+          if (which_option >= OPTIONS_OPTION_EFFECTS &&
+              which_option != OPTIONS_OPTION_OK)
+            which_option = OPTIONS_OPTION_OK;
 #endif
-		
-		  if (use_sound == 0)
-		    {
-		      if (which_option >= OPTIONS_OPTION_EFFECTS &&
-			  which_option != OPTIONS_OPTION_OK)
-			which_option = OPTIONS_OPTION_OK;
-		    }
-		}
-	      else if (keycode == SDLK_LEFT || keycode == SDLK_RIGHT ||
-		       keycode == SDLK_SPACE || keycode == SDLK_RETURN)
-		{
-		  /* Any of the keys control toggles: */
-		
-		  if (which_option == OPTIONS_OPTION_DETAIL)
-		    zen = 1 - zen;
-		  else if (which_option == OPTIONS_OPTION_PLAYER_ONE)
-		    width[0] = 3 - width[0];
-		  else if (which_option == OPTIONS_OPTION_PLAYER_TWO)
-		    width[1] = 3 - width[1];
-		
-		
-		  if (which_option == OPTIONS_OPTION_OK)
-		    done = 1;
-		
+
+          if (use_sound == 0)
+          {
+            if (which_option >= OPTIONS_OPTION_EFFECTS &&
+                which_option != OPTIONS_OPTION_OK)
+              which_option = OPTIONS_OPTION_OK;
+          }
+        }
+        else if (keycode == SDLK_LEFT || keycode == SDLK_RIGHT ||
+                 keycode == SDLK_SPACE || keycode == SDLK_RETURN)
+        {
+          /* Any of the keys control toggles: */
+
+          if (which_option == OPTIONS_OPTION_DETAIL)
+            zen = 1 - zen;
+          else if (which_option == OPTIONS_OPTION_PLAYER_ONE)
+            width[0] = 3 - width[0];
+          else if (which_option == OPTIONS_OPTION_PLAYER_TWO)
+            width[1] = 3 - width[1];
+
+
+          if (which_option == OPTIONS_OPTION_OK)
+            done = 1;
+
 #ifndef NOSOUND_CONTROLS
-		  if (use_sound)
-		    {
-		      if (keycode == SDLK_LEFT)
-			{
-			  /* Left reduces volumes: */
-			
-			  if (which_option == OPTIONS_OPTION_EFFECTS)
-			    {
-			      effects_volume--;
-			      if (effects_volume < 0)
-				effects_volume = 0;
-			    }
-			  else if (which_option == OPTIONS_OPTION_MUSIC)
-			    {
-			      music_volume--;
-			      if (music_volume < 0)
-				music_volume = 0;
-			    }
-			}
-		      else if (keycode == SDLK_RIGHT)
-			{
-			  /* Right increases volumes: */
-			
-			  if (which_option == OPTIONS_OPTION_EFFECTS)
-			    {
-			      effects_volume++;
-			      if (effects_volume > 8)
-				effects_volume = 8;
-			    }
-			  else if (which_option == OPTIONS_OPTION_MUSIC)
-			    {
-			      music_volume++;
-			      if (music_volume > 8)
-				music_volume = 8;
-			    }
-			}
-		
-		
-		      /* Adjust sound: */
-		
-		      if (which_option == OPTIONS_OPTION_EFFECTS)
-			{
-			  Mix_Volume(-1, effects_volume * 16);
-			}
-		      else if (which_option == OPTIONS_OPTION_MUSIC)
-			{
-			  Mix_VolumeMusic(music_volume * 16);
-			}
-		    }
+          if (use_sound)
+          {
+            if (keycode == SDLK_LEFT)
+            {
+              /* Left reduces volumes: */
+
+              if (which_option == OPTIONS_OPTION_EFFECTS)
+              {
+                effects_volume--;
+                if (effects_volume < 0)
+                  effects_volume = 0;
+              }
+              else if (which_option == OPTIONS_OPTION_MUSIC)
+              {
+                music_volume--;
+                if (music_volume < 0)
+                  music_volume = 0;
+              }
+            }
+            else if (keycode == SDLK_RIGHT)
+            {
+              /* Right increases volumes: */
+
+              if (which_option == OPTIONS_OPTION_EFFECTS)
+              {
+                effects_volume++;
+                if (effects_volume > 8)
+                  effects_volume = 8;
+              }
+              else if (which_option == OPTIONS_OPTION_MUSIC)
+              {
+                music_volume++;
+                if (music_volume > 8)
+                  music_volume = 8;
+              }
+            }
+
+
+            /* Adjust sound: */
+
+            if (which_option == OPTIONS_OPTION_EFFECTS)
+            {
+              Mix_Volume(-1, effects_volume * 16);
+            }
+            else if (which_option == OPTIONS_OPTION_MUSIC)
+            {
+              Mix_VolumeMusic(music_volume * 16);
+            }
+          }
 #endif
 
-		  old_which_option = -1;
-		}
-	    }
-	  else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-	    {
-	      bx = event.button.x;
-	      by = event.button.y;
+          old_which_option = -1;
+        }
+      }
+      else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+      {
+        bx = event.button.x;
+        by = event.button.y;
 
-	      /* Click - figure out where! */
-	      if (by >= 84 &&
-		  by <= 84 + (images[IMG_OPTIONS_NORMAL] -> h) &&
-		  bx >= WIDTH - (images[IMG_OPTIONS_NORMAL] -> w))
-		{
-		  /* Detail: */
-		
-		  zen = 1 - zen;
-		
-		  which_option = OPTIONS_OPTION_DETAIL;
-		  if (old_which_option == which_option)
-		    old_which_option = -1;
-		}
-	      else if (by >= 198 &&
-		       by <= (198 + (images[IMG_OPTIONS_NORMAL] -> h)))
-		{
-		  /* Difficulty: */
-		
-		  if (bx >= 220 &&
-		      bx <= (220 + (images[IMG_OPTIONS_NORMAL] -> w)))
-		    {
-		      /* Player one: */
-		
-		      width[0] = 3 - width[0];
-		
-		      which_option = OPTIONS_OPTION_PLAYER_ONE;
-		      if (old_which_option == which_option)
-			old_which_option = -1;
-		    }
-		  else if (bx >= (WIDTH - (images[IMG_OPTIONS_NORMAL] -> w)))
-		    {
-		      /* Player two: */
-		
-		      width[1] = 3 - width[1];
-		
-		      which_option = OPTIONS_OPTION_PLAYER_TWO;
-		      if (old_which_option == which_option)
-			old_which_option = -1;
-		    }
-		}
-	      else if (by >= HEIGHT - (images[IMG_OPTIONS_OK] -> h) &&
-		       bx >= (WIDTH - (images[IMG_OPTIONS_OK] -> w)) / 2 &&
-		       bx <= ((WIDTH - (images[IMG_OPTIONS_OK] -> w))
-					  / 2) + (images[IMG_OPTIONS_OK] -> w))
-		{
-		  /* OK button: */
-		
-		  which_option = OPTIONS_OPTION_OK;
-		  if (old_which_option == which_option)
-		    old_which_option = -1;
-		
-		  done = 1;
-		}
-	
-	
+        /* Click - figure out where! */
+        if (by >= 84 &&
+            by <= 84 + (images[IMG_OPTIONS_NORMAL]->h) &&
+            bx >= WIDTH - (images[IMG_OPTIONS_NORMAL]->w))
+        {
+          /* Detail: */
+
+          zen = 1 - zen;
+
+          which_option = OPTIONS_OPTION_DETAIL;
+          if (old_which_option == which_option)
+            old_which_option = -1;
+        }
+        else if (by >= 198 && by <= (198 + (images[IMG_OPTIONS_NORMAL]->h)))
+        {
+          /* Difficulty: */
+
+          if (bx >= 220 && bx <= (220 + (images[IMG_OPTIONS_NORMAL]->w)))
+          {
+            /* Player one: */
+
+            width[0] = 3 - width[0];
+
+            which_option = OPTIONS_OPTION_PLAYER_ONE;
+            if (old_which_option == which_option)
+              old_which_option = -1;
+          }
+          else if (bx >= (WIDTH - (images[IMG_OPTIONS_NORMAL]->w)))
+          {
+            /* Player two: */
+
+            width[1] = 3 - width[1];
+
+            which_option = OPTIONS_OPTION_PLAYER_TWO;
+            if (old_which_option == which_option)
+              old_which_option = -1;
+          }
+        }
+        else if (by >= HEIGHT - (images[IMG_OPTIONS_OK]->h) &&
+                 bx >= (WIDTH - (images[IMG_OPTIONS_OK]->w)) / 2 &&
+                 bx <= ((WIDTH - (images[IMG_OPTIONS_OK]->w))
+                        / 2) + (images[IMG_OPTIONS_OK]->w))
+        {
+          /* OK button: */
+
+          which_option = OPTIONS_OPTION_OK;
+          if (old_which_option == which_option)
+            old_which_option = -1;
+
+          done = 1;
+        }
+
+
 #ifndef NOSOUND_CONTROLS
-	      if (use_sound == 1)
-		{
-		  if (event.button.y >= 312 &&
-		      event.button.y <= (312 +
-					 (images[IMG_OPTIONS_0PERCENT] -> h)))
-		    {
-		      /* Volume controls: */
-		
-		      if (event.button.x >= 220 &&
-			  event.button.x <= (220 +
-					     ((images[IMG_OPTIONS_0PERCENT] ->
-					       w) * 9)))
-			{
-			  /* Effects: */
-			
-			  effects_volume = ((event.button.x - 220) /
-					    (images[IMG_OPTIONS_0PERCENT] ->
-					     w));
-			  Mix_Volume(-1, effects_volume * 16);
-			
-			  which_option = OPTIONS_OPTION_EFFECTS;
-			  if (old_which_option == which_option)
-			    old_which_option = -1;
-			}
-		      else if (event.button.x >= (WIDTH -
-						  ((images[IMG_OPTIONS_0PERCENT]
-						    -> w) * 9)))
-			{
-			  /* Music: */
-			
-			  music_volume = ((event.button.x -
-					   (WIDTH - ((images[IMG_OPTIONS_0PERCENT]
-						    -> w) * 9))) /
-					  (images[IMG_OPTIONS_0PERCENT] -> w));
-			
-			  Mix_VolumeMusic(music_volume * 16);
+        if (use_sound == 1)
+        {
+          if (event.button.y >= 312 &&
+              event.button.y <= (312 + (images[IMG_OPTIONS_0PERCENT]->h)))
+          {
+            /* Volume controls: */
 
-			  which_option = OPTIONS_OPTION_MUSIC;
-			  if (old_which_option == which_option)
-			    old_which_option = -1;
-			}
-		    }
-		}
+            if (event.button.x >= 220 &&
+                event.button.x <= (220 +
+                                   ((images[IMG_OPTIONS_0PERCENT]->w) * 9)))
+            {
+              /* Effects: */
+
+              effects_volume = ((event.button.x - 220) /
+                                (images[IMG_OPTIONS_0PERCENT]->w));
+              Mix_Volume(-1, effects_volume * 16);
+
+              which_option = OPTIONS_OPTION_EFFECTS;
+              if (old_which_option == which_option)
+                old_which_option = -1;
+            }
+            else if (event.button.x >= (WIDTH -
+                                        ((images[IMG_OPTIONS_0PERCENT]->w) *
+                                         9)))
+            {
+              /* Music: */
+
+              music_volume = ((event.button.x -
+                               (WIDTH -
+                                ((images[IMG_OPTIONS_0PERCENT]->w) * 9))) /
+                              (images[IMG_OPTIONS_0PERCENT]->w));
+
+              Mix_VolumeMusic(music_volume * 16);
+
+              which_option = OPTIONS_OPTION_MUSIC;
+              if (old_which_option == which_option)
+                old_which_option = -1;
+            }
+          }
+        }
 #endif
-	    }
-	  else if (event.type == SDL_EVENT_QUIT)
-	    {
-	      done = 1;
-	      quit = 1;
-	    }
-	}
+      }
+      else if (event.type == SDL_EVENT_QUIT)
+      {
+        done = 1;
+        quit = 1;
+      }
+    }
 
 
-      /* Draw a new option? */
+    /* Draw a new option? */
 
-      if (which_option != old_which_option)
-	{
-	  /* Erase the previously-selected option: */
-	
-	  if (old_which_option == OPTIONS_OPTION_DETAIL)
-	    show_option_img(1, 84, IMG_OPTIONS_NORMAL_OFF + zen * 2);
-	  else if (old_which_option == OPTIONS_OPTION_PLAYER_ONE)
-	    {
-	      if (width[0] == 1)
-		show_option_img(0, 198, IMG_OPTIONS_HARD_OFF);
-	      else
-		show_option_img(0, 198, IMG_OPTIONS_NORMAL_OFF);
-	    }
-	  else if (old_which_option == OPTIONS_OPTION_PLAYER_TWO)
-	    {
-	      if (width[1] == 1)
-		show_option_img(1, 198, IMG_OPTIONS_HARD_OFF);
-	      else
-		show_option_img(1, 198, IMG_OPTIONS_NORMAL_OFF);
-	    }
-	  else if (old_which_option == OPTIONS_OPTION_EFFECTS)
-	    {
-	      show_option_meter(0, effects_volume, 0);
-	    }
-	  else if (old_which_option == OPTIONS_OPTION_MUSIC)
-	    {
-	      show_option_meter(1, music_volume, 0);
-	    }
-	  else if (old_which_option == OPTIONS_OPTION_OK)
-	    {
-	      dest.x = (WIDTH - (images[IMG_OPTIONS_OK] -> w)) / 2;
-	      dest.y = HEIGHT - (images[IMG_OPTIONS_OK] -> h);
-	      dest.w = images[IMG_OPTIONS_OK] -> w;
-	      dest.h = images[IMG_OPTIONS_OK] -> h;
-	
-	      my_blit(images[IMG_OPTIONS_OK_OFF], NULL, screen, &dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-	    }
-	
-	
-	  /* Draw the newly-selected option: */
-	
-	  if (which_option == OPTIONS_OPTION_DETAIL)
-	    show_option_img(1, 84, IMG_OPTIONS_NORMAL + zen * 2);
-	  else if (which_option == OPTIONS_OPTION_PLAYER_ONE)
-	    {
-	      if (width[0] == 1)
-		show_option_img(0, 198, IMG_OPTIONS_HARD);
-	      else
-		show_option_img(0, 198, IMG_OPTIONS_NORMAL);
-	    }
-	  else if (which_option == OPTIONS_OPTION_PLAYER_TWO)
-	    {
-	      if (width[1] == 1)
-		show_option_img(1, 198, IMG_OPTIONS_HARD);
-	      else
-		show_option_img(1, 198, IMG_OPTIONS_NORMAL);
-	    }
-	  else if (which_option == OPTIONS_OPTION_EFFECTS)
-	    {
-	      show_option_meter(0, effects_volume, 1);
-	    }
-	  else if (which_option == OPTIONS_OPTION_MUSIC)
-	    {
-	      show_option_meter(1, music_volume, 1);
-	    }
-	  else if (which_option == OPTIONS_OPTION_OK)
-	    {
-	      dest.x = (WIDTH - (images[IMG_OPTIONS_OK] -> w)) / 2;
-	      dest.y = HEIGHT - (images[IMG_OPTIONS_OK] -> h);
-	      dest.w = images[IMG_OPTIONS_OK] -> w;
-	      dest.h = images[IMG_OPTIONS_OK] -> h;
+    if (which_option != old_which_option)
+    {
+      /* Erase the previously-selected option: */
 
-	      my_blit(images[IMG_OPTIONS_OK], NULL, screen, &dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-	    }
-	
-	
-	  /* Play selection sound: */
-	
-	  playsound(SND_SELECT, -1);
-	
-	  old_which_option = which_option;
-	}
+      if (old_which_option == OPTIONS_OPTION_DETAIL)
+        show_option_img(1, 84, IMG_OPTIONS_NORMAL_OFF + zen * 2);
+      else if (old_which_option == OPTIONS_OPTION_PLAYER_ONE)
+      {
+        if (width[0] == 1)
+          show_option_img(0, 198, IMG_OPTIONS_HARD_OFF);
+        else
+          show_option_img(0, 198, IMG_OPTIONS_NORMAL_OFF);
+      }
+      else if (old_which_option == OPTIONS_OPTION_PLAYER_TWO)
+      {
+        if (width[1] == 1)
+          show_option_img(1, 198, IMG_OPTIONS_HARD_OFF);
+        else
+          show_option_img(1, 198, IMG_OPTIONS_NORMAL_OFF);
+      }
+      else if (old_which_option == OPTIONS_OPTION_EFFECTS)
+      {
+        show_option_meter(0, effects_volume, 0);
+      }
+      else if (old_which_option == OPTIONS_OPTION_MUSIC)
+      {
+        show_option_meter(1, music_volume, 0);
+      }
+      else if (old_which_option == OPTIONS_OPTION_OK)
+      {
+        dest.x = (WIDTH - (images[IMG_OPTIONS_OK]->w)) / 2;
+        dest.y = HEIGHT - (images[IMG_OPTIONS_OK]->h);
+        dest.w = images[IMG_OPTIONS_OK]->w;
+        dest.h = images[IMG_OPTIONS_OK]->h;
+
+        my_blit(images[IMG_OPTIONS_OK_OFF], NULL, screen, &dest);
+        SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+        SDL_RenderClear(renderer);
+        SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+        SDL_RenderPresent(renderer);
+      }
+
+
+      /* Draw the newly-selected option: */
+
+      if (which_option == OPTIONS_OPTION_DETAIL)
+        show_option_img(1, 84, IMG_OPTIONS_NORMAL + zen * 2);
+      else if (which_option == OPTIONS_OPTION_PLAYER_ONE)
+      {
+        if (width[0] == 1)
+          show_option_img(0, 198, IMG_OPTIONS_HARD);
+        else
+          show_option_img(0, 198, IMG_OPTIONS_NORMAL);
+      }
+      else if (which_option == OPTIONS_OPTION_PLAYER_TWO)
+      {
+        if (width[1] == 1)
+          show_option_img(1, 198, IMG_OPTIONS_HARD);
+        else
+          show_option_img(1, 198, IMG_OPTIONS_NORMAL);
+      }
+      else if (which_option == OPTIONS_OPTION_EFFECTS)
+      {
+        show_option_meter(0, effects_volume, 1);
+      }
+      else if (which_option == OPTIONS_OPTION_MUSIC)
+      {
+        show_option_meter(1, music_volume, 1);
+      }
+      else if (which_option == OPTIONS_OPTION_OK)
+      {
+        dest.x = (WIDTH - (images[IMG_OPTIONS_OK]->w)) / 2;
+        dest.y = HEIGHT - (images[IMG_OPTIONS_OK]->h);
+        dest.w = images[IMG_OPTIONS_OK]->w;
+        dest.h = images[IMG_OPTIONS_OK]->h;
+
+        my_blit(images[IMG_OPTIONS_OK], NULL, screen, &dest);
+        SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+        SDL_RenderClear(renderer);
+        SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+        SDL_RenderPresent(renderer);
+      }
+
+
+      /* Play selection sound: */
+
+      playsound(SND_SELECT, -1);
+
+      old_which_option = which_option;
+    }
 
 
 #ifndef NOSOUND
-      /* Keep playing music: */
+    /* Keep playing music: */
 
-      if (use_sound == 1)
-	{
-	  if (!Mix_PlayingMusic())
-	    {
-	      Mix_PlayMusic(title_music, 0);
-	      Mix_VolumeMusic(music_volume * 16);
-	    }
-	}
+    if (use_sound == 1)
+    {
+      if (!Mix_PlayingMusic())
+      {
+        Mix_PlayMusic(title_music, 0);
+        Mix_VolumeMusic(music_volume * 16);
+      }
+    }
 #endif
 
     SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
@@ -3378,16 +3370,16 @@ int optionscreen(void)
     SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
     SDL_RenderPresent(renderer);
 
-      /* Pause: */
+    /* Pause: */
 
-      SDL_Delay(50);
-    }
+    SDL_Delay(50);
+  }
   while (done == 0);
 
 
   /* Return whether or not we ended pause because we're quitting: */
 
-  return(quit);
+  return (quit);
 }
 
 
@@ -3405,108 +3397,105 @@ void explodebombs(void)
   /* Explode each bomb, one at a time: */
 
   do
+  {
+    /* Find the bottom-most bomb: */
+
+    bottom_most = -1;
+    lowest = 0;
+
+    for (i = 0; i < MAX_BOMBS; i++)
     {
-      /* Find the bottom-most bomb: */
-
-      bottom_most = -1;
-      lowest = 0;
-
-      for (i = 0; i < MAX_BOMBS; i++)
-	{
-	  if (bombs[i].alive == 1)
-	    {
-	      if (bombs[i].y > lowest)
-		{
-		  lowest = bombs[i].y;
-		  bottom_most = i;
-		}
-	    }
-	}
+      if (bombs[i].alive == 1)
+      {
+        if (bombs[i].y > lowest)
+        {
+          lowest = bombs[i].y;
+          bottom_most = i;
+        }
+      }
+    }
 
 
-      /* Explode it! */
+    /* Explode it! */
 
-      if (bottom_most != -1)
-	{
-	  /* Turn the bomb off: */
-	
-	  bombs[bottom_most].alive = 0;
-	
-	
-	  /* Play an explosion sound: */
-	
-	  playsound(SND_EXPLOSION, 1);
+    if (bottom_most != -1)
+    {
+      /* Turn the bomb off: */
+
+      bombs[bottom_most].alive = 0;
+
+
+      /* Play an explosion sound: */
+
+      playsound(SND_EXPLOSION, 1);
 
 #ifndef NOSOUND
-	  posn = (bombs[bottom_most].x * 255) / screen->w;
-	  my_Mix_SetPanning(1, 255 - posn, posn);
+      posn = (bombs[bottom_most].x * 255) / screen->w;
+      my_Mix_SetPanning(1, 255 - posn, posn);
 #endif
-	
-	
-	  /* Draw the explosion animation: */
-	
-	  for (i = 0; i < 4; i++)
-	    {
-	      dest.x = bombs[bottom_most].x;
-	      dest.y = bombs[bottom_most].y;
-	      dest.w = 32;
-	      dest.h = 32;
-	
-	      my_blit(images[IMG_EXPLOSION1 + (i % 2)],
-			      NULL, screen, &dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-	
-	      SDL_Delay(30);
-	    }
-	
-	
-	  /* Erase the explosion animation: */
-	
-	  dest.x = bombs[bottom_most].x;
-	  dest.y = bombs[bottom_most].y;
-	  dest.w = 32;
-	  dest.h = 32;
-	
-	  erase(dest);
-	
-	
-	  /* Make sure the bomber doesn't get cropped: */
-	
-	  dest.x = bomber_x;
-	  dest.y = 67;
-	  dest.w = 32;
-	  dest.h = 64;
-	
-	  if (score[player] < 10000 || vs_mode == 1)
-	    my_blit(images[IMG_BOMBER_HAPPY],
-			    NULL, screen, &dest);
-	  else
-	    my_blit(images[IMG_BOMBER_AMAZED],
-			    NULL, screen, &dest);
 
 
-	  /* Make sure the buckets don't get cropped: */
-	
-	  for (i = 0; i < num_buckets[player]; i++)
-	    {
-	      dest.x = x[player];
-	      dest.y = 352 + i * 32;
-	      dest.w = 32 * width[player];
-	      dest.h = 32;
-	
-	      my_blit(images[IMG_BUCKET1 + (((frame / 3) + i) % 3) +
-				    (player * 3) + 12 - (width[player] * 6)],
-			      NULL, screen, &dest);
-	    }
-	}
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+      /* Draw the explosion animation: */
+
+      for (i = 0; i < 4; i++)
+      {
+        dest.x = bombs[bottom_most].x;
+        dest.y = bombs[bottom_most].y;
+        dest.w = 32;
+        dest.h = 32;
+
+        my_blit(images[IMG_EXPLOSION1 + (i % 2)], NULL, screen, &dest);
+        SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+        SDL_RenderClear(renderer);
+        SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+        SDL_RenderPresent(renderer);
+
+        SDL_Delay(30);
+      }
+
+
+      /* Erase the explosion animation: */
+
+      dest.x = bombs[bottom_most].x;
+      dest.y = bombs[bottom_most].y;
+      dest.w = 32;
+      dest.h = 32;
+
+      erase(dest);
+
+
+      /* Make sure the bomber doesn't get cropped: */
+
+      dest.x = bomber_x;
+      dest.y = 67;
+      dest.w = 32;
+      dest.h = 64;
+
+      if (score[player] < 10000 || vs_mode == 1)
+        my_blit(images[IMG_BOMBER_HAPPY], NULL, screen, &dest);
+      else
+        my_blit(images[IMG_BOMBER_AMAZED], NULL, screen, &dest);
+
+
+      /* Make sure the buckets don't get cropped: */
+
+      for (i = 0; i < num_buckets[player]; i++)
+      {
+        dest.x = x[player];
+        dest.y = 352 + i * 32;
+        dest.w = 32 * width[player];
+        dest.h = 32;
+
+        my_blit(images[IMG_BUCKET1 + (((frame / 3) + i) % 3) +
+                       (player * 3) + 12 - (width[player] * 6)],
+                NULL, screen, &dest);
+      }
     }
+    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+    SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+    SDL_RenderPresent(renderer);
+  }
   while (bottom_most != -1);
 
 #ifndef NOSOUND
@@ -3529,12 +3518,11 @@ void explodebombs(void)
 
   /* (draw white) */
 
-  my_fillrect(screen, &dest,
-	       SDL_MapSurfaceRGB(screen, 0xFF, 0xFF, 0xFF));
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  my_fillrect(screen, &dest, SDL_MapSurfaceRGB(screen, 0xFF, 0xFF, 0xFF));
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 
 
   /* (wait a brief moment) */
@@ -3557,26 +3545,24 @@ void explodebombs(void)
   dest.h = 64;
 
   if (score[player] < 10000 || vs_mode == 1)
-    my_blit(images[IMG_BOMBER_HAPPY],
-		    NULL, screen, &dest);
+    my_blit(images[IMG_BOMBER_HAPPY], NULL, screen, &dest);
   else
-    my_blit(images[IMG_BOMBER_AMAZED],
-		    NULL, screen, &dest);
+    my_blit(images[IMG_BOMBER_AMAZED], NULL, screen, &dest);
 
 
   /* ((redraw buckets)) */
 
   for (i = 0; i < num_buckets[player] - 1; i++)
-    {
-      dest.x = x[player];
-      dest.y = 352 + i * 32;
-      dest.w = 32 * width[player];
-      dest.h = 32;
+  {
+    dest.x = x[player];
+    dest.y = 352 + i * 32;
+    dest.w = 32 * width[player];
+    dest.h = 32;
 
-      my_blit(images[IMG_BUCKET1 + (((frame / 3) + i) % 3) +
-			    (player * 3) + 12 - (width[player] * 6)],
-		      NULL, screen, &dest);
-    }
+    my_blit(images[IMG_BUCKET1 + (((frame / 3) + i) % 3) +
+                   (player * 3) + 12 - (width[player] * 6)],
+            NULL, screen, &dest);
+  }
 
 
   /* ((redraw score)) */
@@ -3586,22 +3572,22 @@ void explodebombs(void)
 
   /* ((update it all)) */
 
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 
 
 #ifndef NOSOUND
   if (use_sound == 1)
+  {
+    do
     {
-      do
-	{
-	  /* Wait... */
-	  SDL_Delay(30);
-	}
-      while (Mix_Playing(1));
+      /* Wait... */
+      SDL_Delay(30);
     }
+    while (Mix_Playing(1));
+  }
 #endif
 }
 
@@ -3613,23 +3599,22 @@ void erase(SDL_Rect dest)
   /* Copy the background bitmap onto the screen: */
 
   if (zen == 0)
-    {
-      my_blit(images[IMG_BACKGROUND],
-	      &dest, screen, &dest);
-    }
+  {
+    my_blit(images[IMG_BACKGROUND], &dest, screen, &dest);
+  }
   else
-    {
-      my_blit(zen_background, &dest, screen, &dest);
-    }
+  {
+    my_blit(zen_background, &dest, screen, &dest);
+  }
 }
 
 
 /* Open the option file: */
 
-FILE * open_option_file(char * mode)
+FILE *open_option_file(char *mode)
 {
-  char * filename, * home;
-  FILE * fi;
+  char *filename, *home;
+  FILE *fi;
 
 
 #ifndef WIN32
@@ -3645,7 +3630,7 @@ FILE * open_option_file(char * mode)
   /* Create the buffer for the filename: */
 
   filename = (char *) malloc(sizeof(char) * (strlen(home) +
-					     strlen("/.madbomber") + 1));
+                                             strlen("/.madbomber") + 1));
 
   strcpy(filename, home);
   strcat(filename, "/.madbomber");
@@ -3659,20 +3644,20 @@ FILE * open_option_file(char * mode)
   fi = fopen(filename, mode);
 
   if (fi == NULL)
-    {
-      fprintf(stderr, "\nWarning: I could not open the options file ");
+  {
+    fprintf(stderr, "\nWarning: I could not open the options file ");
 
-      if (strcmp(mode, "r") == 0)
-	fprintf(stderr, "for read:");
-      else if (strcmp(mode, "w") == 0)
-	fprintf(stderr, "for write:");
+    if (strcmp(mode, "r") == 0)
+      fprintf(stderr, "for read:");
+    else if (strcmp(mode, "w") == 0)
+      fprintf(stderr, "for write:");
 
-     fprintf(stderr, "\n%s\n"
-	      "The error that occured was:\n"
-	      "%s\n\n", filename, strerror(errno));
-    }
+    fprintf(stderr, "\n%s\n"
+            "The error that occured was:\n"
+            "%s\n\n", filename, strerror(errno));
+  }
 
-  return(fi);
+  return (fi);
 }
 
 
@@ -3688,20 +3673,20 @@ void show_option_img(int horiz, int y, int img)
   if (horiz == 0)
     dest.x = 220;
   else
-    dest.x = WIDTH - (images[img] -> w);
+    dest.x = WIDTH - (images[img]->w);
 
   dest.y = y;
-  dest.w = images[img] -> w;
-  dest.h = images[img] -> h;
+  dest.w = images[img]->w;
+  dest.h = images[img]->h;
 
 
   /* Draw or erase the spot: */
 
   my_blit(images[img], NULL, screen, &dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 }
 
 
@@ -3718,41 +3703,40 @@ void show_option_meter(int horiz, int value, int selected)
   if (horiz == 0)
     x = 220;
   else
-    x = WIDTH - ((images[IMG_OPTIONS_0PERCENT] -> w) * 9);
+    x = WIDTH - ((images[IMG_OPTIONS_0PERCENT]->w) * 9);
 
 
   /* Erase meter: */
 
   dest.x = x;
   dest.y = 312;
-  dest.w = (images[IMG_OPTIONS_0PERCENT] -> w) * 9;
-  dest.h = images[IMG_OPTIONS_0PERCENT] -> h;
+  dest.w = (images[IMG_OPTIONS_0PERCENT]->w) * 9;
+  dest.h = images[IMG_OPTIONS_0PERCENT]->h;
 
-  my_fillrect(screen, &dest,
-  	       SDL_MapSurfaceRGB(screen, 0x00, 0x00, 0x00));
+  my_fillrect(screen, &dest, SDL_MapSurfaceRGB(screen, 0x00, 0x00, 0x00));
 
 
   /* Draw the meter: */
 
   for (i = 0; i <= value; i++)
-    {
-      img = IMG_OPTIONS_0PERCENT + ((i / 2) * 2) + (1 - selected);
+  {
+    img = IMG_OPTIONS_0PERCENT + ((i / 2) * 2) + (1 - selected);
 
-      dest.x = x + i * (images[IMG_OPTIONS_0PERCENT] -> w);
-      dest.y = 312;
-      dest.w = images[IMG_OPTIONS_0PERCENT] -> w;
-      dest.h = images[IMG_OPTIONS_0PERCENT] -> h;
+    dest.x = x + i * (images[IMG_OPTIONS_0PERCENT]->w);
+    dest.y = 312;
+    dest.w = images[IMG_OPTIONS_0PERCENT]->w;
+    dest.h = images[IMG_OPTIONS_0PERCENT]->h;
 
-      my_blit(images[img], NULL, screen, &dest);
-    }
+    my_blit(images[img], NULL, screen, &dest);
+  }
 
 
   /* Update the screen: */
 
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 }
 
 
@@ -3764,47 +3748,46 @@ void draw_flying_numbers(int number, int scale, int r, int g, int b)
   int i;
 
   for (i = 0; i < 7; i++)
-    {
-      /* If this "light" of the LED is on, then draw it: */
+  {
+    /* If this "light" of the LED is on, then draw it: */
 
-      if (flying_number_layouts[number][i])
-	{
-	  /* Determine where the "light" is: */
-	
-	  if (i == 0 || i == 1 || i == 3 || i == 4 || i == 6)
-	    dest.x = 320 + (-scale * 5);
-	  else
-	    dest.x = 320 + (scale * 5);
-	
-	  if (i == 0 || i == 1 || i == 2)
-	    dest.y = 240 + (-scale * 10);
-	  else if (i == 3 || i == 4 || i == 5)
-	    dest.y = 240;
-	  else if (i == 6)
-	    dest.y = 240 + (scale * 10);
-	
-	
-	  /* ...And what shape it is: */
-	
-	  if (i == 0 || i == 3 || i == 6)
-	    {
-	      dest.w = scale * 8;
-	      dest.h = scale * 2;
-	    }
-	  else
-	    {
-	      dest.w = scale * 2;
-	      dest.h = scale * 8;
-	    }
-	
-	
-	  /* Draw it: */
-	
-	  my_fillrect(screen, &dest,
-		       SDL_MapSurfaceRGB(screen, r, g, b));
-	  addrect(dest);
-	}
+    if (flying_number_layouts[number][i])
+    {
+      /* Determine where the "light" is: */
+
+      if (i == 0 || i == 1 || i == 3 || i == 4 || i == 6)
+        dest.x = 320 + (-scale * 5);
+      else
+        dest.x = 320 + (scale * 5);
+
+      if (i == 0 || i == 1 || i == 2)
+        dest.y = 240 + (-scale * 10);
+      else if (i == 3 || i == 4 || i == 5)
+        dest.y = 240;
+      else if (i == 6)
+        dest.y = 240 + (scale * 10);
+
+
+      /* ...And what shape it is: */
+
+      if (i == 0 || i == 3 || i == 6)
+      {
+        dest.w = scale * 8;
+        dest.h = scale * 2;
+      }
+      else
+      {
+        dest.w = scale * 2;
+        dest.h = scale * 8;
+      }
+
+
+      /* Draw it: */
+
+      my_fillrect(screen, &dest, SDL_MapSurfaceRGB(screen, r, g, b));
+      addrect(dest);
     }
+  }
 }
 
 
@@ -3838,18 +3821,18 @@ int highscorescreen(void)
   /* Draw game background: */
 
   my_blit(images[IMG_BACKGROUND], NULL, screen, NULL);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 
 
   /* Clear all spray drips: */
 
   for (i = 0; i < MAX_SPRAYDRIPS; i++)
-    {
-      spraydrips[i].alive = 0;
-    }
+  {
+    spraydrips[i].alive = 0;
+  }
 
 
   /* Draw text onto it: */
@@ -3862,10 +3845,10 @@ int highscorescreen(void)
     done = spraytext(highscorer, 225, IMG_SPRAY_BLACK, 7);
 
   if (done == 0)
-    {
-      sprintf(temp, "%d", highscore);
-      done = spraytext(temp, 300, IMG_SPRAY_BLUE, 7);
-    }
+  {
+    sprintf(temp, "%d", highscore);
+    done = spraytext(temp, 300, IMG_SPRAY_BLUE, 7);
+  }
 
 
   /* Which bomber will we draw? */
@@ -3881,94 +3864,95 @@ int highscorescreen(void)
 
 
   if (done == 0)
+  {
+    do
     {
-      do
-	{
-	  /* Handle events: */
-	
-	  while (SDL_PollEvent(&event))
-	    {
-	      if (event.type == SDL_EVENT_KEY_DOWN)
-		{
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-		
-		  if (keycode == SDLK_ESCAPE)
-		    done = 1;
-		}
-	      else if (event.type == SDL_EVENT_QUIT)
-		done = 2;
-	      else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-		done = 1;
-	    }
-	
-	
-	  /* Handle spray drips: */
-	
-	  handle_spraydrips();
-	
-	
-	  /* Draw bomber: */
-	
-	  if (y < 64)
-	    {
-	      y++;
-	
-	      src.x = 0;
-	      src.y = 0;
-	      src.w = 32;
-	      src.h = y;
-	
-	      dest.x = 500;
-	      if (y < 61)
-		dest.y = 126 - y;
-	      else
-		dest.y = 67;
-	
-	      dest.w = 32;
-	      dest.h = y;
-	
-	
-	      my_blit(images[IMG_BACKGROUND], &dest, screen, &dest);
-	      my_blit(images[img], &src, screen, &dest);
-	    }
-	
+      /* Handle events: */
+
+      while (SDL_PollEvent(&event))
+      {
+        if (event.type == SDL_EVENT_KEY_DOWN)
+        {
+          keycode =
+            SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
+
+          if (keycode == SDLK_ESCAPE)
+            done = 1;
+        }
+        else if (event.type == SDL_EVENT_QUIT)
+          done = 2;
+        else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+          done = 1;
+      }
+
+
+      /* Handle spray drips: */
+
+      handle_spraydrips();
+
+
+      /* Draw bomber: */
+
+      if (y < 64)
+      {
+        y++;
+
+        src.x = 0;
+        src.y = 0;
+        src.w = 32;
+        src.h = y;
+
+        dest.x = 500;
+        if (y < 61)
+          dest.y = 126 - y;
+        else
+          dest.y = 67;
+
+        dest.w = 32;
+        dest.h = y;
+
+
+        my_blit(images[IMG_BACKGROUND], &dest, screen, &dest);
+        my_blit(images[img], &src, screen, &dest);
+      }
+
 
 #ifndef NOSOUND
-	  /* Keep playing music: */
-	
-	  if (use_sound == 1)
-	    {
-	      if (!Mix_PlayingMusic())
-		{
-		  Mix_PlayMusic(title_music, 0);
-		  Mix_VolumeMusic(music_volume * 16);
-		}
-	    }
+      /* Keep playing music: */
+
+      if (use_sound == 1)
+      {
+        if (!Mix_PlayingMusic())
+        {
+          Mix_PlayMusic(title_music, 0);
+          Mix_VolumeMusic(music_volume * 16);
+        }
+      }
 #endif
-	
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-	
-	  SDL_Delay(33);
-	}
-      while (done == 0);
+
+      SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+      SDL_RenderClear(renderer);
+      SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+      SDL_RenderPresent(renderer);
+
+      SDL_Delay(33);
     }
+    while (done == 0);
+  }
 
 
   /* Return whether or not we're done because the user requested a quit: */
 
   if (done == 0 || done == 1)
-    return(0);
+    return (0);
   else
-    return(1);
+    return (1);
 }
 
 
 /* Animate spraying of text onto the screen: */
 
-int spraytext(char * str, int y, int img, int scale)
+int spraytext(char *str, int y, int img, int scale)
 {
   int ltr, line, c, x, z;
   SDL_Event event;
@@ -3979,18 +3963,18 @@ int spraytext(char * str, int y, int img, int scale)
 
 #ifndef NOSOUND
   if (use_sound == 1)
+  {
+    if (quick_spray == 0)
     {
-      if (quick_spray == 0)
-	{
-	  playsound(SND_CAN_SHAKE, 2);
-	
-	  do
-	    {
-	      SDL_Delay(100);
-	    }
-	  while (Mix_Playing(2));
-	}
+      playsound(SND_CAN_SHAKE, 2);
+
+      do
+      {
+        SDL_Delay(100);
+      }
+      while (Mix_Playing(2));
     }
+  }
 #endif
 
 
@@ -4002,62 +3986,63 @@ int spraytext(char * str, int y, int img, int scale)
   /* Draw each letter: */
 
   for (ltr = 0; ltr < strlen(str); ltr++)
+  {
+    c = str[ltr];
+
+
+    /* Where in our graffiti array is this particular character? */
+
+    if (c >= 'A' && c <= 'Z')
+      c = c - 'A' + 10;
+    else if (c >= '0' && c <= '9')
+      c = c - '0';
+    else
+      c = -1;
+
+
+    /* If it's a valid character, draw it! */
+
+    if (c != -1)
     {
-      c = str[ltr];
+      for (line = 0; line < 5 && graffiti[c][line][0][0] != -1; line++)
+      {
+        z = rand() % 6;
 
-
-      /* Where in our graffiti array is this particular character? */
-
-      if (c >= 'A' && c <= 'Z')
-	c = c - 'A' + 10;
-      else if (c >= '0' && c <= '9')
-	c = c - '0';
-      else
-	c = -1;
-
-
-      /* If it's a valid character, draw it! */
-
-      if (c != -1)
-	{
-	  for (line = 0; line < 5 && graffiti[c][line][0][0] != -1; line++)
-	    {
-	      z = rand() % 6;
-	
-	      sprayline(graffiti[c][line][0][0] * scale + x,
-			graffiti[c][line][0][1] * scale + y + z,
-			graffiti[c][line][1][0] * scale + x,
-			graffiti[c][line][1][1] * scale + y + z, img);
-	    }
-	}
-
-
-      /* Move the virtual cursor over one character: */
-
-      x = x + (scale * 6);
-
-      SDL_Delay(30);
-
-
-      /* Handle events: */
-
-      while (SDL_PollEvent(&event))
-	{
-	  if (event.type == SDL_EVENT_KEY_DOWN)
-	    {
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-	
-	      if (keycode == SDLK_ESCAPE)
-		return(1);
-	      else
-		quick_spray = 1;
-	    }
-	  else if (event.type == SDL_EVENT_QUIT)
-	    return(2);
-	  else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-	    quick_spray = 1;
-	}
+        sprayline(graffiti[c][line][0][0] * scale + x,
+                  graffiti[c][line][0][1] * scale + y + z,
+                  graffiti[c][line][1][0] * scale + x,
+                  graffiti[c][line][1][1] * scale + y + z, img);
+      }
     }
+
+
+    /* Move the virtual cursor over one character: */
+
+    x = x + (scale * 6);
+
+    SDL_Delay(30);
+
+
+    /* Handle events: */
+
+    while (SDL_PollEvent(&event))
+    {
+      if (event.type == SDL_EVENT_KEY_DOWN)
+      {
+        keycode =
+          SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
+
+        if (keycode == SDLK_ESCAPE)
+          return (1);
+        else
+          quick_spray = 1;
+      }
+      else if (event.type == SDL_EVENT_QUIT)
+        return (2);
+      else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+        quick_spray = 1;
+    }
+  }
 
   SDL_Delay(100);
 
@@ -4066,7 +4051,7 @@ int spraytext(char * str, int y, int img, int scale)
     Mix_HaltChannel(2);
 #endif
 
-  return(0);
+  return (0);
 }
 
 
@@ -4081,97 +4066,97 @@ void sprayline(int x1, int y1, int x2, int y2, int img)
 
 #ifndef NOSOUND
   if (use_sound == 1)
+  {
+    if (quick_spray == 0)
     {
-      if (quick_spray == 0)
-	{
-	  if (!Mix_Playing(2))
-	    playsound(SND_SPRAY, 2);
-	}
+      if (!Mix_Playing(2))
+        playsound(SND_SPRAY, 2);
     }
+  }
 #endif
 
 
   /* Draw the line: */
 
   if (x1 == x2)
+  {
+    /* Vertical line: */
+
+    if (y1 > y2)
     {
-      /* Vertical line: */
-
-      if (y1 > y2)
-	{
-	  z = y1;
-	  y1 = y2;
-	  y2 = z;
-	}
-
-      for (y = y1; y <= y2; y++)
-	spraydot(x1, y, img);
+      z = y1;
+      y1 = y2;
+      y2 = z;
     }
+
+    for (y = y1; y <= y2; y++)
+      spraydot(x1, y, img);
+  }
   else if (y1 == y2)
+  {
+    /* Horizontal line: */
+
+    if (x1 > x2)
     {
-      /* Horizontal line: */
-
-      if (x1 > x2)
-	{
-	  z = x1;
-	  x1 = x2;
-	  x2 = z;
-	}
-
-      for (x = x1; x <= x2; x++)
-	spraydot(x, y1, img);
+      z = x1;
+      x1 = x2;
+      x2 = z;
     }
+
+    for (x = x1; x <= x2; x++)
+      spraydot(x, y1, img);
+  }
   else
+  {
+    /* Angled line: */
+
+    steep = 0;
+
+    dx = abs(x2 - x1);
+    x = ((x2 - x1) > 0) ? 1 : -1;
+
+    dy = abs(y2 - y1);
+    y = ((y2 - y1) > 0) ? 1 : -1;
+
+
+    if (dy > dx)
     {
-      /* Angled line: */
+      steep = 1;
 
-      steep = 0;
+      z = x1;
+      x1 = y1;
+      y1 = z;
 
-      dx = abs(x2 - x1);
-      x = ((x2 - x1) > 0) ? 1 : -1;
+      z = dy;
+      dy = dx;
+      dx = z;
 
-      dy = abs(y2 - y1);
-      y = ((y2 - y1) > 0) ? 1 : -1;
-
-
-      if (dy > dx)
-	{
-	  steep = 1;
-	
-	  z = x1;
-	  x1 = y1;
-	  y1 = z;
-	
-	  z = dy;
-	  dy = dx;
-	  dx = z;
-	
-	  z = y;
-	  y = x;
-	  x = z;
-	}
-
-      e = 2 * dy - dx;
-
-      for (i = 0; i < dx; i++)
-	{
-	  if (steep == 1)
-	    spraydot(y1, x1, img);
-	  else
-	    spraydot(x1, y1, img);
-	
-	  while (e >= 0)
-	    {
-	      y1 = y1 + y;
-	      e = e - 2 * dx;
-	    }
-	
-	  x1 = x1 + x;
-	  e = e + 2 * dy;
-	}
-
-      spraydot(x2, y2, img);
+      z = y;
+      y = x;
+      x = z;
     }
+
+    e = 2 * dy - dx;
+
+    for (i = 0; i < dx; i++)
+    {
+      if (steep == 1)
+        spraydot(y1, x1, img);
+      else
+        spraydot(x1, y1, img);
+
+      while (e >= 0)
+      {
+        y1 = y1 + y;
+        e = e - 2 * dx;
+      }
+
+      x1 = x1 + x;
+      e = e + 2 * dy;
+    }
+
+    spraydot(x2, y2, img);
+  }
 }
 
 
@@ -4189,8 +4174,8 @@ void spraydot(int x, int y, int img)
   dest.w = 4;
   dest.h = 4;
 
-  src.x = (rand() % ((images[img] -> w) - 4));
-  src.y = (rand() % ((images[img] -> h) - 4));
+  src.x = (rand() % ((images[img]->w) - 4));
+  src.y = (rand() % ((images[img]->h) - 4));
   src.w = 4;
   src.h = 4;
 
@@ -4199,10 +4184,10 @@ void spraydot(int x, int y, int img)
 
   my_blit(images[img], &src, screen, &dest);
 
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 
 
   /* Pause: */
@@ -4216,9 +4201,9 @@ void spraydot(int x, int y, int img)
   /* Make a drip: */
 
   if ((rand() % 10) == 0)
-    {
-      add_spraydrip(dest.x, dest.y, img);
-    }
+  {
+    add_spraydrip(dest.x, dest.y, img);
+  }
 
 
   /* Handle spray drips: */
@@ -4234,41 +4219,41 @@ void handle_spraydrips(void)
 
 
   for (i = 0; i < MAX_SPRAYDRIPS; i++)
+  {
+    if (spraydrips[i].alive)
     {
-      if (spraydrips[i].alive)
-	{
-	  /* Move drip: */
-	
-	  spraydrips[i].y++;
-	
-	
-	  /* Make drip run out of time: */
-	
-	  spraydrips[i].timer--;
-	
-	  if (spraydrips[i].timer <= 0)
-	    spraydrips[i].alive = 0;
-	
-	
-	  /* Draw spraydrip: */
-	
-	  src.x = (rand() % ((images[spraydrips[i].img] -> w) - 2));
-	  src.y = (rand() % ((images[spraydrips[i].img] -> h) - 2));
-	  src.w = 2;
-	  src.h = 2;
-	
-	  dest.x = spraydrips[i].x;
-	  dest.y = spraydrips[i].y;
-	  dest.w = 2;
-	  dest.h = 2;
-	
-	  my_blit(images[spraydrips[i].img], &src, screen, &dest);
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-	}
+      /* Move drip: */
+
+      spraydrips[i].y++;
+
+
+      /* Make drip run out of time: */
+
+      spraydrips[i].timer--;
+
+      if (spraydrips[i].timer <= 0)
+        spraydrips[i].alive = 0;
+
+
+      /* Draw spraydrip: */
+
+      src.x = (rand() % ((images[spraydrips[i].img]->w) - 2));
+      src.y = (rand() % ((images[spraydrips[i].img]->h) - 2));
+      src.w = 2;
+      src.h = 2;
+
+      dest.x = spraydrips[i].x;
+      dest.y = spraydrips[i].y;
+      dest.w = 2;
+      dest.h = 2;
+
+      my_blit(images[spraydrips[i].img], &src, screen, &dest);
+      SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+      SDL_RenderClear(renderer);
+      SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+      SDL_RenderPresent(renderer);
     }
+  }
 }
 
 
@@ -4305,21 +4290,20 @@ int sign_highscore(int player)
   dest.w = WIDTH;
   dest.h = HEIGHT;
 
-  my_fillrect(screen, &dest,
-	       SDL_MapSurfaceRGB(screen, 0, 0, 0));
+  my_fillrect(screen, &dest, SDL_MapSurfaceRGB(screen, 0, 0, 0));
 
 
   dest.x = 0;
   dest.y = 0;
   dest.w = WIDTH;
-  dest.h = images[IMG_HIGHSCORE_HIGHSCORE] -> h;
+  dest.h = images[IMG_HIGHSCORE_HIGHSCORE]->h;
 
   my_blit(images[IMG_HIGHSCORE_HIGHSCORE], NULL, screen, &dest);
 
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
+  SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+  SDL_RenderPresent(renderer);
 
   strcpy(highscorer, "");
   l = 0;
@@ -4328,144 +4312,142 @@ int sign_highscore(int player)
   draw_text = 1;
 
   do
+  {
+    /* Handle events: */
+
+    while (SDL_PollEvent(&event))
     {
-      /* Handle events: */
+      if (event.type == SDL_EVENT_KEY_DOWN)
+      {
+        keycode =
+          SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
 
-      while (SDL_PollEvent(&event))
-	{
-	  if (event.type == SDL_EVENT_KEY_DOWN)
-	    {
-          keycode = SDL_GetKeyFromScancode(event.key.scancode, event.key.mod, false);
-	
-	      if (keycode == SDLK_ESCAPE)
-		return(0);
-	      else if (keycode == SDLK_DELETE || keycode == SDLK_BACKSPACE)
-		{
-		  if (l > 0)
-		    {
-		      l--;
-		      highscorer[l] = '\0';
-		
-		      draw_text = 1;
-		      playsound(SND_CONFIRM, 0);
-		    }
-		}
-	      else if ((keycode >= SDLK_A && keycode <= SDLK_Z) ||
-		       (keycode >= SDLK_0 && keycode <= SDLK_9) ||
-		       keycode == SDLK_SPACE)
-		{
-		  if (l < sizeof (highscorer))
-		    {
-		      if (keycode >= SDLK_A && keycode <= SDLK_Z)
-			keycode = keycode - SDLK_A + 'A';
-		
-		      highscorer[l] = keycode;
-		      l++;
-		      highscorer[l] = '\0';
-		
-		      draw_text = 1;
-		      playsound(SND_SELECT, 0);
-		    }
-		}
-	      else if (keycode == SDLK_RETURN)
-		{
-		  done = 1;
-		  playsound(SND_EXPLOSION, 0);
-		}
-	    }
-	  else if (event.type == SDL_EVENT_QUIT)
-	    return(2);
-	}
+        if (keycode == SDLK_ESCAPE)
+          return (0);
+        else if (keycode == SDLK_DELETE || keycode == SDLK_BACKSPACE)
+        {
+          if (l > 0)
+          {
+            l--;
+            highscorer[l] = '\0';
+
+            draw_text = 1;
+            playsound(SND_CONFIRM, 0);
+          }
+        }
+        else if ((keycode >= SDLK_A && keycode <= SDLK_Z) ||
+                 (keycode >= SDLK_0 && keycode <= SDLK_9) ||
+                 keycode == SDLK_SPACE)
+        {
+          if (l < sizeof(highscorer))
+          {
+            if (keycode >= SDLK_A && keycode <= SDLK_Z)
+              keycode = keycode - SDLK_A + 'A';
+
+            highscorer[l] = keycode;
+            l++;
+            highscorer[l] = '\0';
+
+            draw_text = 1;
+            playsound(SND_SELECT, 0);
+          }
+        }
+        else if (keycode == SDLK_RETURN)
+        {
+          done = 1;
+          playsound(SND_EXPLOSION, 0);
+        }
+      }
+      else if (event.type == SDL_EVENT_QUIT)
+        return (2);
+    }
 
 
-      /* Draw text? */
+    /* Draw text? */
 
-      if (draw_text == 1)
-	{
-	  /* Erase first: */
-	
-	  dest.x = 0;
-	  dest.y = 200;
-	  dest.w = WIDTH;
-	  dest.h = images[IMG_HIGHSCORE_LETTERS] -> h;
-	
-	  my_fillrect(screen, &dest,
-		       SDL_MapSurfaceRGB(screen, 0, 0, 0));
-	
-	
-	  /* Now draw each letter: */
-	
-	  for (i = 0; i < strlen(highscorer); i++)
-	    {
-	      if (highscorer[i] != ' ')
-		{
-		  if (highscorer[i] >= '0' && highscorer[i] <= '9')
-		    src.x = ((highscorer[i] - '0') *
-			     (images[IMG_HIGHSCORE_LETTERS] -> w) / 36);
-		  else if (highscorer[i] >= 'A' && highscorer[i] <= 'Z')
-		    src.x = ((highscorer[i] - 'A' + 10) *
-			     (images[IMG_HIGHSCORE_LETTERS] -> w) / 36);
+    if (draw_text == 1)
+    {
+      /* Erase first: */
 
-		  src.y = 0;
-		  src.w = (images[IMG_HIGHSCORE_LETTERS] -> w) / 36;
-		  src.h = images[IMG_HIGHSCORE_LETTERS] -> h;
+      dest.x = 0;
+      dest.y = 200;
+      dest.w = WIDTH;
+      dest.h = images[IMG_HIGHSCORE_LETTERS]->h;
 
-		  dest.x = ((WIDTH - (strlen(highscorer) *
-				    ((images[IMG_HIGHSCORE_LETTERS] -> w) /
-				     36)))
-			    / 2) + (i * (images[IMG_HIGHSCORE_LETTERS] -> w) /
-				    36);
-		  dest.y = 200;
-		  dest.w = src.w;
-		  dest.h = src.h;
+      my_fillrect(screen, &dest, SDL_MapSurfaceRGB(screen, 0, 0, 0));
 
-	  	  my_blit(images[IMG_HIGHSCORE_LETTERS], &src,
-				  screen, &dest);
-		
-		}
-	    }
-	
-	
-	  /* Update the screen: */
-	
-	  dest.x = 0;
-	  dest.y = 200;
-	  dest.w = WIDTH;
-	  dest.h = images[IMG_HIGHSCORE_LETTERS] -> h;
-	
-    SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
-    SDL_RenderClear(renderer);
-    SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-	
-	  draw_text = 0;
-	}
+
+      /* Now draw each letter: */
+
+      for (i = 0; i < strlen(highscorer); i++)
+      {
+        if (highscorer[i] != ' ')
+        {
+          if (highscorer[i] >= '0' && highscorer[i] <= '9')
+            src.x = ((highscorer[i] - '0') *
+                     (images[IMG_HIGHSCORE_LETTERS]->w) / 36);
+          else if (highscorer[i] >= 'A' && highscorer[i] <= 'Z')
+            src.x = ((highscorer[i] - 'A' + 10) *
+                     (images[IMG_HIGHSCORE_LETTERS]->w) / 36);
+
+          src.y = 0;
+          src.w = (images[IMG_HIGHSCORE_LETTERS]->w) / 36;
+          src.h = images[IMG_HIGHSCORE_LETTERS]->h;
+
+          dest.x = ((WIDTH - (strlen(highscorer) *
+                              ((images[IMG_HIGHSCORE_LETTERS]->w) /
+                               36)))
+                    / 2) + (i * (images[IMG_HIGHSCORE_LETTERS]->w) / 36);
+          dest.y = 200;
+          dest.w = src.w;
+          dest.h = src.h;
+
+          my_blit(images[IMG_HIGHSCORE_LETTERS], &src, screen, &dest);
+
+        }
+      }
+
+
+      /* Update the screen: */
+
+      dest.x = 0;
+      dest.y = 200;
+      dest.w = WIDTH;
+      dest.h = images[IMG_HIGHSCORE_LETTERS]->h;
+
+      SDL_UpdateTexture(screenTexture, NULL, screen->pixels, screen->pitch);
+      SDL_RenderClear(renderer);
+      SDL_RenderTexture(renderer, screenTexture, NULL, NULL);
+      SDL_RenderPresent(renderer);
+
+      draw_text = 0;
+    }
 
 
 #ifndef NOSOUND
-      /* Keep playing music: */
+    /* Keep playing music: */
 
-      if (use_sound == 1)
-	{
-	  if (!Mix_PlayingMusic())
-	    {
-	      Mix_PlayMusic(highscore_music, 0);
-	      Mix_VolumeMusic(music_volume * 16);
-	    }
-	}
+    if (use_sound == 1)
+    {
+      if (!Mix_PlayingMusic())
+      {
+        Mix_PlayMusic(highscore_music, 0);
+        Mix_VolumeMusic(music_volume * 16);
+      }
+    }
 #endif
 
 
-      /* Pause: */
+    /* Pause: */
 
-      SDL_Delay(50);
-    }
+    SDL_Delay(50);
+  }
   while (done == 0);
 
   if (done == 0 || done == 1)
-    return(0);
+    return (0);
   else
-    return(1);
+    return (1);
 }
 
 
@@ -4473,18 +4455,18 @@ int sign_highscore(int player)
 
 void seticon(void)
 {
-  SDL_Surface * icon;
+  SDL_Surface *icon;
 
   /* Load icon into a surface: */
   icon = IMG_Load(DATA_PREFIX "images/icon.png");
   if (icon == NULL)
-    {
-      fprintf(stderr,
-	      "\nError: I could not load the icon image: %s\n"
-	      "The Simple DirectMedia error that occured was:\n"
-	      "%s\n\n", DATA_PREFIX "images/icon.png", SDL_GetError());
-      exit(1);
-    }
+  {
+    fprintf(stderr,
+            "\nError: I could not load the icon image: %s\n"
+            "The Simple DirectMedia error that occured was:\n"
+            "%s\n\n", DATA_PREFIX "images/icon.png", SDL_GetError());
+    exit(1);
+  }
 
   /* Set icon: */
   SDL_SetWindowIcon(window, icon);
@@ -4494,25 +4476,26 @@ void seticon(void)
 }
 
 
-void my_blit(SDL_Surface * src_img, SDL_Rect * src_rect,
-	     SDL_Surface * dest_img, SDL_Rect * dest_rect)
+void my_blit(SDL_Surface *src_img, SDL_Rect *src_rect,
+             SDL_Surface *dest_img, SDL_Rect *dest_rect)
 {
   SDL_BlitSurface(src_img, src_rect, dest_img, dest_rect);
 }
 
 
-void my_fillrect(SDL_Surface * surf, SDL_Rect * dest, Uint32 color)
+void my_fillrect(SDL_Surface *surf, SDL_Rect *dest, Uint32 color)
 {
   SDL_FillSurfaceRect(surf, dest, color);
 }
 
 #ifndef NOSOUND
 /* FIXME: We're doing, and then undoing, a lot of math */
-void my_Mix_SetPanning(int t, int l, int r) {
+void my_Mix_SetPanning(int t, int l, int r)
+{
   MIX_StereoGains g;
-  
+
   g.left = ((float) l) / 255.0;
   g.right = ((float) r) / 255.0;
-  MIX_SetTrackStereo(NULL /* FIXME */, &g);
+  MIX_SetTrackStereo(NULL /* FIXME */ , &g);
 }
 #endif

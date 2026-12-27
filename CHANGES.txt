@@ -11,11 +11,16 @@ December 27, 2026
 
 2026-12-27 - 0.3.0 [WIP] (CHANGES SINCE 0.2.5):
 -----------------------------------------------
-  * [WIP] Porting from SDL1.2 & friends to SDL3 & friends.
+  * Ported from SDL1.2 and SDL_image 1.2 to SDL3 & SDL3_image
+
+  * TODO - Port from SDL_mixer 1.2 to SDL3_Mixer
 
   * Dusted off docs after 23 years.  Mended a few compile & install bugs.
 
   * Dropped old "embedded" target (for Sharp Zaurus & Compaq iPaq).
+
+  * Add a shell script for running `indent` consistently on the code.
+    Ran it.
 
 
 2003-03-16 - 0.2.5 (CHANGES SINCE 0.2.4):
