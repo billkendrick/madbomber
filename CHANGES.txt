@@ -2,15 +2,22 @@ CHANGES for Mad Bomber
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com/madbomber/
+https://www.newbreedsoftware.com/madbomber/
 
-Version 0.2.5
+Version 0.3.0
 
-March 16, 2003
+December 27, 2026
 
 
-CHANGES SINCE 0.2.4
--------------------
+2026-12-27 - 0.3.0 [WIP] (CHANGES SINCE 0.2.5):
+-----------------------------------------------
+  * [WIP] Porting from SDL1.2 & friends to SDL3 & friends.
+
+  * Dusted off docs after 23 years.
+
+
+2003-03-16 - 0.2.5 (CHANGES SINCE 0.2.4):
+-----------------------------------------
   * Now takes advantage of SDL_mixer's left/right stereo panning support.
     (For splashes and explosions.)
 

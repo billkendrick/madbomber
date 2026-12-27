@@ -2,9 +2,13 @@ TODO for Mad Bomber
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com
+https://www.newbreedsoftware.com/madbomber/
 
-March 16, 2003
+December 27, 2026
+
+TO DO
+-----
+  * Port to SDL3 (and SDL_image and SDL_mixer 3.x)
 
 WISH LIST
 ---------

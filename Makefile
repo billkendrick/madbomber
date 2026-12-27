@@ -2,9 +2,9 @@
 
 # by Bill Kendrick
 # bill@newbreedsoftware.com
-# http://www.newbreedsoftware.com/madbomber/
+# https://www.newbreedsoftware.com/madbomber/
 
-# October 25, 1999 - April 14, 2002
+# October 25, 1999 - December 27, 2026
 
 
 # User-definable stuff:

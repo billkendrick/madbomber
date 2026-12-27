@@ -2,9 +2,9 @@ INSTALL for Mad Bomber
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com/madbomber/
+https://www.newbreedsoftware.com/madbomber/
 
-February 24, 2002
+1999 - December 27, 2026
 
 
 REQUIREMENTS
@@ -12,18 +12,18 @@ REQUIREMENTS
   SDL
   ---
     "Mad Bomber" was programed using the "Simple Direct Media" layer
-    libraries by Sam Lantinga.  This means that the game can
+    libraries by Sam Lantinga & friends.  This means that the game can
     theoretically run under any environment that the SDL libraries support.
 
     You can download the SDL libraries from:
-      http://www.libsdl.org/
+      https://www.libsdl.org/
 
   SDL_Image
   ---------
     You will need the "SDL_Image" library compiled and installed.
 
     The SDL_Image library can be downloaded from:
-      http://www.libsdl.org/projects/SDL_image/
+      https://github.com/libsdl-org/SDL_image
 
   SDL_Mixer
   ---------
@@ -31,7 +31,7 @@ REQUIREMENTS
     You will need the "SDL_Mixer" library compiled and installed.
 
     The SDL_Mixer library can be downloaded from:
-      http://www.libsdl.org/projects/SDL_mixer/
+      https://github.com/libsdl-org/SDL_mixer
 
   Controls
   --------
@@ -39,6 +39,9 @@ REQUIREMENTS
 
     Eventually, I hope to support Atari 2600 paddles (which would
     simply be an variation of analog PC joystick support).
+
+
+Note: What follows was last updated in 2002!
 
 
 COMPILING UNDER LINUX/UNIX

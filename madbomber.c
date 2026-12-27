@@ -3,16 +3,18 @@
   
   by Bill Kendrick
   bill@newbreedsoftware.com
-  http://www.newbreedsoftware.com/
+  https://www.newbreedsoftware.com/
   
-  October 25, 1999 - March 16, 2003
+  October 25, 1999 - December 27, 2026
 */
 
 
+/* FIXME: Drop EMBEDDED stuff? */
+
 #ifndef EMBEDDED
-#define VERSION "0.2.5"
+#define VERSION "0.3.0"
 #else
-#define VERSION "0.2.5-embedded"
+#define VERSION "0.3.0-embedded"
 #define SDL_MIXER_BUG
 #endif
 

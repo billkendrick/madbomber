@@ -2,11 +2,11 @@ README for Mad Bomber
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com/madbomber/
+https://www.newbreedsoftware.com/madbomber/
 
-Version 0.2.5
+Version 0.3.0
 
-March 16, 2003
+December 27, 2026
 
 
 DESCRIPTION
@@ -47,11 +47,6 @@ RUNNING THE GAME
     Go into the directory (folder) containing "madbomber.exe" and the
     "data" directory, and run the "madbomber.exe" executable.
     (You can do this by double-clicking its icon.)
-
-  ZAURUS
-  ------
-    Install the IPK release of Mad Bomber.  Click the "Mad Bomber" icon
-    in the 'Games' tab of the Launcher.
 
   OPTIONS
   -------
@@ -264,27 +259,6 @@ SETTINGS FILE
   is saved (when you quit the program), descriptive comments are saved
   within the file explaining what each line in the settings file is
   for and what values are accepted.
-
-
-IF YOU LIKE THIS GAME
----------------------
-  If you like Mad Bomber, please feel free to give your friends copies
-  of the original .tar.gz or .zip file!  Or just point them to the
-  Mad Bomber web page:
-
-    http://www.newbreedsoftware.com/madbomber/
-
-  If you want, you can send a small donation, a post card, or just a
-  simple note saying "thanks" to:
-
-    New Breed Software
-    c/o Bill Kendrick
-    675 Alvarado Ave #27
-    Davis, CA 95616-0620     (current as of April 2002)
-
-  Or e-mail us to say "hi!"
-
-    madbomber@newbreedsoftware.com
 
 
 THANKS!

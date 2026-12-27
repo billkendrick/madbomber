@@ -2,9 +2,9 @@ AUTHORS for Mad Bomber
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com/madbomber/
+https://www.newbreedsoftware.com/madbomber/
 
-February 24, 2002
+1999 - December 27, 2026
 
 
 CREDITS
@@ -12,26 +12,23 @@ CREDITS
   Program
   -------
     Game Software:    Bill Kendrick, <bill@newbreedsoftware.com>
-                      http://www.newbreedsoftware.com/bill/
+                      https://www.newbreedsoftware.com/bill/
 
     Original Concept: Larry Kaplan's "Kaboom!," (c) 1981 Activision.
-                      Kaboom! is available in Activision's
-                      "Atari Action Pack #1", part of their "Game Vault 3"
-                      for Windows 95.  (No longer available)
-
-        http://web.archive.org/web/20000919/activision.com/games/vault3/ap1/
+                      Kaboom! is available in various Activision and
+                      Atari retrocollections.
 
     Also see CHANGES.txt for bug fixes.
 
   Imagery
   -------
     Graphics:         Bill Kendrick, using The GIMP
-                      http://www.gimp.org/
+                      https://www.gimp.org/
 
     City Photograph:  Photo of Vancouver, British Columbia,
                       taken by Stephen Hawkins, Vancouver Visuals,
                       <shawkins@home.com>
-                      http://www.user.dccnet.com/jinky/city375.jpg
+                      http://www.user.dccnet.com/jinky/city375.jpg [offline]
                       Used with permission.
 
   Audio
@@ -40,17 +37,16 @@ CREDITS
 
     "1812 Overture"   Composed by Pyotr Ilyich Tchaikovsky.
                       Sample from Richard Baker's <admiral@da-admiral.com>
-                      http://www.da-admiral.com/wav1.html
+                      https://web.archive.org/web/19991110074958/http://www.da-admiral.com/wav1.html [archived]
 
-    Spray Can Shake:  Sampled by Leng Siakkhasone <lbsiakkhasone@ucdavis.edu>
+    Spray Can Shake:  Sampled by Leng Siakkhasone
                       especially for Mad Bomber, December 19, 1999.
 
     Title Music:      "Bizarre Jungle" by Tricoder of Project-X, 1997.
-                      ftp://acid2.stack.nl/pub/skynet/music/px/
+                      https://demozoo.org/music/33934/
 
-    Highscore Music:  "waterfall" by Sami I Saarnio ("Nutcase")
-                      <saarnio@cc.helsinki.fi>, 1996.
-                      ftp://ftp.scene.org/pub/music/artists/nutcase
+    Highscore Music:  "waterfall" by Sami I Saarnio ("Nutcase"), 1996.
+                      https://demozoo.org/sceners/7477/
 
     Game Musics:      "Arabian Nites" by Ander of FounDatioN Productions, 1995.
                       "Gluppobert" by Quazar of Sanxion, 1995.
