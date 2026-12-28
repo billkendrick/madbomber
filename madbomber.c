@@ -1,4 +1,3 @@
-
 /*
   madbomber.c
 
@@ -289,7 +288,7 @@ enum
 const char *sound_names[NUM_SOUNDS] = {
   DATA_PREFIX "sounds/select.wav",
   DATA_PREFIX "sounds/confirm.wav",
-  DATA_PREFIX "sounds/fuse.wav",
+  DATA_PREFIX "sounds/fuse.ogg",
   DATA_PREFIX "sounds/explosion.wav",
   DATA_PREFIX "sounds/bigexplosion.wav",
   DATA_PREFIX "sounds/splash1.wav",
@@ -794,6 +793,7 @@ MIX_Audio *highscore_music;
 MIX_Audio *game_musics[NUM_GAME_MUSICS];
 MIX_Track *track_music;
 MIX_Track *track_sfx;
+MIX_Track *track_sfx2;
 MIX_Track *track_fuse;
 SDL_PropertiesID mix_opts_forever = 0;
 #endif
@@ -1071,6 +1071,7 @@ int main(int argc, char *argv[])
   if (use_sound)
   {
     MIX_SetTrackGain(track_sfx, (float) effects_volume / 8.0);
+    MIX_SetTrackGain(track_sfx2, (float) effects_volume / 8.0);
     MIX_SetTrackGain(track_fuse, (float) effects_volume / 8.0);
     MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
   }
@@ -1671,7 +1672,7 @@ int game(int mode)
           /* Make a splash: */
 
           addsplash(bombs[i].x + 16, (((bombs[i].y - 336) / 32) * 32) + 352);
-          playsound(SND_SPLASH1 + level[player] - 1, 1, 0);
+          playsound(SND_SPLASH1 + level[player] - 1, 1, 1);
 
 #ifndef NOSOUND
           posn = (bombs[i].x * 255) / screen->w;
@@ -2063,7 +2064,9 @@ int game(int mode)
       if (no_active_bombs == 0)
       {
         if ((frame % 5) == 0 || my_Mix_Playing(2) == 0)
+        {
           playsound(SND_FUSE, 2, 1);
+        }
       }
       else
       {
@@ -2104,6 +2107,7 @@ int game(int mode)
   {
     /* Stop sound effects: */
     MIX_StopTrack(track_sfx, 0);
+    MIX_StopTrack(track_sfx2, 0);
     MIX_StopTrack(track_fuse, 0);
 
     /* Stop music: */
@@ -2125,6 +2129,7 @@ int game(int mode)
   {
     /* Stop sound effects: */
     MIX_StopTrack(track_sfx, 0);
+    MIX_StopTrack(track_sfx2, 0);
     MIX_StopTrack(track_fuse, 0);
 
     /* Stop music: */
@@ -2400,10 +2405,14 @@ void setup(void)
     }
   }
 
-  if (use_sound) {
+  if (use_sound)
+  {
     track_sfx = MIX_CreateTrack(mixer);
+    track_sfx2 = MIX_CreateTrack(mixer);
+    track_fuse = MIX_CreateTrack(mixer);
     track_music = MIX_CreateTrack(mixer);
-    if (track_sfx == NULL || track_music == NULL)
+    if (track_sfx == NULL || track_sfx2 == NULL || track_fuse == NULL
+        || track_music == NULL)
     {
       fprintf(stderr,
               "\nError: I could not create a track for sounds.\n"
@@ -2900,6 +2909,7 @@ int pausescreen(void)
   if (use_sound == 1)
   {
     MIX_StopTrack(track_sfx, 0);
+    MIX_StopTrack(track_sfx2, 0);
   }
 #endif
 
@@ -3221,6 +3231,7 @@ int optionscreen(void)
             if (which_option == OPTIONS_OPTION_EFFECTS)
             {
               MIX_SetTrackGain(track_sfx, (float) effects_volume / 8.0);
+              MIX_SetTrackGain(track_sfx2, (float) effects_volume / 8.0);
               MIX_SetTrackGain(track_fuse, (float) effects_volume / 8.0);
             }
             else if (which_option == OPTIONS_OPTION_MUSIC)
@@ -3308,6 +3319,7 @@ int optionscreen(void)
               effects_volume = ((event.button.x - 220) /
                                 (images[IMG_OPTIONS_0PERCENT]->w));
               MIX_SetTrackGain(track_sfx, (float) effects_volume / 8.0);
+              MIX_SetTrackGain(track_sfx2, (float) effects_volume / 8.0);
               MIX_SetTrackGain(track_fuse, (float) effects_volume / 8.0);
 
               which_option = OPTIONS_OPTION_EFFECTS;
@@ -4590,6 +4602,11 @@ MIX_Track *chanToTrack(int chan)
   {
     return (track_fuse);
   }
+  else if (chan == 3)
+  {
+    return (track_sfx2);
+  }
+
   return (track_sfx);
 }
 
