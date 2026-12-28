@@ -4,7 +4,11 @@
 # bill@newbreedsoftware.com
 # https://www.newbreedsoftware.com/madbomber/
 
-# October 25, 1999 - December 27, 2026
+# October 25, 1999 - December 28, 2026
+
+
+VER_VERSION=0.3.0
+VER_DATE=$(shell date +"%Y.%m.%d")
 
 
 # User-definable stuff:
@@ -31,7 +35,10 @@ NOSOUNDFLAG=__SOUND
 # Stuff we pass to the compiler:
 
 CFLAGS=-Wall $(SDL_CFLAGS) \
-	-DDATA_PREFIX=\"$(DATA_PREFIX)\" -D$(NOSOUNDFLAG) -D$(TARGET_DEF)
+	-DDATA_PREFIX=\"$(DATA_PREFIX)\" -D$(NOSOUNDFLAG) -D$(TARGET_DEF) \
+	-DVER_VERSION=\"$(VER_VERSION)\" \
+	-DVER_DATE=\"$(VER_DATE)\"
+
 SDL_LIB=$(MIXER) $(IMAGE) $(SDL_LDFLAGS)
 
 

@@ -9,9 +9,6 @@
 */
 
 
-#define VERSION "0.3.0"
-
-
 /* FIXME: Unclear how to port Mix_VolumeChunk() to SDL3 -bjk 2026.12.28 */
 // #define VOLUME_SUPPORT
 #define NOSOUND_CONTROLS
@@ -869,7 +866,7 @@ int main(int argc, char *argv[])
       printf("\n"
              "-------------------------------------"
              "------------------------------\n"
-             "Mad Bomber version " VERSION "\n"
+             "Mad Bomber version " VER_VERSION "\n"
              "Copyright (C) 1999-2026 by Bill Kendrick, "
              "https://newbreedsoftware.com/madbomber\n"
              "-------------------------------------"
@@ -2425,7 +2422,7 @@ void setup(void)
 
 
   /* Open display: */
-  snprintf(caption, sizeof(caption), "Mad Bomber %s", VERSION);
+  snprintf(caption, sizeof(caption), "Mad Bomber %s", VER_VERSION);
 
   if (use_fullscreen == 1)
   {
