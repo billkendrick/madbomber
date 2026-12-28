@@ -4,11 +4,7 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 https://www.newbreedsoftware.com/madbomber/
 
-December 27, 2026
-
-TO DO
------
-  * Port to SDL3 (and SDL_image and SDL_mixer 3.x)
+December 28, 2026
 
 WISH LIST
 ---------
@@ -18,8 +14,3 @@ WISH LIST
 
   * Paddle support (simply a variation of joystick support)
 
-  * Use a platform-independant settings-file library, so that Mad Bomber for
-    Windows uses real Windows ".ini" files, and Mad Bomber for BeOS uses
-    whatever BeOS uses.  (Ditto for Mac, when the SDL Mac port is finished.)
-
-    (Is ANYONE going to write a ***-****ed library for this!?!?!)

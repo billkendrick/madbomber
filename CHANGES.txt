@@ -6,14 +6,14 @@ https://www.newbreedsoftware.com/madbomber/
 
 Version 0.3.0
 
-December 27, 2026
+December 28, 2026
 
 
-2026-12-27 - 0.3.0 [WIP] (CHANGES SINCE 0.2.5):
+2026-12-28 - 0.3.0 [WIP] (CHANGES SINCE 0.2.5):
 -----------------------------------------------
   * Ported from SDL1.2 and SDL_image 1.2 to SDL3 & SDL3_image
 
-  * TODO - Port from SDL_mixer 1.2 to SDL3_Mixer
+  * WIP - Porting from SDL_mixer 1.2 to SDL3_Mixer
 
   * Dusted off docs after 23 years.  Mended a few compile & install bugs.
 

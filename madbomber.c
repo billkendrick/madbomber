@@ -5,7 +5,7 @@
   bill@newbreedsoftware.com
   https://www.newbreedsoftware.com/
 
-  October 25, 1999 - December 27, 2026
+  October 25, 1999 - December 28, 2026
 */
 
 
@@ -294,11 +294,11 @@ const char *sound_names[NUM_SOUNDS] = {
   DATA_PREFIX "sounds/splash6.wav",
   DATA_PREFIX "sounds/splash7.wav",
   DATA_PREFIX "sounds/splash8.wav",
-  DATA_PREFIX "sounds/oneup.wav",
+  DATA_PREFIX "sounds/oneup.ogg",
   DATA_PREFIX "sounds/level8.wav",
-  DATA_PREFIX "sounds/highscore.wav",
+  DATA_PREFIX "sounds/highscore.ogg",
   DATA_PREFIX "sounds/spray.wav",
-  DATA_PREFIX "sounds/can-shake.wav"
+  DATA_PREFIX "sounds/can-shake.ogg"
 };
 
 
@@ -781,10 +781,15 @@ drop_type drops[MAX_DROPS];
 spraydrip_type spraydrips[MAX_SPRAYDRIPS];
 
 #ifndef NOSOUND
-Mix_Chunk *sounds[NUM_SOUNDS];
-Mix_Music *title_music;
-Mix_Music *highscore_music;
-Mix_Music *game_musics[NUM_GAME_MUSICS];
+MIX_Mixer *mixer;
+MIX_Audio *sounds[NUM_SOUNDS];
+MIX_Audio *title_music;
+MIX_Audio *highscore_music;
+MIX_Audio *game_musics[NUM_GAME_MUSICS];
+MIX_Track *track_music;
+MIX_Track *track_sfx;
+MIX_Track *track_fuse;
+SDL_PropertiesID mix_opts_forever = 0;
 #endif
 
 
@@ -822,7 +827,9 @@ void my_blit(SDL_Surface * src_img, SDL_Rect * src_rect,
              SDL_Surface * dest_img, SDL_Rect * dest_rect);
 void my_fillrect(SDL_Surface * surf, SDL_Rect * dest, Uint32 color);
 #ifndef NOSOUND
+MIX_Track *chanToTrack(int chan);
 void my_Mix_SetPanning(int t, int l, int r);
+int my_Mix_Playing(int chan);
 #endif
 
 
@@ -1056,8 +1063,9 @@ int main(int argc, char *argv[])
 #ifndef NOSOUND
   if (use_sound)
   {
-    Mix_Volume(-1, effects_volume * 16);
-    Mix_VolumeMusic(music_volume * 16);
+    MIX_SetTrackGain(track_sfx, (float) effects_volume / 8.0);
+    MIX_SetTrackGain(track_fuse, (float) effects_volume / 8.0);
+    MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
   }
 #endif
 
@@ -1077,11 +1085,13 @@ int main(int argc, char *argv[])
         mode == TITLE_OPTION_TWO_PLAYERS ||
         mode == TITLE_OPTION_TWO_PLAYER_VS)
     {
-      /* Stop music: */
-
 #ifndef NOSOUND
       if (use_sound == 1)
-        Mix_HaltMusic();
+      {
+        /* Stop music: */
+
+        MIX_StopTrack(track_music, 0);
+      }
 #endif
 
       quit = game(mode);
@@ -2044,13 +2054,15 @@ int game(int mode)
     {
       if (no_active_bombs == 0)
       {
-        if ((frame % 5) == 0 || Mix_Playing(2) == 0)
+        if ((frame % 5) == 0 || my_Mix_Playing(2) == 0)
           playsound(SND_FUSE, 2);
       }
       else
       {
-        if (Mix_Playing(2) != 0)
-          Mix_HaltChannel(2);
+        if (my_Mix_Playing(2) != 0)
+        {
+          MIX_StopTrack(track_fuse, 0);
+        }
       }
     }
 
@@ -2059,10 +2071,11 @@ int game(int mode)
 
     if (use_sound == 1)
     {
-      if (!Mix_PlayingMusic())
+      if (!MIX_TrackPlaying(track_music))
       {
-        Mix_PlayMusic(game_musics[rand() % NUM_GAME_MUSICS], 0);
-        Mix_VolumeMusic(music_volume * 16);
+        MIX_SetTrackAudio(track_music, game_musics[rand() % NUM_GAME_MUSICS]);
+        MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+        MIX_PlayTrack(track_music, 0);
       }
     }
 #endif
@@ -2076,15 +2089,16 @@ int game(int mode)
 
 
 #ifndef NOSOUND
-  /* Stop sound effects: */
 
   if (use_sound == 1)
-    Mix_HaltChannel(-1);
+  {
+    /* Stop sound effects: */
+    MIX_StopTrack(track_sfx, 0);
+    MIX_StopTrack(track_fuse, 0);
 
-  /* Stop music: */
-
-  if (use_sound == 1)
-    Mix_HaltMusic();
+    /* Stop music: */
+    MIX_StopTrack(track_music, 0);
+  }
 #endif
 
 
@@ -2097,15 +2111,15 @@ int game(int mode)
 
 
 #ifndef NOSOUND
-  /* Stop sound effects: */
-
   if (use_sound == 1)
-    Mix_HaltChannel(-1);
+  {
+    /* Stop sound effects: */
+    MIX_StopTrack(track_sfx, 0);
+    MIX_StopTrack(track_fuse, 0);
 
-  /* Stop music: */
-
-  if (use_sound == 1)
-    Mix_HaltMusic();
+    /* Stop music: */
+    MIX_StopTrack(track_music, 0);
+  }
 #endif
 
   return (quit);
@@ -2246,7 +2260,7 @@ int title(void)
       {
         /* Play selection sound: */
 
-        playsound(SND_SELECT, -1);
+        playsound(SND_SELECT, 0);
       }
 
 
@@ -2261,10 +2275,11 @@ int title(void)
 #ifndef NOSOUND
     if (use_sound == 1)
     {
-      if (!Mix_PlayingMusic())
+      if (!MIX_TrackPlaying(track_music))
       {
-        Mix_PlayMusic(title_music, 0);
-        Mix_VolumeMusic(music_volume * 16);
+        MIX_SetTrackAudio(track_music, title_music);
+        MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+        MIX_PlayTrack(track_music, mix_opts_forever);
       }
     }
 #endif
@@ -2284,7 +2299,7 @@ int title(void)
 
   /* Confirm sound! */
 
-  playsound(SND_CONFIRM, -1);
+  playsound(SND_CONFIRM, 0);
 
 
   return (option);
@@ -2315,7 +2330,7 @@ void setup(void)
 
   /* Init SDL Audio: */
 
-  if (use_sound == 1)
+  if (use_sound)
   {
     if (!SDL_Init(SDL_INIT_AUDIO))
     {
@@ -2331,16 +2346,45 @@ void setup(void)
   /* Open sound: */
 
 #ifndef NOSOUND
-  if (use_sound == 1)
+  if (use_sound)
   {
-    if (Mix_OpenAudio(22050, AUDIO_S16, 2, 256) < 0)
+    if (!MIX_Init())
     {
       fprintf(stderr,
-              "\nWarning: I could not set up audio for 22050 Hz "
-              "16-bit stereo.\n"
+              "\nWarning: MIX_Init() failed.\n"
               "The Simple DirectMedia error that occured was:\n"
               "%s\n\n", SDL_GetError());
       use_sound = 0;
+    }
+    else
+    {
+      mixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, NULL);
+      if (mixer == NULL)
+      {
+        fprintf(stderr,
+                "\nWarning: MIX_CreateMixerDevice() failed.\n"
+                "The Simple DirectMedia error that occured was:\n"
+                "%s\n\n", SDL_GetError());
+        use_sound = 0;
+      }
+    }
+  }
+
+  if (use_sound)
+  {
+    mix_opts_forever = SDL_CreateProperties();
+    if (!mix_opts_forever)
+    {
+      fprintf(stderr,
+              "\nWarning: I could not create a properties.\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n", SDL_GetError());
+      use_sound = 0;
+    }
+    else
+    {
+      SDL_SetNumberProperty(mix_opts_forever, MIX_PROP_PLAY_LOOPS_NUMBER,
+                            -1 /* forever */ );
     }
   }
 #endif
@@ -2529,7 +2573,7 @@ void setup(void)
   {
     for (i = 0; i < NUM_SOUNDS; i++)
     {
-      sounds[i] = Mix_LoadWAV(sound_names[i]);
+      sounds[i] = MIX_LoadAudio(mixer, sound_names[i], true);
       if (sounds[i] == NULL)
       {
         fprintf(stderr,
@@ -2563,7 +2607,7 @@ void setup(void)
 
   if (use_sound == 1)
   {
-    title_music = Mix_LoadMUS(MUS_TITLE);
+    title_music = MIX_LoadAudio(mixer, MUS_TITLE, true);
     if (title_music == NULL)
     {
       fprintf(stderr,
@@ -2575,7 +2619,7 @@ void setup(void)
     }
 
 
-    highscore_music = Mix_LoadMUS(MUS_HIGHSCORE);
+    highscore_music = MIX_LoadAudio(mixer, MUS_HIGHSCORE, true);
     if (highscore_music == NULL)
     {
       fprintf(stderr,
@@ -2589,7 +2633,7 @@ void setup(void)
 
     for (i = 0; i < NUM_GAME_MUSICS; i++)
     {
-      game_musics[i] = Mix_LoadMUS(game_music_names[i]);
+      game_musics[i] = MIX_LoadAudio(mixer, game_music_names[i], true);
       if (game_musics[i] == NULL)
       {
         fprintf(stderr,
@@ -2627,11 +2671,14 @@ void mb_shutdown(void)
   }
 
 
-  /* Close sound: */
-
 #ifndef NOSOUND
   if (use_sound == 1)
-    Mix_CloseAudio();
+  {
+    /* Close sound: */
+
+    MIX_DestroyMixer(mixer);
+    MIX_Quit();
+  }
 #endif
 
   SDL_Quit();
@@ -2743,9 +2790,14 @@ void playsound(int snd, int chan)
 #ifndef NOSOUND
   if (use_sound == 1)
   {
-    chan = -1;
-    Mix_PlayChannel(chan, sounds[snd], 0);
-    my_Mix_SetPanning(chan, 255, 255);
+    MIX_Track *t;
+
+    t = chanToTrack(chan);
+    if (!MIX_TrackPlaying(t))
+    {
+      MIX_SetTrackAudio(t, sounds[snd]);
+      MIX_PlayTrack(t, 0);
+    }
   }
 #endif
 }
@@ -2820,7 +2872,9 @@ int pausescreen(void)
 
 #ifndef NOSOUND
   if (use_sound == 1)
-    Mix_HaltChannel(-1);
+  {
+    MIX_StopTrack(track_sfx, 0);
+  }
 #endif
 
 
@@ -2875,10 +2929,11 @@ int pausescreen(void)
 #ifndef NOSOUND
     if (use_sound == 1)
     {
-      if (!Mix_PlayingMusic())
+      if (!MIX_TrackPlaying(track_music))
       {
-        Mix_PlayMusic(game_musics[rand() % NUM_GAME_MUSICS], 0);
-        Mix_VolumeMusic(music_volume * 16);
+        MIX_SetTrackAudio(track_music, game_musics[rand() % NUM_GAME_MUSICS]);
+        MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+        MIX_PlayTrack(track_music, 0);
       }
     }
 #endif
@@ -3137,11 +3192,12 @@ int optionscreen(void)
 
             if (which_option == OPTIONS_OPTION_EFFECTS)
             {
-              Mix_Volume(-1, effects_volume * 16);
+              MIX_SetTrackGain(track_sfx, (float) effects_volume / 8.0);
+              MIX_SetTrackGain(track_fuse, (float) effects_volume / 8.0);
             }
             else if (which_option == OPTIONS_OPTION_MUSIC)
             {
-              Mix_VolumeMusic(music_volume * 16);
+              MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
             }
           }
 #endif
@@ -3223,7 +3279,8 @@ int optionscreen(void)
 
               effects_volume = ((event.button.x - 220) /
                                 (images[IMG_OPTIONS_0PERCENT]->w));
-              Mix_Volume(-1, effects_volume * 16);
+              MIX_SetTrackGain(track_sfx, (float) effects_volume / 8.0);
+              MIX_SetTrackGain(track_fuse, (float) effects_volume / 8.0);
 
               which_option = OPTIONS_OPTION_EFFECTS;
               if (old_which_option == which_option)
@@ -3240,7 +3297,7 @@ int optionscreen(void)
                                 ((images[IMG_OPTIONS_0PERCENT]->w) * 9))) /
                               (images[IMG_OPTIONS_0PERCENT]->w));
 
-              Mix_VolumeMusic(music_volume * 16);
+              MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
 
               which_option = OPTIONS_OPTION_MUSIC;
               if (old_which_option == which_option)
@@ -3357,10 +3414,11 @@ int optionscreen(void)
 
     if (use_sound == 1)
     {
-      if (!Mix_PlayingMusic())
+      if (!MIX_TrackPlaying(track_music))
       {
-        Mix_PlayMusic(title_music, 0);
-        Mix_VolumeMusic(music_volume * 16);
+        MIX_SetTrackAudio(track_music, title_music);
+        MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+        MIX_PlayTrack(track_music, mix_opts_forever);
       }
     }
 #endif
@@ -3586,7 +3644,7 @@ void explodebombs(void)
       /* Wait... */
       SDL_Delay(30);
     }
-    while (Mix_Playing(1));
+    while (my_Mix_Playing(1));
   }
 #endif
 }
@@ -3922,10 +3980,11 @@ int highscorescreen(void)
 
       if (use_sound == 1)
       {
-        if (!Mix_PlayingMusic())
+        if (!MIX_TrackPlaying(track_music))
         {
-          Mix_PlayMusic(title_music, 0);
-          Mix_VolumeMusic(music_volume * 16);
+          MIX_SetTrackAudio(track_music, title_music);
+          MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+          MIX_PlayTrack(track_music, mix_opts_forever);
         }
       }
 #endif
@@ -3972,7 +4031,7 @@ int spraytext(char *str, int y, int img, int scale)
       {
         SDL_Delay(100);
       }
-      while (Mix_Playing(2));
+      while (my_Mix_Playing(2));
     }
   }
 #endif
@@ -4048,7 +4107,9 @@ int spraytext(char *str, int y, int img, int scale)
 
 #ifndef NOSOUND
   if (use_sound == 1)
-    Mix_HaltChannel(2);
+  {
+    MIX_StopTrack(track_fuse, 0);
+  }
 #endif
 
   return (0);
@@ -4069,7 +4130,7 @@ void sprayline(int x1, int y1, int x2, int y2, int img)
   {
     if (quick_spray == 0)
     {
-      if (!Mix_Playing(2))
+      if (!my_Mix_Playing(2))
         playsound(SND_SPRAY, 2);
     }
   }
@@ -4429,10 +4490,11 @@ int sign_highscore(int player)
 
     if (use_sound == 1)
     {
-      if (!Mix_PlayingMusic())
+      if (!MIX_TrackPlaying(track_music))
       {
-        Mix_PlayMusic(highscore_music, 0);
-        Mix_VolumeMusic(music_volume * 16);
+        MIX_SetTrackAudio(track_music, highscore_music);
+        MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+        MIX_PlayTrack(track_music, mix_opts_forever);
       }
     }
 #endif
@@ -4488,14 +4550,28 @@ void my_fillrect(SDL_Surface *surf, SDL_Rect *dest, Uint32 color)
   SDL_FillSurfaceRect(surf, dest, color);
 }
 
+MIX_Track *chanToTrack(int chan)
+{
+  if (chan == 2)
+  {
+    return (track_fuse);
+  }
+  return (track_sfx);
+}
+
 #ifndef NOSOUND
 /* FIXME: We're doing, and then undoing, a lot of math */
-void my_Mix_SetPanning(int t, int l, int r)
+void my_Mix_SetPanning(int chan, int l, int r)
 {
   MIX_StereoGains g;
 
   g.left = ((float) l) / 255.0;
   g.right = ((float) r) / 255.0;
-  MIX_SetTrackStereo(NULL /* FIXME */ , &g);
+  MIX_SetTrackStereo(chanToTrack(chan), &g);
+}
+
+int my_Mix_Playing(int chan)
+{
+  return MIX_TrackPlaying(chanToTrack(chan));
 }
 #endif
