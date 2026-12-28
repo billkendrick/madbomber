@@ -44,8 +44,10 @@ SDL_LIB=$(MIXER) $(IMAGE) $(SDL_LDFLAGS)
 
 # Make commands:
 
+.PHONY: all
 all:	$(TARGET)
 
+.PHONY: install
 install:
 	mkdir -p $(DATA_PREFIX)
 	cp -r data/* $(DATA_PREFIX)
@@ -53,21 +55,40 @@ install:
 	cp madbomber $(BIN_PREFIX)
 	chmod a+rx,g-w,o-w $(BIN_PREFIX)/madbomber
 
-
+.PHONY: nosound
 nosound:
 	make $(TARGET) MIXER= NOSOUNDFLAG=NOSOUND
 
 # FIXME: Update for SDL3, if it's even still useful!?
+.PHONY: win32
 win32:
 	make TARGET_DEF=WIN32 TARGET=madbomber.exe \
 		DATA_PREFIX=data/ IMAGE="-lSDL_image -lpng -lz"
 	cp /usr/local/cross-tools/i386-mingw32/lib/SDL*.dll .
 	chmod 644 SDL*.dll
 
+.PHONY: clean
 clean:
 	-rm madbomber madbomber.exe
 	-rm *.o
 	-rm SDL*.dll
+
+.PHONY: releaseclean
+releaseclean:
+	rm -r build/madbomber-$(VER_VERSION)
+
+.PHONY: releasedir
+releasedir: build/madbomber-$(VER_VERSION)
+
+build/madbomber-$(VER_VERSION):
+	mkdir -p build/madbomber-$(VER_VERSION)
+	@find . -follow \
+	     \( -wholename '*/.git' -o -name .gitignore -o -name 'madbomber.o' -o -name 'build' -o -name '*~' \) \
+	     -prune -o -type f -exec cp --parents -vdp \{\} build/madbomber-$(VER_VERSION)/ \;
+
+.PHONY: release
+release:        releasedir
+	cd build ; tar -czf madbomber-$(VER_VERSION).tar.gz madbomber-$(VER_VERSION)
 
 
 # Main executable:
