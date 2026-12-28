@@ -1,3 +1,4 @@
+
 /*
   madbomber.c
 
@@ -10,6 +11,11 @@
 
 
 #define VERSION "0.3.0"
+
+
+/* FIXME: Unclear how to port Mix_VolumeChunk() to SDL3 -bjk 2026.12.28 */
+// #define VOLUME_SUPPORT
+#define NOSOUND_CONTROLS
 
 
 /* #includes: */
@@ -804,7 +810,7 @@ void addrect(SDL_Rect rect);
 void addbomb(int x);
 void addsplash(int x, int y);
 void adddrop(int x, int y, int xm);
-void playsound(int snd, int chan);
+void playsound(int snd, int chan, int override_okay);
 void drawscore(int score, int player);
 int pausescreen(void);
 void explodebombs(void);
@@ -1060,6 +1066,7 @@ int main(int argc, char *argv[])
 
   /* Set volumes: */
 
+#ifdef VOLUME_SUPPORT
 #ifndef NOSOUND
   if (use_sound)
   {
@@ -1067,6 +1074,7 @@ int main(int argc, char *argv[])
     MIX_SetTrackGain(track_fuse, (float) effects_volume / 8.0);
     MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
   }
+#endif
 #endif
 
 
@@ -1537,7 +1545,7 @@ int game(int mode)
         if (past_level_8[player] == 0)
         {
           past_level_8[player] = 1;
-          playsound(SND_LEVEL8, 3);
+          playsound(SND_LEVEL8, 3, 1);
         }
       }
       else
@@ -1663,7 +1671,7 @@ int game(int mode)
           /* Make a splash: */
 
           addsplash(bombs[i].x + 16, (((bombs[i].y - 336) / 32) * 32) + 352);
-          playsound(SND_SPLASH1 + level[player] - 1, 1);
+          playsound(SND_SPLASH1 + level[player] - 1, 1, 0);
 
 #ifndef NOSOUND
           posn = (bombs[i].x * 255) / screen->w;
@@ -1690,7 +1698,7 @@ int game(int mode)
             if (have_highscore[player] == 0)
             {
               have_highscore[player] = 1;
-              playsound(SND_HIGHSCORE, 3);
+              playsound(SND_HIGHSCORE, 3, 1);
             }
           }
           else
@@ -1711,7 +1719,7 @@ int game(int mode)
 
             /* Play a sound: */
 
-            playsound(SND_ONEUP, 3);
+            playsound(SND_ONEUP, 3, 1);
 
 
             /* Set the next higher one-up threshold: */
@@ -2055,7 +2063,7 @@ int game(int mode)
       if (no_active_bombs == 0)
       {
         if ((frame % 5) == 0 || my_Mix_Playing(2) == 0)
-          playsound(SND_FUSE, 2);
+          playsound(SND_FUSE, 2, 1);
       }
       else
       {
@@ -2074,7 +2082,9 @@ int game(int mode)
       if (!MIX_TrackPlaying(track_music))
       {
         MIX_SetTrackAudio(track_music, game_musics[rand() % NUM_GAME_MUSICS]);
+#ifdef VOLUME_SUPPORT
         MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+#endif
         MIX_PlayTrack(track_music, 0);
       }
     }
@@ -2260,7 +2270,7 @@ int title(void)
       {
         /* Play selection sound: */
 
-        playsound(SND_SELECT, 0);
+        playsound(SND_SELECT, 0, 1);
       }
 
 
@@ -2278,7 +2288,9 @@ int title(void)
       if (!MIX_TrackPlaying(track_music))
       {
         MIX_SetTrackAudio(track_music, title_music);
+#ifdef VOLUME_SUPPORT
         MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+#endif
         MIX_PlayTrack(track_music, mix_opts_forever);
       }
     }
@@ -2299,7 +2311,7 @@ int title(void)
 
   /* Confirm sound! */
 
-  playsound(SND_CONFIRM, 0);
+  playsound(SND_CONFIRM, 0, 1);
 
 
   return (option);
@@ -2385,6 +2397,19 @@ void setup(void)
     {
       SDL_SetNumberProperty(mix_opts_forever, MIX_PROP_PLAY_LOOPS_NUMBER,
                             -1 /* forever */ );
+    }
+  }
+
+  if (use_sound) {
+    track_sfx = MIX_CreateTrack(mixer);
+    track_music = MIX_CreateTrack(mixer);
+    if (track_sfx == NULL || track_music == NULL)
+    {
+      fprintf(stderr,
+              "\nError: I could not create a track for sounds.\n"
+              "The Simple DirectMedia error that occured was:\n"
+              "%s\n", SDL_GetError());
+      use_sound = 0;
     }
   }
 #endif
@@ -2785,7 +2810,7 @@ void adddrop(int x, int y, int xm)
 
 /* Play a sound file: */
 
-void playsound(int snd, int chan)
+void playsound(int snd, int chan, int override_okay)
 {
 #ifndef NOSOUND
   if (use_sound == 1)
@@ -2793,7 +2818,8 @@ void playsound(int snd, int chan)
     MIX_Track *t;
 
     t = chanToTrack(chan);
-    if (!MIX_TrackPlaying(t))
+
+    if (override_okay || !MIX_TrackPlaying(t))
     {
       MIX_SetTrackAudio(t, sounds[snd]);
       MIX_PlayTrack(t, 0);
@@ -2932,7 +2958,9 @@ int pausescreen(void)
       if (!MIX_TrackPlaying(track_music))
       {
         MIX_SetTrackAudio(track_music, game_musics[rand() % NUM_GAME_MUSICS]);
+#ifdef VOLUME_SUPPORT
         MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+#endif
         MIX_PlayTrack(track_music, 0);
       }
     }
@@ -3403,7 +3431,7 @@ int optionscreen(void)
 
       /* Play selection sound: */
 
-      playsound(SND_SELECT, -1);
+      playsound(SND_SELECT, -1, 1);
 
       old_which_option = which_option;
     }
@@ -3417,7 +3445,9 @@ int optionscreen(void)
       if (!MIX_TrackPlaying(track_music))
       {
         MIX_SetTrackAudio(track_music, title_music);
+#ifdef VOLUME_SUPPORT
         MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+#endif
         MIX_PlayTrack(track_music, mix_opts_forever);
       }
     }
@@ -3485,7 +3515,7 @@ void explodebombs(void)
 
       /* Play an explosion sound: */
 
-      playsound(SND_EXPLOSION, 1);
+      playsound(SND_EXPLOSION, 1, 1);
 
 #ifndef NOSOUND
       posn = (bombs[bottom_most].x * 255) / screen->w;
@@ -3562,7 +3592,7 @@ void explodebombs(void)
 
   /* Play a BIG explosion sound: */
 
-  playsound(SND_BIGEXPLOSION, 1);
+  playsound(SND_BIGEXPLOSION, 1, 1);
 #endif
 
 
@@ -3983,7 +4013,9 @@ int highscorescreen(void)
         if (!MIX_TrackPlaying(track_music))
         {
           MIX_SetTrackAudio(track_music, title_music);
+#ifdef VOLUME_SUPPORT
           MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+#endif
           MIX_PlayTrack(track_music, mix_opts_forever);
         }
       }
@@ -4025,7 +4057,7 @@ int spraytext(char *str, int y, int img, int scale)
   {
     if (quick_spray == 0)
     {
-      playsound(SND_CAN_SHAKE, 2);
+      playsound(SND_CAN_SHAKE, 2, 1);
 
       do
       {
@@ -4131,7 +4163,7 @@ void sprayline(int x1, int y1, int x2, int y2, int img)
     if (quick_spray == 0)
     {
       if (!my_Mix_Playing(2))
-        playsound(SND_SPRAY, 2);
+        playsound(SND_SPRAY, 2, 1);
     }
   }
 #endif
@@ -4393,7 +4425,7 @@ int sign_highscore(int player)
             highscorer[l] = '\0';
 
             draw_text = 1;
-            playsound(SND_CONFIRM, 0);
+            playsound(SND_CONFIRM, 0, 1);
           }
         }
         else if ((keycode >= SDLK_A && keycode <= SDLK_Z) ||
@@ -4410,13 +4442,13 @@ int sign_highscore(int player)
             highscorer[l] = '\0';
 
             draw_text = 1;
-            playsound(SND_SELECT, 0);
+            playsound(SND_SELECT, 0, 1);
           }
         }
         else if (keycode == SDLK_RETURN)
         {
           done = 1;
-          playsound(SND_EXPLOSION, 0);
+          playsound(SND_EXPLOSION, 0, 1);
         }
       }
       else if (event.type == SDL_EVENT_QUIT)
@@ -4493,7 +4525,9 @@ int sign_highscore(int player)
       if (!MIX_TrackPlaying(track_music))
       {
         MIX_SetTrackAudio(track_music, highscore_music);
+#ifdef VOLUME_SUPPORT
         MIX_SetTrackGain(track_music, (float) music_volume / 8.0);
+#endif
         MIX_PlayTrack(track_music, mix_opts_forever);
       }
     }
@@ -4563,11 +4597,13 @@ MIX_Track *chanToTrack(int chan)
 /* FIXME: We're doing, and then undoing, a lot of math */
 void my_Mix_SetPanning(int chan, int l, int r)
 {
+#ifdef VOLUME_SUPPORT
   MIX_StereoGains g;
 
   g.left = ((float) l) / 255.0;
   g.right = ((float) r) / 255.0;
   MIX_SetTrackStereo(chanToTrack(chan), &g);
+#endif
 }
 
 int my_Mix_Playing(int chan)

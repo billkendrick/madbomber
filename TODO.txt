@@ -6,6 +6,12 @@ https://www.newbreedsoftware.com/madbomber/
 
 December 28, 2026
 
+TO DO
+-----
+  * Bring back sfx and music volume controls
+    (need to figure out the proper way of replacing SDL_mixer 1.2's
+    `Mix_VolumeChunk()` with SDL_mixer 3's gain controls)
+
 WISH LIST
 ---------
   * Create Windows ".ico" versions of the icons in the "icons/" directory.
