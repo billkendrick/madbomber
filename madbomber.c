@@ -9,11 +9,6 @@
 */
 
 
-/* FIXME: Unclear how to port Mix_VolumeChunk() to SDL3 -bjk 2026.12.28 */
-// #define VOLUME_SUPPORT
-#define NOSOUND_CONTROLS
-
-
 /* #includes: */
 
 #include <stdio.h>
@@ -4611,13 +4606,11 @@ MIX_Track *chanToTrack(int chan)
 /* FIXME: We're doing, and then undoing, a lot of math */
 void my_Mix_SetPanning(int chan, int l, int r)
 {
-#ifdef VOLUME_SUPPORT
   MIX_StereoGains g;
 
   g.left = ((float) l) / 255.0;
   g.right = ((float) r) / 255.0;
   MIX_SetTrackStereo(chanToTrack(chan), &g);
-#endif
 }
 
 int my_Mix_Playing(int chan)

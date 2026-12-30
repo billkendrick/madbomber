@@ -6,9 +6,9 @@ https://www.newbreedsoftware.com/madbomber/
 https://github.com/billkendrick/madbomber
 
 
-Version 0.3.0
+Version 0.3.1
 
-December 27, 2026
+December 30, 2026
 
 
 DESCRIPTION

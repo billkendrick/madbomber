@@ -4,10 +4,10 @@
 # bill@newbreedsoftware.com
 # https://www.newbreedsoftware.com/madbomber/
 
-# October 25, 1999 - December 28, 2026
+# October 25, 1999 - December 30, 2026
 
 
-VER_VERSION=0.3.0
+VER_VERSION=0.3.1
 VER_DATE=$(shell date +"%Y.%m.%d")
 
 
