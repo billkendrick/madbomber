@@ -826,7 +826,7 @@ void my_blit(SDL_Surface * src_img, SDL_Rect * src_rect,
 void my_fillrect(SDL_Surface * surf, SDL_Rect * dest, Uint32 color);
 #ifndef NOSOUND
 MIX_Track *chanToTrack(int chan);
-void my_Mix_SetPanning(int t, int l, int r);
+void my_Mix_SetPanning(int chan, float l, float r);
 int my_Mix_Playing(int chan);
 #endif
 
@@ -1201,7 +1201,7 @@ int game(int mode)
   SDL_Keycode keycode;
   int done, quit, i, fire, old_bomber_x;
 #ifndef NOSOUND
-  int posn;
+  float posn;
 #endif
   int flying_numbers_scale;
   SDL_Rect dest;
@@ -1667,8 +1667,8 @@ int game(int mode)
           playsound(SND_SPLASH1 + level[player] - 1, 1, 1);
 
 #ifndef NOSOUND
-          posn = (bombs[i].x * 255) / screen->w;
-          my_Mix_SetPanning(1, 255 - posn, posn);
+          posn = (float) (bombs[i].x) / (float) screen->w;
+          my_Mix_SetPanning(1, 1.0 - posn, posn);
 #endif
 
 
@@ -2123,6 +2123,7 @@ int game(int mode)
     MIX_StopTrack(track_sfx, 0);
     MIX_StopTrack(track_sfx2, 0);
     MIX_StopTrack(track_fuse, 0);
+    my_Mix_SetPanning(1, 1.0, 1.0);
 
     /* Stop music: */
     MIX_StopTrack(track_music, 0);
@@ -3482,7 +3483,7 @@ void explodebombs(void)
   int i, bottom_most, lowest;
   SDL_Rect dest;
 #ifndef NOSOUND
-  int posn;
+  float posn;
 #endif
 
 
@@ -3522,8 +3523,8 @@ void explodebombs(void)
       playsound(SND_EXPLOSION, 1, 1);
 
 #ifndef NOSOUND
-      posn = (bombs[bottom_most].x * 255) / screen->w;
-      my_Mix_SetPanning(1, 255 - posn, posn);
+      posn = (float) (bombs[bottom_most].x) / (float) (screen->w);
+      my_Mix_SetPanning(1, 1.0 - posn, posn);
 #endif
 
 
@@ -3591,7 +3592,7 @@ void explodebombs(void)
   while (bottom_most != -1);
 
 #ifndef NOSOUND
-  my_Mix_SetPanning(1, 255, 255);
+  my_Mix_SetPanning(1, 1.0, 1.0);
 
 
   /* Play a BIG explosion sound: */
@@ -4604,12 +4605,12 @@ MIX_Track *chanToTrack(int chan)
 
 #ifndef NOSOUND
 /* FIXME: We're doing, and then undoing, a lot of math */
-void my_Mix_SetPanning(int chan, int l, int r)
+void my_Mix_SetPanning(int chan, float l, float r)
 {
   MIX_StereoGains g;
 
-  g.left = ((float) l) / 255.0;
-  g.right = ((float) r) / 255.0;
+  g.left = l;
+  g.right = r;
   MIX_SetTrackStereo(chanToTrack(chan), &g);
 }
 

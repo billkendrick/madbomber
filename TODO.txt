@@ -6,10 +6,6 @@ https://www.newbreedsoftware.com/madbomber/
 
 December 30, 2026
 
-TO DO
------
-  * Reset panning after game over
-
 WISH LIST
 ---------
   * Create Windows ".ico" versions of the icons in the "icons/" directory.
